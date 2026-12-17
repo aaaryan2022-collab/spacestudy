@@ -1,0 +1,35 @@
+{
+  "name": "spacestudy",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SpaceStudy - Focus Together. Achieve More.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:contracts": "npm run build -w @spacestudy/contracts",
+    "db:generate": "npm run prisma:generate -w @spacestudy/api",
+    "db:migrate": "npm run prisma:migrate -w @spacestudy/api",
+    "dev:api": "npm run dev -w @spacestudy/api",
+    "dev:worker": "npm run worker -w @spacestudy/api",
+    "dev:web": "npm run dev -w @spacestudy/web",
+    "dev": "npm run build:contracts && concurrently -n api,worker,web -c blue,magenta,green \"npm run dev -w @spacestudy/api\" \"npm run worker -w @spacestudy/api\" \"npm run dev -w @spacestudy/web\"",
+    "test": "npm run build:contracts && npm test -w @spacestudy/api && npm test -w @spacestudy/web",
+    "typecheck": "npm run build:contracts && npm run typecheck -w @spacestudy/api && npm run typecheck -w @spacestudy/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "argon2@0.41.1": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.2": true
+  }
+}

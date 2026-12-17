@@ -1,0 +1,156 @@
+// SpaceStudy — Phase 1-2 tables, mirroring the design doc's schema section.
+// Names match the doc's SQL. Prisma cannot express partial indexes, citext
+// defaults or CHECK constraints, so those live in the migration SQL where the
+// doc says the real guarantees belong ("Constraints in the database, not only
+// in code").
+//
+// aggregate ids in outbox_events are polymorphic, so that table has no foreign
+// keys by design.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email          String   @unique @db.Citext
+  username       String   @unique @db.Citext
+  password_hash  String   @db.Text
+  account_status String   @default("active")
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  profile        profiles?
+  astronaut      astronauts?
+  spaceship      spaceships?
+  refresh_tokens refresh_tokens[]
+  hosted_rooms   rooms[]
+  focus_sessions focus_sessions[]
+  daily_stats    user_daily_stats[]
+}
+
+model refresh_tokens {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  token_hash String   @unique @db.Text
+  family_id  String   @db.Uuid
+  expires_at DateTime @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([family_id])
+}
+
+model profiles {
+  user_id            String   @id @db.Uuid
+  display_name       String
+  timezone           String   @default("UTC")
+  avatar_preferences Json?    @db.JsonB
+  audio_preferences  Json?    @db.JsonB
+  focus_defaults     Json?    @db.JsonB
+  updated_at         DateTime @default(now()) @db.Timestamptz(6)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model astronauts {
+  user_id               String   @id @db.Uuid
+  character_model       String
+  outfit                String?
+  color_scheme          String?
+  animation_preferences Json?    @db.JsonB
+  updated_at            DateTime @default(now()) @db.Timestamptz(6)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model spaceships {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner_id          String    @unique @db.Uuid
+  environment_theme String
+  customization     Json?     @db.JsonB
+  object_states     Json?     @db.JsonB
+  last_visited_at   DateTime? @db.Timestamptz(6)
+  created_at        DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime  @default(now()) @db.Timestamptz(6)
+
+  owner users @relation(fields: [owner_id], references: [id], onDelete: Cascade)
+}
+
+// Present so the focus_sessions.room_id column and its partial unique index
+// exist before Phase 3; nothing writes to it in the Phase 1-2 slice.
+model rooms {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  host_user_id     String    @db.Uuid
+  name             String
+  room_type        String
+  access_code_hash String?   @db.Text
+  max_participants Int       @default(12) @db.SmallInt
+  status           String    @default("waiting")
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  closed_at        DateTime? @db.Timestamptz(6)
+
+  host           users            @relation(fields: [host_user_id], references: [id])
+  focus_sessions focus_sessions[]
+}
+
+model focus_sessions {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String    @db.Uuid
+  room_id          String?   @db.Uuid
+  session_type     String
+  status           String
+  focus_duration_s Int
+  break_duration_s Int
+  started_at       DateTime  @db.Timestamptz(6)
+  paused_at        DateTime? @db.Timestamptz(6)
+  total_paused_ms  BigInt    @default(0)
+  ends_at          DateTime  @db.Timestamptz(6)
+  break_ends_at    DateTime? @db.Timestamptz(6)
+  completed_at     DateTime? @db.Timestamptz(6)
+  cancelled_at     DateTime? @db.Timestamptz(6)
+  version          Int       @default(0)
+  idempotency_key  String?
+  credited_focus_s Int?
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+
+  user users  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  room rooms? @relation(fields: [room_id], references: [id], onDelete: SetNull)
+
+  @@unique([user_id, idempotency_key], map: "focus_idempotency")
+  @@index([user_id, started_at(sort: Desc)], map: "focus_history")
+}
+
+model user_daily_stats {
+  user_id            String   @db.Uuid
+  local_date         DateTime @db.Date
+  focus_seconds      Int      @default(0)
+  sessions_completed Int      @default(0)
+  sessions_cancelled Int      @default(0)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, local_date])
+}
+
+model stat_rollup_applied {
+  focus_session_id String   @id @db.Uuid
+  applied_at       DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model outbox_events {
+  id             BigInt    @id @default(autoincrement())
+  aggregate_type String
+  aggregate_id   String    @db.Uuid
+  event_type     String
+  payload        Json      @db.JsonB
+  created_at     DateTime  @default(now())
+  published_at   DateTime? @db.Timestamptz(6)
+}
