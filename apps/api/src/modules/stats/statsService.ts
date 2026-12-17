@@ -2,6 +2,7 @@ import type { PrismaClient } from "@prisma/client";
 import { StatsRangeSchema, type StatsRange, type StatsSummary } from "@spacestudy/contracts";
 
 import { localDateIn, addLocalDays, localDateRange } from "../../lib/localDate";
+import { Prisma } from "@prisma/client";
 
 /**
  * Completed sessions roll up into user_daily_stats (doc: Statistics). Outbox
@@ -58,15 +59,12 @@ export class StatsService {
     const localDate = localDateIn(payload.timezone, new Date(payload.completedAt));
 
     return this.db.$transaction(async (tx) => {
-      // Primary key on focus_session_id: a second delivery throws, which we read
-      // as "already applied" and skip the increment below.
-      const firstDelivery = await tx.stat_rollup_applied
-        .create({ data: { focus_session_id: payload.sessionId } })
-        .then(() => true)
-        .catch((err: unknown) => {
-          if (isPkeyViolation(err)) return false;
-          throw err;
-        });
+      // Use INSERT ON CONFLICT DO NOTHING via $executeRaw: returns affected row count.
+      // 1 = first delivery (row inserted), 0 = replay (conflict, no insert).
+      const result = await tx.$executeRaw<bigint>(
+        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}) ON CONFLICT DO NOTHING`
+      );
+      const firstDelivery = Number(result) === 1;
       if (!firstDelivery) return false;
 
       await tx.user_daily_stats.upsert({
@@ -96,13 +94,12 @@ export class StatsService {
     const localDate = localDateIn(payload.timezone, new Date(payload.cancelledAt));
 
     return this.db.$transaction(async (tx) => {
-      const firstDelivery = await tx.stat_rollup_applied
-        .create({ data: { focus_session_id: payload.sessionId } })
-        .then(() => true)
-        .catch((err: unknown) => {
-          if (isPkeyViolation(err)) return false;
-          throw err;
-        });
+      // Use INSERT ON CONFLICT DO NOTHING via $executeRaw: returns affected row count.
+      // 1 = first delivery (row inserted), 0 = replay (conflict, no insert).
+      const result = await tx.$executeRaw<bigint>(
+        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}) ON CONFLICT DO NOTHING`
+      );
+      const firstDelivery = Number(result) === 1;
       if (!firstDelivery) return false;
 
       // A cancelled session is recorded for history but adds no focus seconds,
@@ -301,8 +298,3 @@ function decodeCursor(cursor: string): { startedAt: Date; id: string } | null {
   }
 }
 
-function isPkeyViolation(err: unknown): boolean {
-  return (
-    typeof err === "object" && err !== null && "code" in err && (err as { code: unknown }).code === "23505"
-  );
-}

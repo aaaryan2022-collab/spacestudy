@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Prisma } from "@prisma/client";
 
 export const prisma = new PrismaClient({
   log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
@@ -7,13 +7,33 @@ export const prisma = new PrismaClient({
 /** Postgres error code for a unique violation, straight from the driver. */
 export const UNIQUE_VIOLATION = "23505";
 
+/** Prisma wraps it as P2002 with the violated target in meta.target. */
 export function isUniqueViolation(err: unknown): boolean {
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    return err.code === "P2002";
+  }
   return (
     typeof err === "object" &&
     err !== null &&
     "code" in err &&
     (err as { code: unknown }).code === UNIQUE_VIOLATION
   );
+}
+
+/** Extract the unique constraint target from a Prisma P2002 error or raw Postgres error. */
+export function uniqueViolationTarget(err: unknown): string[] | null {
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+    const target = err.meta?.target;
+    if (Array.isArray(target)) return target as string[];
+  }
+  return null;
+}
+
+/** Check if a unique violation targets a column/constraint containing the given substring. */
+export function uniqueViolationTargets(err: unknown, substring: string): boolean {
+  const target = uniqueViolationTarget(err);
+  if (!target) return false;
+  return target.some((t) => t.includes(substring));
 }
 
 /**

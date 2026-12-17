@@ -15,6 +15,13 @@ type SpaceshipRow = {
   updated_at: Date;
 };
 
+type UnlockRow = {
+  user_id: string;
+  item_key: string;
+  source: string;
+  unlocked_at: Date;
+};
+
 const toSpaceship = (row: SpaceshipRow): Spaceship => ({
   id: row.id,
   ownerId: row.owner_id,
@@ -24,6 +31,12 @@ const toSpaceship = (row: SpaceshipRow): Spaceship => ({
   lastVisitedAt: row.last_visited_at?.toISOString() ?? null,
   createdAt: row.created_at.toISOString(),
   updatedAt: row.updated_at.toISOString(),
+});
+
+const toUnlock = (row: UnlockRow): Unlock => ({
+  itemKey: row.item_key,
+  source: row.source,
+  unlockedAt: row.unlocked_at.toISOString(),
 });
 
 export class SpaceshipService {
@@ -58,8 +71,11 @@ export class SpaceshipService {
   }
 
   async getMyUnlocks(userId: string): Promise<Unlock[]> {
-    // user_unlocks table not yet in Prisma schema - returns empty for now
-    return [];
+    const rows = await this.db.user_unlocks.findMany({
+      where: { user_id: userId },
+      orderBy: { unlocked_at: "desc" },
+    });
+    return rows.map(toUnlock);
   }
 
   async ensureSpaceship(userId: string): Promise<Spaceship> {

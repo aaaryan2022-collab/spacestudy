@@ -52,7 +52,7 @@ describe("deliverPendingEvents (at-least-once)", () => {
     expect(second).toBe(0);
   });
 
-  it("if dispatch throws, the event stays unpublished for redelivery", async () => {
+  it("if dispatch throws, the event gets attempts incremented and stays unpublished for redelivery", async () => {
     const { fake, db } = seed();
     await writeOutbox(db, {
       aggregateType: "focus_session",
@@ -67,15 +67,21 @@ describe("deliverPendingEvents (at-least-once)", () => {
       if (calls === 1) throw new Error("consumer crashed mid-page");
     };
 
-    await expect(deliverPendingEvents(db, flaky)).rejects.toThrow("consumer crashed");
+    // Per-event delivery: function doesn't throw, but the failed event gets retries recorded
+    const delivered = await deliverPendingEvents(db, flaky);
+    expect(delivered).toBe(0); // no events successfully delivered
     const outbox0 = fake.data.outbox[0];
     if (!outbox0) throw new Error("expected an outbox event row in the fake");
-    // The crash happened before finalize, so the event is still pending.
+    // The event should have attempts incremented and stay unpublished
+    expect(outbox0.attempts).toBe(1);
+    expect(outbox0.last_error).toContain("consumer crashed");
+    expect(outbox0.failed_at).not.toBeNull();
     expect(outbox0.published_at).toBeNull();
 
     // A fresh, healthy consumer redelivers and finalizes.
     const redelivered = await deliverPendingEvents(db, async () => {});
     expect(redelivered).toBe(1);
     expect(outbox0.published_at).not.toBeNull();
+    expect(outbox0.attempts).toBe(1); // attempts don't reset on success
   });
 });

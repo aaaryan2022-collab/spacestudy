@@ -5,6 +5,7 @@ import {
   IdempotencyKeySchema,
   LoginSchema,
   ok,
+  PatchAstronautSchema,
   PatchPreferencesSchema,
   PatchUserSchema,
   RegisterSchema,
@@ -12,6 +13,7 @@ import {
   StartFocusSchema,
   StatsRangeSchema,
   HistoryQuerySchema,
+  UserIdSchema,
   apiError,
   REFRESH_TOKEN_TTL_S,
   ACCESS_TOKEN_TTL_S,
@@ -25,10 +27,12 @@ import {
 } from "./lib/tokens";
 import {
   parseBody,
+  parseParams,
   requireAuth,
+  getUserId,
   type AuthenticatedRequest,
 } from "./lib/httpUtils";
-import { getLoginLimiter, getRestLimiter } from "./lib/rateLimit";
+import { getLoginLimiter, getRestLimiter, getAccountLimiter } from "./lib/rateLimit";
 import type { AuthService } from "./modules/auth/authService";
 import type { FocusService } from "./modules/focus/focusService";
 import type { UserService } from "./modules/user/userService";
@@ -63,13 +67,13 @@ function clearAuthCookies(reply: FastifyReply): void {
 export function registerRoutes(
   app: FastifyInstance,
   services: Services,
-  limiters?: { loginLimiter: ReturnType<typeof getLoginLimiter>; restLimiter: ReturnType<typeof getRestLimiter> },
+  limiters?: { loginLimiter: ReturnType<typeof getLoginLimiter>; restLimiter: ReturnType<typeof getRestLimiter>; accountLimiter: ReturnType<typeof getAccountLimiter> },
 ): void {
   // One login attempt budget per IP; the doc pairs this with a 5-per-account
-  // limit, which is the same surface in a monolith where the IP is the user.
+  // limit keyed on the lower-cased identifier. REST budget is keyed on user.id
+  // when authenticated, otherwise on IP.
   const loginLimiter = limiters?.loginLimiter ?? getLoginLimiter();
-  // Overall REST budget per IP; the auth endpoints share it on top of the login
-  // budget, so a hammer attack on any endpoint exhausts the global one first.
+  const accountLimiter = limiters?.accountLimiter ?? getAccountLimiter();
   const restLimiter = limiters?.restLimiter ?? getRestLimiter();
 
   // Preflight OPTIONS requests are not user actions; billing them would let the
@@ -77,7 +81,10 @@ export function registerRoutes(
   // for why a sync onRequest hook deadlocks fastify.inject in this runtime.
   app.addHook("onRequest", async (req) => {
     if (req.method === "OPTIONS") return;
-    restLimiter.consume(req.ip);
+    // For authenticated requests, key on user.id; otherwise on IP
+    const userId = await getUserId(req);
+    const key = userId ?? req.ip;
+    restLimiter.consume(key);
   });
 
   // --- Auth ---
@@ -91,6 +98,11 @@ export function registerRoutes(
 
   app.post("/api/v1/auth/login", async (req, reply) => {
     loginLimiter.consume(req.ip);
+    // Per-account login budget, keyed on the lower-cased identifier.
+    const rawIdentifier = (req.body as { identifier?: unknown } | undefined)?.identifier;
+    if (typeof rawIdentifier === "string") {
+      accountLimiter.consume(rawIdentifier.toLowerCase());
+    }
     const input = parseBody(LoginSchema, req.body);
     const session = await services.auth.login(input);
     applyAuthCookies(reply, session);
@@ -106,9 +118,11 @@ export function registerRoutes(
     return ok({ user: session.user, accessToken: session.accessToken });
   });
 
-  app.post("/api/v1/auth/logout", { preHandler: [requireAuth] }, async (req, reply) => {
-    const user = (req as AuthenticatedRequest).user;
-    await services.auth.logout(user.id);
+  app.post("/api/v1/auth/logout", async (req, reply) => {
+    const refreshToken = req.cookies[REFRESH_COOKIE];
+    if (refreshToken) {
+      await services.auth.logout(refreshToken);
+    }
     clearAuthCookies(reply);
     return ok({ loggedOut: true });
   });
@@ -148,8 +162,8 @@ export function registerRoutes(
     return ok(updated);
   });
 
-  app.get("/api/v1/users/:userId", async (req) => {
-    const { userId } = req.params as { userId: string };
+  app.get("/api/v1/users/:userId", { preHandler: [requireAuth] }, async (req) => {
+    const userId = parseParams(UserIdSchema, (req as any).params["userId"]);
     const profile = await services.user.getPublicProfile(userId);
     return ok(profile);
   });
@@ -161,8 +175,8 @@ export function registerRoutes(
     return ok(spaceship);
   });
 
-  app.get("/api/v1/spaceship/:spaceshipId", async (req) => {
-    const { spaceshipId } = req.params as { spaceshipId: string };
+  app.get("/api/v1/spaceship/:spaceshipId", { preHandler: [requireAuth] }, async (req) => {
+    const spaceshipId = parseParams(UserIdSchema, (req as any).params["spaceshipId"]);
     const spaceship = await services.spaceship.getSpaceshipById(spaceshipId);
     return ok(spaceship);
   });
@@ -185,6 +199,13 @@ export function registerRoutes(
     const user = (req as AuthenticatedRequest).user;
     const astronaut = await services.astronaut.getMyAstronaut(user.id);
     return ok(astronaut);
+  });
+
+  app.patch("/api/v1/astronaut/me", { preHandler: [requireAuth] }, async (req) => {
+    const user = (req as AuthenticatedRequest).user;
+    const input = parseBody(PatchAstronautSchema, req.body);
+    const updated = await services.astronaut.patchAstronaut(user.id, input);
+    return ok(updated);
   });
 
   // --- Focus ---

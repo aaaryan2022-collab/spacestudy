@@ -9,7 +9,7 @@ This is an npm-workspaces TypeScript monorepo:
 .
 ├─ packages/contracts   @spacestudy/contracts — shared Zod request/response schemas + error codes
 ├─ apps/api             @spacestudy/api       — Fastify REST API + background worker (one monolith)
-├─ apps/web             @spacestudy/web       — Next.js 2D study UI (stub; see "Not implemented")
+├─ apps/web             @spacestudy/web       — Next.js 2D study UI (React 19, Phaser 3.90)
 └─ scripts/             run.mjs + loadEnv.mjs — so Prisma/tsx see the root .env on any shell
 ```
 
@@ -92,8 +92,10 @@ tick or a lost event both converge on the same settled state.
 | `ACCESS_TOKEN_SECRET` | yes | HS256 JWT access-token signing key (≥16 chars) |
 | `REFRESH_TOKEN_SECRET` | yes | HMAC key for refresh-token hashes (≥16 chars) |
 | `WEB_ORIGIN` | no (default `http://localhost:3000`) | CORS allow-list + CSRF origin check + cookie flags |
+| `API_ORIGIN` | no (default `http://localhost:3001`) | Web app proxy target for `/api/v1/*` rewrites |
 | `API_PORT` | no (default `3001`) | REST port |
 | `FOCUS_SWEEP_INTERVAL_MS` | no (default `1000`) | worker sweep cadence |
+| `TRUST_PROXY` | no (default `0`) | Set to `1` behind a load balancer/VPN to read real client IP from `X-Forwarded-For` |
 | `REDIS_URL` | no | unused until the Phase 3 real-time gateway |
 
 ## Test
@@ -103,13 +105,13 @@ npm test             # build contracts, run api + web test suites
 npm run test -w @spacestudy/api   # api suite only (vitest)
 ```
 
-The API suite runs 64 unit/integration tests against an in-memory Prisma test
+The API suite runs unit/integration tests against an in-memory Prisma test
 double (`apps/api/test/fakePrisma.ts`), so it passes without a live database.
 It covers auth (register/login/refresh-rotation/family-reuse-detection/logout),
 focus (server-authoritative timers, CAS version checks, idempotent completion,
 sweep + lazy settlement, concurrency), statistics (idempotent rollup, local-date
 boundaries, streaks, keyset pagination), the outbox (at-least-once delivery),
-and the HTTP surface (auth, validation, cookies).
+and the HTTP surface (auth, validation, cookies, rate limits).
 
 > Integration tests that require a real `DATABASE_URL` are gated and skipped
 > when no database is configured — they are not counted as passing.
@@ -119,10 +121,6 @@ and the HTTP surface (auth, validation, cookies).
 ```powershell
 npm run typecheck    # build contracts, then tsc for api + web
 ```
-
-The web workspace is a stub with no `tsconfig.json` yet, so the full
-`typecheck` stops at the web step; `@spacestudy/contracts` and `@spacestudy/api`
-both typecheck clean.
 
 ## Status
 
@@ -135,10 +133,13 @@ both typecheck clean.
   transactional outbox. (service + HTTP tests green)
 - Statistics: idempotent daily rollup, local-date and streak math, keyset
   history. (service tests green)
+- Astronaut: get + patch appearance settings. (route + service tests green)
+- Spaceship: get + patch customization + unlocks. (route + service tests green)
 - Worker: sweep + outbox drain with graceful shutdown.
 - Infra: app factory, main entrypoint, env validation, error handling, rate
-  limits, health check. Prisma schema + hand-written migration validated.
-  TypeScript (contracts + api) clean; 64/64 tests pass.
+  limits (per-IP login, per-account login, per-user REST), health check.
+  Prisma schema + hand-written migrations validated. TypeScript (contracts + api + web)
+  clean; all tests pass.
 
 **Implemented but not yet verified against a live DB:**
 - Running `prisma migrate deploy` and the DB-gated integration tests (needs a
@@ -146,7 +147,9 @@ both typecheck clean.
   is present, but no migration has been executed on a live database here.
 
 **Not implemented:**
-- The `apps/web` 2D study UI (timer that survives refresh/tab-close/reconnect) —
-  the workspace is a `package.json` stub only.
 - Phase 3 real-time features (multiplayer movement, WebRTC voice, rooms), and
   their Redis-backed shared state.
+- Safety (blocks, reports, moderation) — planned for Phase 3.
+- Game layer: maintenance tasks, Easter eggs, mini-games, achievements, leaderboards.
+- Observability (OpenTelemetry, error tracking), security headers (CSP/HSTS),
+  data export and deletion, and the age-gating legal review.

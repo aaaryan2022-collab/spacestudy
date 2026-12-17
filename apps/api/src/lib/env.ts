@@ -8,6 +8,7 @@ const EnvSchema = z.object({
   REFRESH_TOKEN_SECRET: z.string().min(16),
   WEB_ORIGIN: z.string().url().default("http://localhost:3000"),
   FOCUS_SWEEP_INTERVAL_MS: z.coerce.number().int().min(100).default(1000),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(1).default(0),
 });
 
 const parsed = EnvSchema.safeParse(process.env);

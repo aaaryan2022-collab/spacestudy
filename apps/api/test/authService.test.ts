@@ -33,18 +33,18 @@ describe("AuthService.register", () => {
     expect(fake.data.refresh.length).toBe(1);
   });
 
-  it("rejects a duplicate email as CONFLICT", async () => {
+  it("rejects a duplicate email as EMAIL_TAKEN (CONFLICT)", async () => {
     const { svc } = make();
     await svc.register(REGISTER);
-    await expect(svc.register(REGISTER)).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(svc.register(REGISTER)).rejects.toMatchObject({ code: "EMAIL_TAKEN" });
   });
 
-  it("rejects a duplicate username as CONFLICT", async () => {
+  it("rejects a duplicate username as USERNAME_TAKEN (CONFLICT)", async () => {
     const { svc } = make();
     await svc.register(REGISTER);
     await expect(
       svc.register({ ...REGISTER, email: "other@spacestudy.dev", username: "pilot" }),
-    ).rejects.toMatchObject({ code: "CONFLICT" });
+    ).rejects.toMatchObject({ code: "USERNAME_TAKEN" });
   });
 
   it("rejects an unknown timezone", async () => {
@@ -52,6 +52,22 @@ describe("AuthService.register", () => {
     await expect(
       svc.register({ ...REGISTER, timezone: "Mars/Olympus_Mons" }),
     ).rejects.toMatchObject({ code: "UNSUPPORTED_TIMEZONE" });
+  });
+
+  // A1: concurrent registration - the second must get a precise CONFLICT code
+  it("concurrent register with same email gives EMAIL_TAKEN not generic CONFLICT", async () => {
+    const { svc } = make();
+    const r1 = svc.register(REGISTER);
+    const r2 = svc.register(REGISTER);
+    const [result1, result2] = await Promise.allSettled([r1, r2]);
+    // One should succeed, one should fail with EMAIL_TAKEN (order is non-deterministic)
+    const fulfilled = [result1, result2].find((r) => r.status === "fulfilled");
+    const rejected = [result1, result2].find((r) => r.status === "rejected");
+    expect(fulfilled).toBeDefined();
+    expect(rejected).toBeDefined();
+    if (rejected && rejected.status === "rejected") {
+      expect(rejected.reason).toMatchObject({ code: "EMAIL_TAKEN" });
+    }
   });
 });
 
@@ -131,11 +147,24 @@ describe("AuthService.refresh (rotation + family reuse detection)", () => {
 });
 
 describe("AuthService.logout", () => {
-  it("revokes every live refresh token for the user", async () => {
+  it("revokes only the family of the provided refresh token", async () => {
     const { fake, svc } = make();
     const session = await svc.register(REGISTER);
-    const userId = session.user.id;
-    await svc.logout(userId);
-    expect(fake.data.refresh.filter((r) => r.revoked_at == null).length).toBe(0);
+    // Create a second token family by logging in again
+    await svc.login({ identifier: REGISTER.email, password: REGISTER.password });
+    // Both families should be active initially
+    expect(fake.data.refresh.filter((r) => r.revoked_at == null).length).toBe(2);
+    // Logout with the first token's family - should only revoke that family
+    await svc.logout(session.refreshToken);
+    const activeTokens = fake.data.refresh.filter((r) => r.revoked_at == null);
+    expect(activeTokens.length).toBe(1);
+    // The remaining active token should be from the second login's family
+    // Find the second token by its family_id (which differs from the first)
+    const firstFamilyId = fake.data.refresh[0]?.family_id;
+    const secondToken = fake.data.refresh.find(r => r.family_id !== firstFamilyId);
+    expect(activeTokens.length).toBe(1);
+    if (secondToken && activeTokens[0]) {
+      expect(activeTokens[0].family_id).toBe(secondToken.family_id);
+    }
   });
 });

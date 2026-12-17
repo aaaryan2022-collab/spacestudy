@@ -68,18 +68,19 @@ async function fetchApi<T>(
     credentials: 'include',
   });
 
-  const data = await res.json().catch(() => ({}));
+  const body = await res.json().catch(() => ({}));
 
   if (!res.ok) {
     throw new ApiError(
-      data.message ?? 'Request failed',
-      data.code ?? 'UNKNOWN_ERROR',
+      body?.error?.message ?? body?.message ?? 'Request failed',
+      body?.error?.code ?? body?.code ?? 'UNKNOWN_ERROR',
       res.status,
-      data
+      body
     );
   }
 
-  return data as T;
+  // Unwrap the { data, serverNow } envelope: callers get the payload directly.
+  return (body?.data ?? body) as T;
 }
 
 export const api = {

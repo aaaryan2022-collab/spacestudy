@@ -24,7 +24,7 @@ import { AstronautService } from "./modules/astronaut/astronautService";
  */
 export async function buildApp(
   db: PrismaClient = prisma,
-  customLimiters?: { loginLimiter: ReturnType<typeof createLimiters>["loginLimiter"]; restLimiter: ReturnType<typeof createLimiters>["restLimiter"] },
+  customLimiters?: { loginLimiter: ReturnType<typeof createLimiters>["loginLimiter"]; restLimiter: ReturnType<typeof createLimiters>["restLimiter"]; accountLimiter: ReturnType<typeof createLimiters>["accountLimiter"] },
 ): Promise<{ app: FastifyInstance; services: Services }> {
   const app = fastify({
     // A request should never outlive its error path without a log line.
@@ -33,6 +33,7 @@ export async function buildApp(
       // Keep pino's default redaction off: no secrets ride in request bodies,
       // and tokens are read from cookies/headers that are not logged.
     },
+    trustProxy: env.TRUST_PROXY === 1,
   });
 
   await app.register(cookie);

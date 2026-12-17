@@ -1,13 +1,16 @@
-'use client';
-
 import { useSyncExternalStore, useEffect, useState } from 'react';
-import { focusTimer, type TimerState } from './timer-store';
+import { TimerState, focusTimer } from './timer-store';
 import { nearDesk } from './signals';
 
 /**
- * Stable-snapshot subscription (status transitions). While running, React
- * ticks a 250 ms clock to re-read the derived remaining ms so the visible
- * countdown advances — the value itself is always timestamp-based.
+ * Server-backed FocusTimerStore that derives remaining time from the server's
+ * `endsAt` + `serverNow` (clock offset). On mount and every 30 s (and on
+ * tab focus), it refreshes the view from `GET /focus/active` so the countdown
+ * stays accurate even when the tab is in the background or the device clock
+ * drifts.
+ *
+ * While running, React ticks a 250 ms clock to re-read the derived remaining ms
+ * so the visible countdown advances — the value itself is always timestamp-based.
  */
 export function useFocusTimer(): TimerState {
   const snapshot = useSyncExternalStore(focusTimer.subscribe, focusTimer.getSnapshot);

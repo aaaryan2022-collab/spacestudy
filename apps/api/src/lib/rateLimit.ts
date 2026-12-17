@@ -55,10 +55,12 @@ export class RateLimiter {
 export function createLimiters(): {
   loginLimiter: RateLimiter;
   restLimiter: RateLimiter;
+  accountLimiter: RateLimiter;
 } {
   return {
     loginLimiter: new RateLimiter(20, 15 * 60 * 1000),
     restLimiter: new RateLimiter(120, 60_000),
+    accountLimiter: new RateLimiter(5, 15 * 60 * 1000),
   };
 }
 
@@ -73,8 +75,13 @@ export function getRestLimiter(): RateLimiter {
   return productionLimiters.restLimiter;
 }
 
+export function getAccountLimiter(): RateLimiter {
+  return productionLimiters.accountLimiter;
+}
+
 // Periodic sweep for production
 setInterval(() => {
   productionLimiters.loginLimiter.sweep();
   productionLimiters.restLimiter.sweep();
+  productionLimiters.accountLimiter.sweep();
 }, 60_000).unref();

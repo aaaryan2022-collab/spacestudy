@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 
 import argon2 from "argon2";
 import type { PrismaClient } from "@prisma/client";
@@ -8,10 +8,9 @@ import {
   type AuthUser,
   type LoginInput,
   type RegisterInput,
-  type RevokeAllInput,
 } from "@spacestudy/contracts";
 
-import { isUniqueViolation } from "../../lib/prisma";
+import { isUniqueViolation, uniqueViolationTargets } from "../../lib/prisma";
 import {
   hashRefreshToken,
   newRefreshToken,
@@ -88,8 +87,8 @@ export class AuthService {
       });
     } catch (err) {
       if (isUniqueViolation(err)) {
-        // Which column lost is the useful detail, but a generic conflict is fine:
-        // neither email nor username is secret.
+        if (uniqueViolationTargets(err, "email")) throw apiError("EMAIL_TAKEN", "An account with that email already exists.");
+        if (uniqueViolationTargets(err, "username")) throw apiError("USERNAME_TAKEN", "An account with that username already exists.");
         throw apiError("CONFLICT", "An account with that email or username already exists.");
       }
       throw err;
@@ -98,11 +97,6 @@ export class AuthService {
     return this.issueSession(userId);
   }
 
-  async revokeAll(input: RevokeAllInput): Promise<{ revoked: number }> {
-    // This method is called from the route with authenticated user
-    // The actual userId is passed separately
-    throw new Error("Use revokeAllForUser with explicit userId");
-  }
 
   async login(input: LoginInput): Promise<AuthSession> {
     // Accepts an email or a username (LoginSchema identifier).
@@ -117,7 +111,7 @@ export class AuthService {
 
     // Run a hash even when the user is missing, so login latency does not reveal
     // whether an account exists.
-    const hashToCheck = user?.password_hash ?? DUMMY_HASH;
+    const hashToCheck = user?.password_hash ?? await dummyHash();
     const valid = await argon2.verify(hashToCheck, input.password).catch(() => false);
     if (!user || !valid) {
       throw apiError("INVALID_CREDENTIALS", "Wrong email or password.");
@@ -162,7 +156,7 @@ export class AuthService {
     }
 
     const next = newRefreshToken();
-    const user = await this.db.$transaction(async (tx) => {
+    await this.db.$transaction(async (tx) => {
       const retired = await tx.refresh_tokens.updateMany({
         where: { id: stored.id, revoked_at: null },
         data: { revoked_at: new Date() },
@@ -186,10 +180,10 @@ export class AuthService {
           expires_at: refreshTokenExpiry(),
         },
       });
-
-      return this.userById(stored.user_id);
     });
 
+    // Read outside the transaction: userById uses this.db, not tx.
+    const user = await this.userById(stored.user_id);
     return {
       user,
       accessToken: signAccessToken(stored.user_id, user.username),
@@ -197,9 +191,15 @@ export class AuthService {
     };
   }
 
-  async logout(userId: string): Promise<void> {
+  async logout(rawToken: string): Promise<void> {
+    const stored = await this.db.refresh_tokens.findUnique({
+      where: { token_hash: hashRefreshToken(rawToken) },
+    });
+
+    if (!stored) return;
+
     await this.db.refresh_tokens.updateMany({
-      where: { user_id: userId, revoked_at: null },
+      where: { family_id: stored.family_id, revoked_at: null },
       data: { revoked_at: new Date() },
     });
   }
@@ -256,4 +256,14 @@ export class AuthService {
   }
 }
 
-const DUMMY_HASH = "$argon2id$v=19$m=65536,t=3,p=1$c2FuZ2JveQ$9k1r8yQ0zK4jP7mN2vX5tW1b3c6d8e0f";
+// Valid dummy argon2id hash generated once at startup and cached, so missing-user
+// logins do the same hash work as wrong-password logins (constant-time-ish timing).
+let _dummyHash: string | null = null;
+async function dummyHash(): Promise<string> {
+  if (_dummyHash) return _dummyHash;
+  const argon2 = (await import("argon2")).default;
+  _dummyHash = await argon2.hash(randomBytes(16).toString("hex"), {
+    type: argon2.argon2id,
+  });
+  return _dummyHash;
+}

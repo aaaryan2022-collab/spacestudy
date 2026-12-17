@@ -93,11 +93,11 @@ describe("validation + status codes", () => {
     expect(res.json().error.code).toBe("VALIDATION_FAILED");
   });
 
-  it("a duplicate register is 409 CONFLICT", async () => {
+  it("a duplicate register is 409 EMAIL_TAKEN", async () => {
     await register();
     const res = await app.inject({ method: "POST", url: "/api/v1/auth/register", payload: REGISTER });
     expect(res.statusCode).toBe(409);
-    expect(res.json().error.code).toBe("CONFLICT");
+    expect(res.json().error.code).toBe("EMAIL_TAKEN");
   });
 
   it("wrong credentials are 401 INVALID_CREDENTIALS", async () => {
@@ -257,28 +257,52 @@ describe("auth cookie lifecycle", () => {
 });
 
 describe("rate limiting", () => {
-  it("exceeds login budget and returns 429 RATE_LIMITED", async () => {
+  it("exceeds login budget (per IP) and returns 429 RATE_LIMITED", async () => {
     // Create fresh limiters for this test
     const testLimiters = createLimiters();
     const fakeApp = await buildApp(asPrismaClient(new FakePrisma()), testLimiters);
     await fakeApp.app.ready();
     try {
-      // Login limiter is 20 requests per 15 min. Make 21 attempts.
-      for (let i = 0; i < 20; i++) {
+      // Login limiter is 20 requests per 15 min per IP.
+      // Use different identifiers to avoid hitting the accountLimiter (5 per account).
+      for (let i = 0; i < 21; i++) {
+        const res = await fakeApp.app.inject({
+          method: "POST",
+          url: "/api/v1/auth/login",
+          payload: { identifier: `user${i}`, password: "wrong" },
+        });
+        if (i === 20) {
+          expect(res.statusCode).toBe(429);
+          expect(res.json().error.code).toBe("RATE_LIMITED");
+        } else {
+          expect(res.statusCode).not.toBe(429);
+        }
+      }
+    } finally {
+      await fakeApp.app.close();
+    }
+  });
+
+  it("exceeds account login budget (per account) and returns 429 RATE_LIMITED", async () => {
+    const testLimiters = createLimiters();
+    const fakeApp = await buildApp(asPrismaClient(new FakePrisma()), testLimiters);
+    await fakeApp.app.ready();
+    try {
+      // Account limiter is 5 requests per 15 min per account identifier.
+      // Use the same identifier from the same IP to hit the accountLimiter.
+      for (let i = 0; i < 6; i++) {
         const res = await fakeApp.app.inject({
           method: "POST",
           url: "/api/v1/auth/login",
           payload: { identifier: "captain", password: "wrong" },
         });
-        expect(res.statusCode).not.toBe(429);
+        if (i === 5) {
+          expect(res.statusCode).toBe(429);
+          expect(res.json().error.code).toBe("RATE_LIMITED");
+        } else {
+          expect(res.statusCode).not.toBe(429);
+        }
       }
-      const res = await fakeApp.app.inject({
-        method: "POST",
-        url: "/api/v1/auth/login",
-        payload: { identifier: "captain", password: "wrong" },
-      });
-      expect(res.statusCode).toBe(429);
-      expect(res.json().error.code).toBe("RATE_LIMITED");
     } finally {
       await fakeApp.app.close();
     }
@@ -289,7 +313,7 @@ describe("rate limiting", () => {
     const fakeApp = await buildApp(asPrismaClient(new FakePrisma()), testLimiters);
     await fakeApp.app.ready();
     try {
-      // Register a user first (this also consumes 1 from REST budget via onRequest hook)
+      // Register a user first (this uses IP-based REST budget, separate from authenticated budget)
       const reg = await fakeApp.app.inject({
         method: "POST",
         url: "/api/v1/auth/register",
@@ -298,9 +322,9 @@ describe("rate limiting", () => {
       const body = reg.json() as { data: { accessToken: string } };
       const token = body.data.accessToken;
 
-      // REST limiter is 120 requests per minute. Register used 1, so 119 remaining.
-      // Make 119 authenticated requests, then the 120th should be 429.
-      for (let i = 0; i < 119; i++) {
+      // REST limiter is 120 requests per minute keyed on user.id for authenticated requests.
+      // Make 120 authenticated requests, the 121st should be 429.
+      for (let i = 0; i < 120; i++) {
         const res = await fakeApp.app.inject({
           method: "GET",
           url: "/api/v1/auth/me",
@@ -320,35 +344,66 @@ describe("rate limiting", () => {
     }
   });
 
-  it("rate limit buckets are isolated by IP (different IPs get separate budgets)", async () => {
+  it("rate limit buckets are isolated by IP (different IPs get separate login budgets)", async () => {
     const testLimiters = createLimiters();
     const fakeApp = await buildApp(asPrismaClient(new FakePrisma()), testLimiters);
     await fakeApp.app.ready();
     try {
-      // Exhaust budget from IP 1
+      // Exhaust login budget from IP 1 (per-IP loginLimiter)
+      // Use different identifiers to avoid hitting accountLimiter
       for (let i = 0; i < 20; i++) {
         await fakeApp.app.inject({
           method: "POST",
           url: "/api/v1/auth/login",
-          payload: { identifier: "captain", password: "wrong" },
+          payload: { identifier: `user${i}`, password: "wrong" },
         });
       }
       const res1 = await fakeApp.app.inject({
         method: "POST",
         url: "/api/v1/auth/login",
-        payload: { identifier: "captain", password: "wrong" },
+        payload: { identifier: "user20", password: "wrong" },
       });
       expect(res1.statusCode).toBe(429);
 
-      // Same request from a different IP should NOT be rate limited
+      // Same request from a different IP should NOT be rate limited by loginLimiter
       // (the test runner uses different IPs via the `remoteAddress` option)
       const res2 = await fakeApp.app.inject({
         method: "POST",
         url: "/api/v1/auth/login",
-        payload: { identifier: "captain", password: "wrong" },
+        payload: { identifier: "user21", password: "wrong" },
         remoteAddress: "10.0.0.2", // Different IP
       });
       expect(res2.statusCode).not.toBe(429);
+    } finally {
+      await fakeApp.app.close();
+    }
+  }, 10000);
+
+  it("account login budget is shared across IPs (same account from different IPs shares limit)", async () => {
+    const testLimiters = createLimiters();
+    const fakeApp = await buildApp(asPrismaClient(new FakePrisma()), testLimiters);
+    await fakeApp.app.ready();
+    try {
+      // Make 5 attempts from IP 1 for the same account
+      for (let i = 0; i < 5; i++) {
+        const res = await fakeApp.app.inject({
+          method: "POST",
+          url: "/api/v1/auth/login",
+          payload: { identifier: "sharedaccount", password: "wrong" },
+        });
+        expect(res.statusCode).not.toBe(429);
+      }
+
+      // 6th attempt from a DIFFERENT IP for the same account should be rate limited
+      // because accountLimiter is keyed on identifier, not IP
+      const res = await fakeApp.app.inject({
+        method: "POST",
+        url: "/api/v1/auth/login",
+        payload: { identifier: "sharedaccount", password: "wrong" },
+        remoteAddress: "10.0.0.2", // Different IP
+      });
+      expect(res.statusCode).toBe(429);
+      expect(res.json().error.code).toBe("RATE_LIMITED");
     } finally {
       await fakeApp.app.close();
     }

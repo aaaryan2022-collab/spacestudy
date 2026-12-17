@@ -7,3 +7,4 @@ export * from "./stats";
 export * from "./spaceship";
 export * from "./astronaut";
 export * from "./public-profile";
+export * from "./user";

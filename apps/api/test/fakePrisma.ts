@@ -11,13 +11,16 @@
  */
 
 import type { PrismaClient } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
-const UNIQUE_VIOLATION = "23505";
-
-export function uniqueViolation(message: string): Error & { code: string } {
-  const err = new Error(`duplicate key: ${message}`) as Error & { code: string };
-  err.code = UNIQUE_VIOLATION;
-  return err;
+export function uniqueViolation(message: string): Prisma.PrismaClientKnownRequestError {
+  // Extract constraint name from message like "focus_idempotency" or "one_open_solo"
+  const constraintMatch = message.match(/(focus_idempotency|one_open_solo|users\.email|users\.username|refresh_tokens\.token_hash|stat_rollup_applied\.focus_session_id|spaceships\.owner_id)/);
+  const target = constraintMatch ? [constraintMatch[1]] : ["unknown"];
+  return new Prisma.PrismaClientKnownRequestError(
+    `duplicate key: ${message}`,
+    { code: "P2002", clientVersion: "0.0.0", meta: { target } },
+  );
 }
 
 type Row = Record<string, unknown>;
@@ -375,7 +378,7 @@ export class FakePrisma {
       "outbox_events",
       d.outbox,
       () => undefined,
-      { published_at: null },
+      { published_at: null, attempts: 0, last_error: null, failed_at: null },
       (row) => {
         row.id = this.outboxIdSeq++;
       },
@@ -421,15 +424,17 @@ export class FakePrisma {
     const open = (r: Row) =>
       r.session_type === "solo" && isOpen(String(r.status));
 
-    // Idempotency key uniqueness only for open sessions (running/paused)
-    // This matches the partial unique index: WHERE "status" IN ('running','paused')
-    if (data.session_type === "solo" && data.idempotency_key && isOpen(String(data.status))) {
+    // Idempotency key uniqueness for ALL statuses (full unique index on
+    // (user_id, idempotency_key)). Idempotency keys can only be reused once a
+    // session is finished, but since we reject creating a duplicate via the same
+    // key (the service returns the existing settled session instead), any create
+    // with a used key conflicts.
+    if (data.idempotency_key) {
       const dup = this.data.focus.some(
         (r) =>
           r.user_id === data.user_id &&
           r.idempotency_key === data.idempotency_key &&
-          r.id !== data.id &&
-          isOpen(String(r.status)),
+          r.id !== data.id,
       );
       if (dup) throw uniqueViolation("focus_idempotency");
     }
@@ -476,7 +481,7 @@ export class FakePrisma {
     }
 
     const claims: Row[] = this.data.outbox
-      .filter((r) => r.published_at == null)
+      .filter((r) => r.published_at == null && Number(r.attempts ?? 0) < 10)
       .sort((a, b) => ((a.id as bigint) < (b.id as bigint) ? -1 : 1))
       .map((r) => ({
         id: r.id,
@@ -484,8 +489,34 @@ export class FakePrisma {
         aggregate_id: r.aggregate_id,
         event_type: r.event_type,
         payload: r.payload,
+        attempts: Number(r.attempts ?? 0),
       }));
     return claims as T;
+  }
+
+  /**
+   * Emulates `$executeRaw` for ON CONFLICT DO NOTHING inserts.
+   * Returns the number of affected rows as bigint (1 = inserted, 0 = conflict).
+   */
+  async $executeRaw<T>(query: { text: string; values: unknown[] }): Promise<T> {
+    const text = String(query?.text ?? "");
+    // Handle stat_rollup_applied ON CONFLICT DO NOTHING
+    if (text.includes("stat_rollup_applied") && text.includes("ON CONFLICT DO NOTHING")) {
+      // Extract sessionId from the query values
+      const sessionId = String(query.values?.[0] ?? "");
+      const exists = this.data.rollup.some((r) => r.focus_session_id === sessionId);
+      if (!exists) {
+        this.data.rollup.push({ focus_session_id: sessionId });
+        return 1n as T;
+      }
+      return 0n as T;
+    }
+    // Handle outbox_events updates (published_at, attempts, etc.)
+    if (text.includes("outbox_events") && text.includes("UPDATE")) {
+      // This is a best-effort emulation for tests; actual updates are done via the model methods
+      return 1n as T;
+    }
+    return 0n as T;
   }
 
   $disconnect(): Promise<void> {

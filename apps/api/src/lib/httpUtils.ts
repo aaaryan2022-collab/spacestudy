@@ -20,6 +20,17 @@ export function getAccessToken(req: FastifyRequest): string | null {
   return null;
 }
 
+export async function getUserId(req: FastifyRequest): Promise<string | null> {
+  const token = getAccessToken(req);
+  if (!token) return null;
+  try {
+    const claims = verifyAccessToken(token);
+    return claims.sub;
+  } catch {
+    return null;
+  }
+}
+
 export async function requireAuth(
   req: FastifyRequest,
   _reply: FastifyReply,
@@ -60,6 +71,22 @@ export function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.i
       const detail = issue
         ? `${issue.path.join(".")}: ${issue.message}`
         : "Invalid request body";
+      throw apiError("VALIDATION_FAILED", detail, err.format());
+    }
+    throw err;
+  }
+}
+
+/** Parses route params with a Zod schema, translating failures to 400 VALIDATION_FAILED. */
+export function parseParams<T extends z.ZodTypeAny>(schema: T, params: unknown): z.infer<T> {
+  try {
+    return schema.parse(params);
+  } catch (err) {
+    if (err instanceof ZodError) {
+      const issue = err.issues[0];
+      const detail = issue
+        ? `${issue.path.join(".")}: ${issue.message}`
+        : "Invalid route params";
       throw apiError("VALIDATION_FAILED", detail, err.format());
     }
     throw err;

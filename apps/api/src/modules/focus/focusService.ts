@@ -13,7 +13,7 @@ import {
 } from "@spacestudy/contracts";
 
 import { writeOutbox } from "../../lib/outbox";
-import { isUniqueViolation } from "../../lib/prisma";
+import { isUniqueViolation, uniqueViolationTarget } from "../../lib/prisma";
 import {
   decideSettlement,
   planCancellation,
@@ -25,12 +25,13 @@ import {
 type SessionRow = Prisma.focus_sessionsGetPayload<object>;
 type Tx = Prisma.TransactionClient;
 
-/** Determine which unique constraint was violated by examining the error message. */
+/** Determine which unique constraint was violated by examining the error meta. */
 function classifyUniqueViolation(err: unknown): "focus_idempotency" | "one_open_solo" | "unknown" {
   if (!isUniqueViolation(err)) return "unknown";
-  const message = String(err);
-  if (message.includes("focus_idempotency")) return "focus_idempotency";
-  if (message.includes("one_open_solo")) return "one_open_solo";
+  const target = uniqueViolationTarget(err);
+  if (!target) return "unknown";
+  if (target.some((t) => t.includes("idempotency"))) return "focus_idempotency";
+  if (target.some((t) => t.includes("one_open"))) return "one_open_solo";
   return "unknown";
 }
 
@@ -60,44 +61,52 @@ export class FocusService {
       throw apiError("BAD_FOCUS_DURATION", "Focus duration is outside the allowed range");
     }
 
-    // The partial unique index (user_id, idempotency_key) WHERE status IN ('running','paused')
-    // allows key reuse after a session finishes. Only check for open sessions.
+    // B4: reject roomId when not null
+    if (input.roomId !== null) {
+      throw apiError("VALIDATION_FAILED", "Room sessions are not available yet");
+    }
+
+    // B3: full unique index (user_id, idempotency_key) regardless of status.
+    // Look up by key regardless of status; if a session exists (even completed),
+    // settle it and return the settled view instead of creating a new one.
     const existing = await this.db.focus_sessions.findFirst({
-      where: { user_id: userId, idempotency_key: idempotencyKey, status: { in: ["running", "paused"] } },
+      where: { user_id: userId, idempotency_key: idempotencyKey },
     });
     if (existing) {
-      // A repeat of the same request returns the first result, unchanged.
+      // A repeat of the same request returns the first result, settled.
       const settled = await this.settleIfDue(existing.id, userId);
       return toView(toStored(settled ?? existing), Date.now());
     }
 
-    const now = new Date();
     try {
       const created = await this.db.focus_sessions.create({
         data: {
           id: randomUUID(),
           user_id: userId,
-          room_id: input.roomId,
-          session_type: input.roomId ? "room" : "solo",
+          room_id: null,
+          session_type: "solo",
           status: "running",
           focus_duration_s: focusDurationS,
           break_duration_s: input.breakMinutes * 60,
-          started_at: now,
-          ends_at: new Date(now.getTime() + focusDurationS * 1000),
+          started_at: new Date(),
+          ends_at: new Date(Date.now() + focusDurationS * 1000),
           version: 0,
           idempotency_key: idempotencyKey,
         },
       });
-      return toView(toStored(created), now.getTime());
+      return toView(toStored(created), Date.now());
     } catch (err) {
       if (isUniqueViolation(err)) {
         const which = classifyUniqueViolation(err);
         if (which === "focus_idempotency") {
-          // The idempotency key is already in use by an open session.
-          throw apiError(
-            "IDEMPOTENCY_KEY_REUSED",
-            "A session with that idempotency key is already running or paused.",
-          );
+          // The idempotency key is already in use by some session (open or completed).
+          // Return the settled view for that session instead of erroring.
+          const existing2 = await this.db.focus_sessions.findFirst({
+            where: { user_id: userId, idempotency_key: idempotencyKey },
+          });
+          if (!existing2) throw err;
+          const settled2 = await this.settleIfDue(existing2.id, userId);
+          return toView(toStored(settled2 ?? existing2), Date.now());
         }
         // one_open_solo rejects this in the database, so two concurrent starts
         // cannot both succeed even though we never checked first.
@@ -178,6 +187,16 @@ export class FocusService {
           `That session is already ${row.status}`,
         );
       }
+
+      // If the session is already overdue (ends_at <= now), complete it instead of cancelling.
+      // This matches the settlement logic: a running session past its deadline is completed.
+      const decision = decideSettlement(row, now.getTime());
+      if (decision.kind === "complete") {
+        const swapped = await this.applyCompletion(tx, sessionId, row, now);
+        this.assertSwapped(swapped ? 1 : 0, row);
+        return;
+      }
+
       const swapped = await this.applyCancellation(
         tx,
         sessionId,

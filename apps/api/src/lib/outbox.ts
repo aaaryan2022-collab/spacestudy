@@ -26,6 +26,10 @@ export async function writeOutbox(
       aggregate_id: event.aggregateId,
       event_type: event.eventType,
       payload: event.payload as Prisma.InputJsonValue,
+      // Initialize retry columns
+      attempts: 0,
+      last_error: null,
+      failed_at: null,
     },
     select: { id: true },
   });
@@ -40,23 +44,17 @@ export type ClaimedEvent = {
   payload: unknown;
 };
 
+/** Maximum delivery attempts before giving up and marking as permanently failed. */
+export const MAX_DELIVERY_ATTEMPTS = 10;
+
 /**
- * One delivery pass. The three steps are deliberately *not* one transaction:
+ * One delivery pass with per-event retry logic.
  *
- * 1. **Claim** — a short transaction locks a page of unpublished events with
- *    `FOR UPDATE SKIP LOCKED`, so two workers claim disjoint pages. The lock
- *    releases when that transaction commits.
- * 2. **Dispatch** — each event is handed to the consumer *outside* the lock
- *    transaction. The consumer opens its own transaction and is idempotent on
- *    its own key, so a redelivery is a no-op.
- * 3. **Finalize** — only after the page is dispatched do we mark it
- *    published.
- *
- * Finalizing last is what makes delivery at-least-once: a crash anywhere in
- * step 2 leaves the events unpublished, and the next pass delivers them again.
- * The idempotent consumers turn that into exactly-once *effect*. Marking
- * published before dispatching would instead be at-most-once — a crash would
- * lose the event and a reward could fail to reach the record.
+ * For each event:
+ * 1. Claim it (SELECT FOR UPDATE SKIP LOCKED)
+ * 2. Dispatch to consumer
+ * 3a. On success: mark published_at = now()
+ * 3b. On failure: increment attempts, record error, set failed_at; if attempts >= MAX, mark as failed (published_at = 'failed' sentinel or leave unpublished with attempts=MAX)
  */
 export async function deliverPendingEvents(
   db: PrismaClient,
@@ -69,14 +67,16 @@ export async function deliverPendingEvents(
     aggregate_id: string;
     event_type: string;
     payload: unknown;
+    attempts: number;
   };
 
+  // Step 1: Claim a batch of unpublished events
   const claimed = await db.$transaction(async (tx) =>
     tx.$queryRaw<RawRow[]>(
       Prisma.sql`
-        SELECT id, aggregate_type, aggregate_id, event_type, payload
+        SELECT id, aggregate_type, aggregate_id, event_type, payload, attempts
         FROM outbox_events
-        WHERE published_at IS NULL
+        WHERE published_at IS NULL AND attempts < ${MAX_DELIVERY_ATTEMPTS}
         ORDER BY id ASC
         LIMIT ${batchSize}
         FOR UPDATE SKIP LOCKED
@@ -86,20 +86,55 @@ export async function deliverPendingEvents(
 
   if (claimed.length === 0) return 0;
 
+  let delivered = 0;
+
+  // Step 2: Process each event individually (per-event delivery)
   for (const row of claimed) {
-    await dispatch({
+    const event: ClaimedEvent = {
       id: row.id,
       aggregateType: row.aggregate_type,
       aggregateId: row.aggregate_id,
       eventType: row.event_type,
       payload: row.payload,
-    });
+    };
+
+    try {
+      await dispatch(event);
+
+      // Step 3a: Success - mark as published
+      await db.outbox_events.update({
+        where: { id: row.id },
+        data: { published_at: new Date() },
+      });
+      delivered++;
+    } catch (err) {
+      // Step 3b: Failure - increment attempts, record error
+      const newAttempts = row.attempts + 1;
+      const errorMessage = err instanceof Error ? err.message : String(err);
+
+      if (newAttempts >= MAX_DELIVERY_ATTEMPTS) {
+        // Max attempts reached - mark as permanently failed (published_at stays null, attempts=MAX)
+        await db.outbox_events.update({
+          where: { id: row.id },
+          data: {
+            attempts: newAttempts,
+            last_error: errorMessage,
+            failed_at: new Date(),
+          },
+        });
+      } else {
+        // Will retry on next pass
+        await db.outbox_events.update({
+          where: { id: row.id },
+          data: {
+            attempts: newAttempts,
+            last_error: errorMessage,
+            failed_at: new Date(),
+          },
+        });
+      }
+    }
   }
 
-  await db.outbox_events.updateMany({
-    where: { id: { in: claimed.map((r) => r.id) } },
-    data: { published_at: new Date() },
-  });
-
-  return claimed.length;
+  return delivered;
 }

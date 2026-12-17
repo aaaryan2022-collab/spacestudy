@@ -32,6 +32,7 @@ model users {
   hosted_rooms   rooms[]
   focus_sessions focus_sessions[]
   daily_stats    user_daily_stats[]
+  unlocks        user_unlocks[]
 }
 
 model refresh_tokens {
@@ -153,4 +154,20 @@ model outbox_events {
   payload        Json      @db.JsonB
   created_at     DateTime  @default(now())
   published_at   DateTime? @db.Timestamptz(6)
+  attempts       Int       @default(0)
+  last_error     String?   @db.Text
+  failed_at      DateTime? @db.Timestamptz(6)
+}
+
+// C4: User unlocks table for tracking astronaut/ship item unlocks
+model user_unlocks {
+  user_id     String   @db.Uuid
+  item_key    String
+  source      String
+  unlocked_at DateTime @default(now()) @db.Timestamptz(6)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, item_key])
+  @@index([user_id])
 }

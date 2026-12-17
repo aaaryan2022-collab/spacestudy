@@ -3,6 +3,8 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { api, type FocusSession, type StartFocusInput } from '@/lib/api';
+import { useFocusTimer } from '@/game/hooks';
+import { focusTimer } from '@/game/timer-store';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { CircularProgress } from '@/components/ui/Progress';
@@ -30,51 +32,33 @@ export default function FocusPage() {
     breakMinutes: 5,
     roomId: null,
   });
-  const [timeRemaining, setTimeRemaining] = useState(0);
   const [isBreak, setIsBreak] = useState(false);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const sessionVersionRef = useRef(0);
+
+  // Server-backed timer store - derives remaining from server's endsAt + clock offset
+  const timer = useFocusTimer();
+  const timeRemaining = timer.remainingMs;
 
   useEffect(() => {
     loadData();
   }, []);
 
+  // The server-owned store owns the countdown (derived from endsAt/breakEndsAt
+  // + server clock), so no local interval is needed here.
   useEffect(() => {
-    if (activeSession) {
-      const endTime = isBreak
-        ? new Date(activeSession.breakEndsAt!).getTime()
-        : new Date(activeSession.endsAt).getTime();
-      const now = Date.now();
-      const remaining = Math.max(0, Math.ceil((endTime - now) / 1000));
-      setTimeRemaining(remaining);
-
-      intervalRef.current = setInterval(() => {
-        setTimeRemaining((prev) => {
-          if (prev <= 1) {
-            if (intervalRef.current) clearInterval(intervalRef.current);
-            if (!isBreak && activeSession.status === 'running') {
-              setIsBreak(true);
-              const breakEndsAt = new Date(activeSession.breakEndsAt!).getTime();
-              const newRemaining = Math.max(0, Math.ceil((breakEndsAt - Date.now()) / 1000));
-              setTimeout(() => setTimeRemaining(newRemaining), 0);
-            } else {
-              loadData();
-            }
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-
-      return () => {
-        if (intervalRef.current) clearInterval(intervalRef.current);
-      };
-    } else {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      setTimeRemaining(0);
+    if (activeSession && timer.remainingMs <= 0 && activeSession.breakEndsAt) {
+      setIsBreak(true);
+    } else if (!activeSession) {
       setIsBreak(false);
     }
-  }, [activeSession, isBreak]);
+  }, [activeSession, timer.remainingMs]);
+
+  // Start the 30s refresh + visibilitychange listener when a session is active
+  useEffect(() => {
+    if (activeSession) {
+      focusTimer.startRefreshCycle();
+    }
+  }, [activeSession]);
 
   const loadData = async () => {
     try {
