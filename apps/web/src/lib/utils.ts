@@ -33,7 +33,7 @@ export function formatDateTime(dateString: string): string {
 }
 
 export function generateIdempotencyKey(): string {
-  return `${Date.now()}-${Math.random().toString(36).substring(2, 15)}`;
+  return crypto.randomUUID();
 }
 
 export function getInitials(name: string): string {

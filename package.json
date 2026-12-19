@@ -14,6 +14,7 @@
     "build:contracts": "npm run build -w @spacestudy/contracts",
     "db:generate": "npm run prisma:generate -w @spacestudy/api",
     "db:migrate": "npm run prisma:migrate -w @spacestudy/api",
+    "db:deploy": "npm run prisma:deploy -w @spacestudy/api",
     "dev:api": "npm run dev -w @spacestudy/api",
     "dev:worker": "npm run worker -w @spacestudy/api",
     "dev:web": "npm run dev -w @spacestudy/web",

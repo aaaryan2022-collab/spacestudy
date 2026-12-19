@@ -30,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
@@ -39,17 +39,22 @@ jobs:
       - name: Build contracts
         run: npm run build:contracts
 
+      - name: Generate Prisma client
+        run: npm run db:generate
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Unit tests
         run: npm test -w @spacestudy/api
 
-      - name: Integration tests (Postgres)
+      - name: Apply migrations
+        run: npm run db:deploy
         env:
-          DATABASE_URL: postgres://test:test@localhost:5432/test
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+
+      - name: Integration tests (Postgres)
+        run: npm run test:integration
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
           NODE_ENV: test
-          TRUST_PROXY: 0
-        run: |
-          npm run db:migrate
-          npm run test:watch -- --include test/integration/**/*.test.ts
