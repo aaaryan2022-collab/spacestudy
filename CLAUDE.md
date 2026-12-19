@@ -50,3 +50,5 @@ Build incrementally, write meaningful tests, and verify real database behaviour.
 After coding, run the typecheck and tell me how to test each feature.
 Commit and push to GitHub after each major change.
 Priority order: solo study vertical slice, then customization, then multiplayer, then mini-games and voice.
+
+For any game-development task, load the `router` skill first and follow the skill it points to.
