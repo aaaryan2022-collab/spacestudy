@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="250" height="100" viewBox="0 0 250 100" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="250" height="100" fill="#0d1120"/>
+  <rect x="15" y="15" width="220" height="70" rx="4" fill="#1e3a5f"/>
+  <rect x="25" y="25" width="80" height="15" rx="2" fill="#35e0ff33"/>
+  <rect x="25" y="50" width="120" height="10" rx="2" fill="#22c55e33"/>
+  <text x="125" y="50" fill="#35e0ff" font-size="14" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">SCREEN</text>
+
+</svg>

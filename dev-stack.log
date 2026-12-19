@@ -1270,3 +1270,180 @@
 [web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
 [web] }
 [web] <w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename 'D:\SITE\apps\web\.next\cache\webpack\client-development-fallback\0.pack.gz_' -> 'D:\SITE\apps\web\.next\cache\webpack\client-development-fallback\0.pack.gz'
+[web] [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\3.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\3.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection:  [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\3.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+[web] }
+[web] [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\6.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\6.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\6.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\6.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection:  [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\6.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\server-development\\6.pack.gz'
+[web] }
+[web] <w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\server-development\3.pack.gz'
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web]  GET /game 500 in 1228ms
+[web]  GET /game 500 in 315ms
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  ⚠ ./src/game/RoomScene.ts
+[web] Attempted import error: 'DESK_ZONE' is not exported from './layout' (imported as 'DESK_ZONE').
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/RoomScene.ts
+[web] ./src/game/RoomCanvas.tsx
+[web] ./src/app/game/client.tsx
+[web] 
+[web] ./src/game/RoomScene.ts
+[web] Attempted import error: 'DESK_ZONE' is not exported from './layout' (imported as 'DESK_ZONE').
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/RoomScene.ts
+[web] ./src/game/RoomCanvas.tsx
+[web] ./src/app/game/client.tsx
+[web]  ✓ Compiled in 835ms (1083 modules)
+[web]  ✓ Compiled in 624ms (1083 modules)
+[api] 7:54:49 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 7:54:49 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 721ms (1083 modules)
+[api] {"level":30,"time":1797690290648,"pid":48648,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797690290649,"pid":48648,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 186ms (1083 modules)
+[web]  ✓ Compiled in 234ms (1083 modules)
+[web]  ✓ Compiled in 220ms (1083 modules)
+[web]  ✓ Compiled in 264ms (1083 modules)
+[web]  ✓ Compiled in 167ms (1083 modules)
+[web]  ✓ Compiled in 167ms (1083 modules)
+[api] 7:57:28 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 7:57:28 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 513ms (1083 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797690451602,"pid":47704,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797690451603,"pid":47704,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 408ms (1083 modules)
+[api] 7:58:16 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 7:58:16 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 917ms (1083 modules)
+[api] {"level":30,"time":1797690497421,"pid":38992,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797690497422,"pid":38992,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 7:58:38 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 7:58:38 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 498ms (1083 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797690519720,"pid":47776,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797690519721,"pid":47776,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ○ Compiling /_error ...
+[web]  ✓ Compiled /_error in 818ms (1184 modules)
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web]  GET /game 500 in 2162ms
+[web]  GET /game 500 in 294ms
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  ✓ Compiled in 995ms (1083 modules)
+[worker] 8:20:06 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 8:20:06 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 621ms (1083 modules)
+[api] {"level":30,"time":1797691806979,"pid":23788,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797691806980,"pid":23788,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] 8:20:19 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 8:20:19 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 437ms (1083 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797691820288,"pid":43572,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797691820288,"pid":43572,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}

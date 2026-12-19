@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60" height="90" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="60" height="90" fill="#8b5cf6"/>
+  <ellipse cx="30" cy="20" rx="15" ry="15" fill="#1e3a5f"/>
+  <text x="30" y="70" fill="#fff" font-size="10" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">BUDDY</text>
+
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60" height="100" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+
+  <rect x="20" y="60" width="20" height="30" rx="0" fill="#3d2817"/>
+  <rect x="15" y="20" width="30" height="40" rx="4" fill="#fbbf24"/>
+  <rect x="10" y="25" width="5" height="30" rx="0" fill="#fde047"/>
+  <rect x="45" y="25" width="5" height="30" rx="0" fill="#fde047"/>
+  <text x="30" y="90" fill="#fbbf24" font-size="10" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">TROPHY</text>
+
+</svg>

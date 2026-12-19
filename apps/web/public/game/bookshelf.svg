@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="140" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="300" height="140" fill="#1a1a2e"/>
+  <rect x="10" y="10" width="280" height="120" rx="4" fill="#2d2d4a"/>
+  <rect x="20" y="20" width="260" height="40" rx="0" fill="#1a1a2e"/>
+  <rect x="20" y="70" width="260" height="40" rx="0" fill="#1a1a2e"/>
+  <!-- Books shelf 1 -->
+  <rect x="30" y="25" width="15" height="30" rx="0" fill="#ec4899"/>
+  <rect x="48" y="25" width="12" height="30" rx="0" fill="#3b82f6"/>
+  <rect x="63" y="25" width="18" height="30" rx="0" fill="#22c55e"/>
+  <rect x="85" y="25" width="14" height="30" rx="0" fill="#f97316"/>
+  <rect x="102" y="25" width="16" height="30" rx="0" fill="#8b5cf6"/>
+  <rect x="121" y="25" width="14" height="30" rx="0" fill="#06b6d4"/>
+  <rect x="138" y="25" width="18" height="30" rx="0" fill="#ec4899"/>
+  <!-- Books shelf 2 -->
+  <rect x="30" y="75" width="14" height="30" rx="0" fill="#06b6d4"/>
+  <rect x="47" y="75" width="16" height="30" rx="0" fill="#ec4899"/>
+  <rect x="66" y="75" width="12" height="30" rx="0" fill="#3b82f6"/>
+  <rect x="81" y="75" width="18" height="30" rx="0" fill="#22c55e"/>
+  <rect x="102" y="75" width="14" height="30" rx="0" fill="#8b5cf6"/>
+  <rect x="119" y="75" width="16" height="30" rx="0" fill="#f97316"/>
+  <rect x="138" y="75" width="12" height="30" rx="0" fill="#06b6d4"/>
+  <text x="150" y="130" fill="#8b9bb8" font-size="14" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">BOOKSHELF</text>
+
+</svg>

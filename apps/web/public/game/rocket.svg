@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80" height="160" viewBox="0 0 80 160" xmlns="http://www.w3.org/2000/svg">
+
+  <rect x="25" y="20" width="30" height="100" rx="4" fill="#374151"/>
+  <circle cx="40" cy="15" r="12" fill="#ec4899"/>
+  <rect x="15" y="100" width="10" height="30" rx="0" fill="#f97316"/>
+  <rect x="55" y="100" width="10" height="30" rx="0" fill="#f97316"/>
+  <rect x="35" y="120" width="10" height="20" rx="0" fill="#fbbf24"/>
+  <text x="40" y="145" fill="#fbbf24" font-size="10" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">ROCKET</text>
+
+</svg>

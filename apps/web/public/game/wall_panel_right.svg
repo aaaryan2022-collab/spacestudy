@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80" height="500" viewBox="0 0 80 500" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="80" height="500" fill="#1a2340"/>
+  <rect x="10" y="50" width="60" height="4" rx="0" fill="#35e0ff44"/>
+  <rect x="10" y="150" width="60" height="4" rx="0" fill="#35e0ff44"/>
+  <rect x="10" y="250" width="60" height="4" rx="0" fill="#35e0ff44"/>
+  <rect x="10" y="350" width="60" height="4" rx="0" fill="#35e0ff44"/>
+  <rect x="10" y="450" width="60" height="4" rx="0" fill="#35e0ff44"/>
+  <text x="40" y="250" fill="#35e0ff" font-size="12" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">WALL
+PANEL</text>
+
+</svg>

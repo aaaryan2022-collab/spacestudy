@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="480" height="60" viewBox="0 0 480 60" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="480" height="60" fill="#1a2340"/>
+  <rect x="10" y="10" width="460" height="40" rx="4" fill="#0d1120"/>
+  <rect x="20" y="15" width="100" height="10" rx="2" fill="#35e0ff44"/>
+  <rect x="140" y="15" width="80" height="10" rx="2" fill="#f9731644"/>
+  <rect x="240" y="15" width="120" height="10" rx="2" fill="#22c55e44"/>
+  <rect x="380" y="15" width="80" height="10" rx="2" fill="#8b5cf644"/>
+  <text x="240" y="35" fill="#35e0ff" font-size="14" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">CONSOLE</text>
+
+</svg>
