@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HomeIcon, RocketLaunchIcon, ChartBarIcon, Cog6ToothIcon, UserCircleIcon, ArrowRightOnRectangleIcon, XMarkIcon, ClockIcon } from '@heroicons/react/24/outline';
+import { HomeIcon, RocketLaunchIcon, ChartBarIcon, Cog6ToothIcon, UserCircleIcon, ArrowRightOnRectangleIcon, XMarkIcon, ClockIcon, UsersIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: HomeIcon },
   { name: 'Spaceship', href: '/dashboard/spaceship', icon: RocketLaunchIcon },
   { name: 'Focus', href: '/dashboard/focus', icon: ClockIcon },
+  { name: 'Room', href: '/game', icon: UsersIcon },
   { name: 'Statistics', href: '/dashboard/stats', icon: ChartBarIcon },
   { name: 'Profile', href: '/dashboard/profile', icon: UserCircleIcon },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon },

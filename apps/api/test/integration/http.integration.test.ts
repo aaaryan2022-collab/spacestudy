@@ -72,7 +72,7 @@ describe.skipIf(!dbAvailable)("HTTP against real Postgres", () => {
       url: "/api/v1/auth/register",
       payload: {
         email,
-        username: `dupb_${userId}`,
+        username: `dupb_${userId.replaceAll("-", "").slice(0, 12)}`,
         password: "correct-horse-battery-9",
         timezone: "UTC",
       },
@@ -80,10 +80,9 @@ describe.skipIf(!dbAvailable)("HTTP against real Postgres", () => {
     expect(res.statusCode).toBe(409);
     expect(res.json().error.code).toBe("EMAIL_TAKEN");
 
-    const count = Number(
-      await db.$queryRaw`SELECT count(*)::int FROM users WHERE email = ${email}`,
-    );
-    expect(count).toBe(1);
+    const rows = await db.$queryRaw<{ count: number }[]>`
+      SELECT count(*)::int AS count FROM users WHERE email = ${email}`;
+    expect(Number(rows[0]?.count)).toBe(1);
   });
 
   it("concurrent double start: exactly one 200 and one 409 TOO_MANY_OPEN_SESSIONS", async () => {
@@ -92,13 +91,13 @@ describe.skipIf(!dbAvailable)("HTTP against real Postgres", () => {
       app.inject({
         method: "POST",
         url: "/api/v1/focus/start",
-        headers: { authorization: `Bearer ${token}`, "idempotency-key": "race-a" },
+        headers: { authorization: `Bearer ${token}`, "idempotency-key": "race-aaaa" },
         payload: START,
       }),
       app.inject({
         method: "POST",
         url: "/api/v1/focus/start",
-        headers: { authorization: `Bearer ${token}`, "idempotency-key": "race-b" },
+        headers: { authorization: `Bearer ${token}`, "idempotency-key": "race-bbbb" },
         payload: START,
       }),
     ]);
@@ -196,8 +195,9 @@ describe.skipIf(!dbAvailable)("HTTP against real Postgres", () => {
     // The sweep's own count is racy (a lazy path may win the row lock first
     // and leave it nothing to claim); the lazy paths are deterministic:
     // whichever of the three won, every read now sees the completed row.
-    expect(results[1]?.status).toBe("completed");
-    expect(results[2]?.status).toBe("completed");
+    // settleIfDue returns the completed row; active() returns null for completed sessions.
+    expect(results[2]).not.toBeNull();
+    expect(results[2]!.status).toBe("completed");
 
     const events = await db.outbox_events.findMany({ where: { aggregate_id: view.id } });
     expect(events.filter((e) => e.event_type === "FocusCompleted")).toHaveLength(1);

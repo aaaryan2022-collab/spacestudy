@@ -1,6 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useAuth } from '@/lib/auth-context';
+import { api, type StatsSummary, type Spaceship, type Astronaut } from '@/lib/api';
+import { useFocusTimer, useNearDesk } from './hooks';
+import { focusTimer } from './timer-store';
 import {
   HomeIcon,
   UsersIcon,
@@ -14,9 +18,11 @@ import {
   PauseIcon,
   StopIcon,
   ArrowUpOnSquareIcon,
+  SparklesIcon,
+  ShieldCheckIcon,
+  ClockIcon,
+  UserCircleIcon,
 } from '@heroicons/react/24/outline';
-import { useFocusTimer, useNearDesk } from './hooks';
-import { focusTimer } from './timer-store';
 
 function formatClock(ms: number) {
   const total = Math.ceil(ms / 1000);
@@ -25,7 +31,24 @@ function formatClock(ms: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function formatDuration(seconds: number): string {
+  if (seconds < 60) return `${seconds}s`;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+  if (hours > 0) {
+    return `${hours}h ${minutes}m${secs > 0 ? ` ${secs}s` : ''}`;
+  }
+  return `${minutes}m${secs > 0 ? ` ${secs}s` : ''}`;
+}
+
 export function GameHud() {
+  const { user, loading: authLoading } = useAuth();
+  const [stats, setStats] = useState<StatsSummary | null>(null);
+  const [spaceship, setSpaceship] = useState<Spaceship | null>(null);
+  const [astronaut, setAstronaut] = useState<Astronaut | null>(null);
+  const [loading, setLoading] = useState(true);
+
   const timer = useFocusTimer();
   const nearDesk = useNearDesk();
   const running = timer.status === 'running';
@@ -42,9 +65,57 @@ export function GameHud() {
     return 'Start Study';
   }, [running, paused, finished]);
 
+  useEffect(() => {
+    if (!user) return;
+    async function load() {
+      try {
+        const [s, sp, a] = await Promise.all([
+          api.stats.summary('week'),
+          api.spaceship.getMine(),
+          api.astronaut.getMine(),
+        ]);
+        setStats(s);
+        setSpaceship(sp);
+        setAstronaut(a);
+      } catch (err) {
+        console.error('Failed to load HUD data:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, [user]);
+
+  // Loading state
+  if (authLoading || loading) {
+    return (
+      <div className="pointer-events-none absolute inset-0 select-none font-display text-white">
+        <div className="absolute inset-x-0 top-24 flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-space-950/80 px-7 py-4 shadow-glow backdrop-blur animate-pulse">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-cyan-300">
+              Focus Timer
+            </div>
+            <div className="h-12 w-48 bg-space-800 rounded-lg" />
+            <div className="h-1.5 w-56 bg-space-800 rounded-full" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  const displayName = user.displayName ?? user.username;
+  const focusMinutes = (user.focusDefaults?.focusMinutes ?? 25) as 5 | 10 | 15 | 25 | 45 | 60 | 90 | 120;
+  const breakMinutes = (user.focusDefaults?.breakMinutes ?? 5) as 0 | 5 | 10 | 15 | 30;
+  const sessionsCompleted = stats?.sessionsCompleted ?? 0;
+  const currentStreak = stats?.currentStreak ?? 0;
+  const totalFocusSeconds = stats?.focusSeconds ?? 0;
+  const environmentTheme = spaceship?.environmentTheme ?? 'starter';
+
   return (
     <div className="pointer-events-none absolute inset-0 select-none font-display text-white">
-      {/* Top-left: profile + XP */}
+      {/* Top-left: profile + streak/XP */}
       <div className={`absolute left-4 top-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/10 bg-space-950/70 p-3 pr-5 shadow-glow backdrop-blur">
           <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#5b4bd6] to-[#8a6bff] text-2xl ring-2 ring-white/20">
@@ -52,60 +123,57 @@ export function GameHud() {
           </div>
           <div className="min-w-[180px]">
             <div className="flex items-center gap-2">
-              <span className="text-lg font-semibold">NovaDreamer</span>
-              <span className="text-base">👑</span>
+              <span className="text-lg font-semibold">{displayName}</span>
+              {currentStreak > 0 && (
+                <span className="text-base" title={`${currentStreak} day streak`}>🔥</span>
+              )}
             </div>
-            <div className="text-xs text-space-300">Level 12 • Astronaut</div>
+            <div className="text-xs text-space-300">
+              {sessionsCompleted} session{sessionsCompleted !== 1 ? 's' : ''} completed • {formatDuration(totalFocusSeconds)} total focus
+            </div>
             <div className="mt-2 flex items-center gap-2">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-space-800">
-                <div className="h-full rounded-full bg-[#5b4bd6]" style={{ width: '78%' }} />
+                <div
+                  className="h-full rounded-full bg-[#5b4bd6]"
+                  style={{ width: `${Math.min(100, Math.max(0, (currentStreak / 7) * 100))}%` }}
+                />
               </div>
-              <span className="text-[11px] tabular-nums text-space-300">780 / 1,000 XP</span>
+              <span className="text-[11px] tabular-nums text-space-300">
+                {currentStreak} day streak
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Left: collapsible sidebar */}
+      {/* Left: collapsible sidebar (minimal) */}
       <div className={`absolute left-4 top-1/2 -translate-y-1/2 transition-opacity duration-300 ${hudFade}`}>
         <Sidebar />
       </div>
 
-      {/* Top-right: currency + friends + settings */}
+      {/* Top-right: theme + settings */}
       <div className={`absolute right-4 top-4 flex items-center gap-3 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-          <span className="text-lg">💎</span>
-          <span className="text-sm font-semibold tabular-nums">250</span>
-        </div>
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-          <span className="text-lg">⭐</span>
-          <span className="text-sm font-semibold tabular-nums">42</span>
-        </div>
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-          <span className="h-2 w-2 rounded-full bg-success-400" />
-          <span className="text-xs">Online Friends</span>
-          <span className="text-xs text-space-400">(3)</span>
+          <SparklesIcon className="h-4 w-4 text-amber-400" />
+          <span className="text-xs text-space-300 capitalize">{environmentTheme}</span>
         </div>
         <div className="pointer-events-auto grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-space-950/70 backdrop-blur">
           <Cog6ToothIcon className="h-5 w-5 text-space-300" />
         </div>
       </div>
 
-      {/* Bottom-left: room card */}
+      {/* Bottom-left: personal ship card (honest: roomId=null) */}
       <div className={`absolute bottom-4 left-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/10 bg-space-950/70 p-3 pr-4 backdrop-blur">
           <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#2b3a68] text-xl">🪐</div>
           <div>
-            <div className="text-xs text-space-400">Current Room</div>
-            <div className="text-sm font-semibold">Study Hub</div>
+            <div className="text-xs text-space-400">Your Ship</div>
+            <div className="text-sm font-semibold">{displayName}'s Ship</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-xs text-space-300">
               <span className="h-1.5 w-1.5 rounded-full bg-success-400" />
-              4 / 8 players
+              Personal session
             </div>
           </div>
-          <button className="ml-2 rounded-lg bg-[#6C4CF1] px-3 py-1.5 text-xs font-semibold hover:brightness-110">
-            Leave
-          </button>
         </div>
       </div>
 
@@ -147,7 +215,7 @@ export function GameHud() {
                 onClick={() => {
                   if (running) focusTimer.pause();
                   else if (paused) focusTimer.resume();
-                  else focusTimer.start();
+                  else focusTimer.start({ focusMinutes, breakMinutes });
                 }}
                 className="flex items-center gap-2 rounded-lg bg-success-500 px-5 py-2 text-sm font-semibold text-white shadow-glow-green hover:brightness-110"
               >
@@ -224,7 +292,6 @@ function Sidebar() {
 }
 
 function Minimap() {
-  // Tiny abstract map: a few dots + the player marker, top-right corner.
   return (
     <svg viewBox="0 0 96 80" className="h-full w-full">
       <rect x="6" y="6" width="84" height="68" rx="8" fill="#1a2140" stroke="#3d4d7d" strokeWidth="2" />
@@ -236,4 +303,3 @@ function Minimap() {
     </svg>
   );
 }
-

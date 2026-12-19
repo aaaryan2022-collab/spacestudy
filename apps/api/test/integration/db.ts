@@ -100,5 +100,5 @@ export async function backdateSession(db: PrismaClient, sessionId: string): Prom
        SET started_at    = started_at    - interval '2 hours',
            ends_at       = ends_at       - interval '2 hours',
            break_ends_at = break_ends_at - interval '2 hours'
-     WHERE id = ${sessionId}`;
+     WHERE id = ${sessionId}::uuid`;
 }

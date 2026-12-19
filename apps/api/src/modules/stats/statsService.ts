@@ -62,7 +62,7 @@ export class StatsService {
       // Use INSERT ON CONFLICT DO NOTHING via $executeRaw: returns affected row count.
       // 1 = first delivery (row inserted), 0 = replay (conflict, no insert).
       const result = await tx.$executeRaw<bigint>(
-        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}) ON CONFLICT DO NOTHING`
+        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}::uuid) ON CONFLICT DO NOTHING`
       );
       const firstDelivery = Number(result) === 1;
       if (!firstDelivery) return false;
@@ -97,7 +97,7 @@ export class StatsService {
       // Use INSERT ON CONFLICT DO NOTHING via $executeRaw: returns affected row count.
       // 1 = first delivery (row inserted), 0 = replay (conflict, no insert).
       const result = await tx.$executeRaw<bigint>(
-        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}) ON CONFLICT DO NOTHING`
+        Prisma.sql`INSERT INTO stat_rollup_applied (focus_session_id) VALUES (${payload.sessionId}::uuid) ON CONFLICT DO NOTHING`
       );
       const firstDelivery = Number(result) === 1;
       if (!firstDelivery) return false;

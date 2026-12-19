@@ -1,6 +1,7 @@
 import { useSyncExternalStore, useEffect, useState } from 'react';
 import { TimerState, focusTimer } from './timer-store';
 import { nearDesk } from './signals';
+import type { FocusSession } from '@/lib/api';
 
 /**
  * Server-backed FocusTimerStore that derives remaining time from the server's
@@ -26,4 +27,14 @@ export function useFocusTimer(): TimerState {
 
 export function useNearDesk(): boolean {
   return useSyncExternalStore(nearDesk.subscribe, () => nearDesk.isNear);
+}
+
+/**
+ * The server session the timer is currently tracking (running or paused).
+ * Null when the timer is idle. Backed by the same store as `useFocusTimer`.
+ */
+export function useFocusSession(): FocusSession | null {
+  const snapshot = useSyncExternalStore(focusTimer.subscribe, focusTimer.getSnapshot);
+  void snapshot;
+  return focusTimer.getActiveSession();
 }

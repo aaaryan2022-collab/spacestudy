@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { WORLD, WALLS, DESK_ZONE, PLAYER, NPCS, PROPS, propFootY } from './layout';
+import { WORLD, WALLS, DESK_ZONE, PLAYER, NPCS, PROPS, propFootY, getPlayerName, getPlayerTexture } from './layout';
 import { focusTimer } from './timer-store';
 import { nearDesk } from './signals';
 
@@ -66,12 +66,12 @@ export class RoomScene extends Phaser.Scene {
       this.nameTags.push({ tag: this.addNameTag(n.name, npc), target: npc });
     }
 
-    // Local player.
-    this.player = this.physics.add.sprite(PLAYER.startX, PLAYER.startY, PLAYER.texture);
+    // Local player (name + texture from authenticated user).
+    this.player = this.physics.add.sprite(PLAYER.startX, PLAYER.startY, getPlayerTexture());
     const pbody = this.player.body as Phaser.Physics.Arcade.Body;
     pbody.allowGravity = false;
     pbody.collideWorldBounds = true;
-    this.nameTags.push({ tag: this.addNameTag(PLAYER.name, this.player, true), target: this.player });
+    this.nameTags.push({ tag: this.addNameTag(getPlayerName(), this.player, true), target: this.player });
 
     // Collisions: player vs each wall/furniture static body, and vs NPCs.
     for (const body of solids) {

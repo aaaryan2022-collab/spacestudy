@@ -1,110 +1,198 @@
-import { api } from '@/lib/api';
+import { api, type FocusSession, type StartFocusInput } from '@/lib/api';
+
+type Session = FocusSession;
 
 export type TimerState = {
   status: 'idle' | 'running' | 'paused' | 'finished';
-  /** Remaining ms (0 when idle or finished). */
+  /** 'focus' until the focus block ends; 'break' while a break follows. */
+  phase: 'focus' | 'break';
+  /** Remaining ms of the current phase (0 when idle or finished). */
   remainingMs: number;
   totalMs: number;
 };
 
+export type TimerStartInput = Pick<StartFocusInput, 'focusMinutes' | 'breakMinutes' | 'roomId'>;
+
 /**
- * Server-backed FocusTimerStore that derives remaining time from the server's
- * `endsAt` and `serverNow` (clock offset). On mount and every 30 s (and on
- * tab focus), it refreshes the view from `GET /focus/active` so the countdown
- * stays accurate even when the tab is in the background or the device clock
- * drifts.
+ * Server-owned focus timer. The API is the source of truth: start/pause/
+ * resume/end all hit `api.focus.*` with the session's optimistic `version`,
+ * and `refreshFromServer()` re-reads the active session so the countdown stays
+ * accurate across tab backgrounding and clock drift.
  *
- * Design principle: The server owns the timer. The client derives remaining time
- * as: remaining = endsAt - (Date.now() + clockOffset), where clockOffset is
- * re-synced every 30 s and on tab focus (visibilitychange).
+ * A module singleton shared by every surface that embeds it: the /game HUD
+ * and the dashboard Focus page track the same session.
  */
 export class FocusTimerStore {
-  private snapshot: TimerState = { status: 'idle', remainingMs: 0, totalMs: 0 };
-  private endAt = 0; // local deadline, adjusted via clockOffset
-  private clockOffset = 0; // serverNow - midpointOfRequest, ms
-  private refreshTimer: NodeJS.Timeout | null = null;
+  private snapshot: TimerState = { status: 'idle', phase: 'focus', remainingMs: 0, totalMs: 0 };
+  private activeSession: Session | null = null;
+  private lastVersion = 0;
+  private refreshTimer: ReturnType<typeof setInterval> | null = null;
+  private cleanupVisibility: (() => void) | null = null;
   private readonly listeners = new Set<() => void>();
-  private cleanupRefreshCycle: (() => void) | null = null;
+  private mutating = false;
 
-  /** Live, derived state. Does not mutate the stable `snapshot` while running
-   *  (so React's stable-snapshot contract holds); returns a fresh object with
-   *  the current remaining ms. */
   read(): TimerState {
-    if (this.snapshot.status === 'running') {
-      const remainingMs = Math.max(0, this.endAt - Date.now() - this.clockOffset);
+    if (this.snapshot.status === 'running' && this.activeSession) {
+      const { phase, endAtMs } = this.phaseOf(this.activeSession);
+      const remainingMs = Math.max(0, endAtMs - Date.now());
       if (remainingMs <= 0) {
         this.finish();
         return this.snapshot;
       }
-      return { ...this.snapshot, remainingMs };
+      return { ...this.snapshot, phase, totalMs: this.snapshot.totalMs, remainingMs };
     }
     return this.snapshot;
   }
 
   getSnapshot = () => this.snapshot;
 
-  /** Refresh the timer from the server's active session view. Computes endAt and
-   * clockOffset from the session's remainingMs + elapsedMs and serverNow. */
+  getActiveSession = () => this.activeSession;
+
+  getActiveVersion = () => this.lastVersion;
+
+  /**
+   * Create a real focus session on the server. Resolves the session or
+   * rejects with the API error so callers can toast specific codes.
+   */
+  start(input?: Partial<TimerStartInput>, idempotencyKey?: string): Promise<Session> {
+    if (this.snapshot.status !== 'idle' && this.snapshot.status !== 'finished') {
+      return Promise.reject(new Error('A focus session is already active.'));
+    }
+    this.mutating = true;
+    return api
+      .focus.start(
+        {
+          focusMinutes: input?.focusMinutes ?? 25,
+          breakMinutes: input?.breakMinutes ?? 0,
+          roomId: null,
+        },
+        idempotencyKey ?? crypto.randomUUID()
+      )
+      .then((session) => {
+        this.adopt(session);
+        this.startRefreshCycle();
+        this.emit();
+        return session;
+      })
+      .catch((err) => {
+        this.emit();
+        throw err;
+      })
+      .finally(() => {
+        this.mutating = false;
+      });
+  }
+
+  /** Resolves true when the mutation succeeded (or the session wasn't active). */
+  pause(): Promise<boolean> {
+    if (this.snapshot.status !== 'running' || !this.activeSession) return Promise.resolve(true);
+    return this.mutate(() => api.focus.pause(this.activeSession!.id, this.lastVersion));
+  }
+
+  resume(): Promise<boolean> {
+    if (this.snapshot.status !== 'paused' || !this.activeSession) return Promise.resolve(true);
+    return this.mutate(() => api.focus.resume(this.activeSession!.id, this.lastVersion));
+  }
+
+  /**
+   * End the active session on the server, then go idle. Resolves on success
+   * (including 409 resync) or rejects if both the mutation and the fallback
+   * resync failed.
+   */
+  stop(): Promise<void> {
+    const session = this.activeSession;
+    this.activeSession = null;
+    this.lastVersion = 0;
+    this.snapshot = { status: 'idle', phase: 'focus', remainingMs: 0, totalMs: 0 };
+    this.clearRefresh();
+    this.emit();
+    if (!session) return Promise.resolve();
+    return api.focus
+      .end(session.id, session.version)
+      .then(() => {})
+      .catch(async (err: unknown) => {
+        // Stale version (worker completed it first): resync and treat as done.
+        const status = (err as { status?: number }).status;
+        if (status === 409) {
+          await this.refreshFromServer();
+          return;
+        }
+        throw err;
+      });
+  }
+
+  /** Mark a locally-detected completion without a server mutation. */
+  finish() {
+    this.snapshot = { ...this.snapshot, status: 'finished', remainingMs: 0 };
+    this.clearRefresh();
+    this.emit();
+  }
+
+  /**
+   * Adopt a session the page already loaded from the API (e.g. the Focus page
+   * started it). `null` clears the store and stops polling.
+   */
+  syncFromSession(session: Session | null) {
+    if (session && (session.status === 'completed' || session.status === 'cancelled')) {
+      this.stop();
+      return;
+    }
+    this.adopt(session);
+    if (!session) return;
+    this.snapshot = {
+      status: session.status === 'paused' ? 'paused' : 'running',
+      phase: this.phaseOf(session).phase,
+      remainingMs: Math.max(0, this.phaseOf(session).endAtMs - Date.now()),
+      totalMs: (session.focusDurationS + session.breakDurationS) * 1000,
+    };
+    this.startRefreshCycle();
+    this.emit();
+  }
+
+  /** Re-read the active session from the server and derive the countdown. */
   async refreshFromServer() {
     try {
       const { session } = await api.focus.getActive();
-      if (!session) {
-        this.stop();
+      if (!session || session.status === 'completed' || session.status === 'cancelled') {
+        if (this.activeSession || this.snapshot.status !== 'idle') {
+          this.activeSession = null;
+          this.lastVersion = 0;
+          this.snapshot = { status: 'idle', phase: 'focus', remainingMs: 0, totalMs: 0 };
+          this.clearRefresh();
+        }
+        this.emit();
         return;
       }
-      // The server provides: elapsedMs (time already focused) and
-      // remainingMs (time left).
-      // We set our local endAt so that: remaining = endAt - Date.now() - clockOffset.
-      // With clockOffset = 0, endAt = Date.now() + remainingMs.
-      this.endAt = Date.now() + session.remainingMs;
-      this.clockOffset = 0;
+      this.adopt(session);
+      this.snapshot = {
+        status: session.status === 'paused' ? 'paused' : 'running',
+        phase: this.phaseOf(session).phase,
+        remainingMs: this.phaseOf(session).endAtMs > Date.now() ? Math.max(0, this.phaseOf(session).endAtMs - Date.now()) : 0,
+        totalMs: (session.focusDurationS + session.breakDurationS) * 1000,
+      };
       this.emit();
     } catch (err) {
       console.error('Failed to refresh focus timer from server:', err);
     }
   }
 
-  start() {
-    if (this.snapshot.status === 'finished') this.stop();
-    this.refreshFromServer().then(() => {
-      // After refresh, if we have a session, we're running. If not, fallback to local timer.
-      if (this.snapshot.status === 'running') return;
-      if (this.endAt === 0) {
-        // Fallback: local 25-min timer, clockOffset 0
-        this.endAt = Date.now() + 25 * 60 * 1000;
-        this.clockOffset = 0;
-      }
-      this.snapshot = {
-        status: 'running',
-        remainingMs: Math.max(0, this.endAt - Date.now() - this.clockOffset),
-        totalMs: Math.max(0, this.endAt - Date.now() - this.clockOffset),
-      };
-      this.emit();
-    });
-  }
-
-  pause() {
-    const s = this.read();
-    if (s.status !== 'running') return;
-    this.snapshot = { status: 'paused', remainingMs: s.remainingMs, totalMs: s.totalMs };
-    this.emit();
-  }
-
-  resume() {
-    if (this.snapshot.status !== 'paused') return;
-    // When resuming, we keep the same endAt and just re-derive remaining.
-    this.snapshot = {
-      status: 'running',
-      remainingMs: Math.max(0, this.endAt - Date.now() - this.clockOffset),
-      totalMs: this.snapshot.totalMs,
+  /** Poll every 30 s and on tab focus; the poller self-stops when idle. */
+  startRefreshCycle() {
+    this.clearRefresh();
+    void this.refreshFromServer();
+    this.refreshTimer = setInterval(() => {
+      if (this.snapshot.status === 'idle') this.clearRefresh();
+      else void this.refreshFromServer();
+    }, 30_000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void this.refreshFromServer();
     };
-    this.emit();
+    document.addEventListener('visibilitychange', onVisibility);
+    this.cleanupVisibility = () => document.removeEventListener('visibilitychange', onVisibility);
   }
 
-  stop() {
-    this.snapshot = { status: 'idle', remainingMs: 0, totalMs: 0 };
-    this.clearRefreshTimer();
-    this.emit();
+  stopRefreshCycle() {
+    this.clearRefresh();
   }
 
   subscribe = (listener: () => void) => {
@@ -112,45 +200,58 @@ export class FocusTimerStore {
     return () => {
       this.listeners.delete(listener);
     };
-  };
-
-  private finish() {
-    this.snapshot = { status: 'finished', remainingMs: 0, totalMs: this.snapshot.totalMs };
-    this.clearRefreshTimer();
-    this.emit();
   }
 
-  private clearRefreshTimer() {
+  private adopt(session: Session | null) {
+    this.activeSession = session;
+    this.lastVersion = session ? session.version : 0;
+  }
+
+  private phaseOf(session: Session): { phase: TimerState['phase']; endAtMs: number } {
+    const focusEndMs = new Date(session.endsAt).getTime();
+    if (session.breakEndsAt && Date.now() >= focusEndMs) {
+      return { phase: 'break', endAtMs: new Date(session.breakEndsAt).getTime() };
+    }
+    return { phase: 'focus', endAtMs: focusEndMs };
+  }
+
+  private async mutate(op: () => Promise<Session>): Promise<boolean> {
+    if (this.mutating) return false;
+    this.mutating = true;
+    try {
+      const updated = await op();
+      this.adopt(updated);
+      this.snapshot = {
+        status: updated.status === 'paused' ? 'paused' : 'running',
+        phase: this.phaseOf(updated).phase,
+        remainingMs: Math.max(0, this.phaseOf(updated).endAtMs - Date.now()),
+        totalMs: (updated.focusDurationS + updated.breakDurationS) * 1000,
+      };
+      this.emit();
+      return true;
+    } catch (err) {
+      // Stale version (409) or session already ended: resync from the server.
+      console.error('Focus mutation failed, resyncing:', err);
+      await this.refreshFromServer();
+      return false;
+    } finally {
+      this.mutating = false;
+    }
+  }
+
+  private clearRefresh() {
     if (this.refreshTimer) {
-      clearTimeout(this.refreshTimer);
+      clearInterval(this.refreshTimer);
       this.refreshTimer = null;
+    }
+    if (this.cleanupVisibility) {
+      this.cleanupVisibility();
+      this.cleanupVisibility = null;
     }
   }
 
   private emit() {
     for (const l of this.listeners) l();
-  }
-
-  /** Start the 30s refresh timer and the visibilitychange listener. */
-  startRefreshCycle() {
-    this.clearRefreshTimer();
-    // Refresh immediately, then every 30 s.
-    this.refreshFromServer();
-    this.refreshTimer = setTimeout(() => {
-      this.refreshFromServer();
-      this.refreshTimer = setInterval(() => this.refreshFromServer(), 30_000);
-    }, 0);
-    // On tab focus, refresh once.
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        this.refreshFromServer();
-      }
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    // Store cleanup ref so caller can remove listener on unmount
-    this.cleanupRefreshCycle = () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
   }
 }
 

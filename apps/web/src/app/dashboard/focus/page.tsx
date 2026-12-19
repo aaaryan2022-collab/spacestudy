@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { api, type FocusSession, type StartFocusInput } from '@/lib/api';
-import { useFocusTimer } from '@/game/hooks';
+import { useFocusTimer, useFocusSession } from '@/game/hooks';
 import { focusTimer } from '@/game/timer-store';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -21,7 +21,6 @@ const BREAK_MINUTES_OPTIONS = [0, 5, 10, 15, 30] as const;
 export default function FocusPage() {
   const { user } = useAuth();
   const { addToast } = useToast();
-  const [activeSession, setActiveSession] = useState<FocusSession | null>(null);
   const [history, setHistory] = useState<FocusSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
@@ -32,47 +31,40 @@ export default function FocusPage() {
     breakMinutes: 5,
     roomId: null,
   });
-  const [isBreak, setIsBreak] = useState(false);
-  const sessionVersionRef = useRef(0);
 
-  // Server-backed timer store - derives remaining from server's endsAt + clock offset
+  // Server-backed timer store — derives remaining from server's endsAt/breakEndsAt
   const timer = useFocusTimer();
-  const timeRemaining = timer.remainingMs;
+  const activeSession = useFocusSession();
 
+  // Break detection derived from server's breakEndsAt
+  const isBreak = activeSession
+    ? activeSession.status === 'running' &&
+      activeSession.breakEndsAt &&
+      Date.now() >= new Date(activeSession.endsAt).getTime()
+    : false;
+
+  // Load history on mount; active session comes from the shared store (populated
+  // by refresh cycle and by the start mutation).
   useEffect(() => {
-    loadData();
+    loadHistory();
   }, []);
 
-  // The server-owned store owns the countdown (derived from endsAt/breakEndsAt
-  // + server clock), so no local interval is needed here.
-  useEffect(() => {
-    if (activeSession && timer.remainingMs <= 0 && activeSession.breakEndsAt) {
-      setIsBreak(true);
-    } else if (!activeSession) {
-      setIsBreak(false);
-    }
-  }, [activeSession, timer.remainingMs]);
-
-  // Start the 30s refresh + visibilitychange listener when a session is active
+  // Kick off the 30s refresh + visibility listener when a session is active.
+  // The store's start/stop methods manage their own refresh cycles, but this
+  // effect ensures we start polling if the session was already running on mount.
   useEffect(() => {
     if (activeSession) {
       focusTimer.startRefreshCycle();
     }
   }, [activeSession]);
 
-  const loadData = async () => {
+  const loadHistory = async () => {
     try {
-      const [sessionData, historyData] = await Promise.all([
-        api.focus.getActive(),
-        api.focus.history(10),
-      ]);
-      setActiveSession(sessionData.session);
-      // History items have fewer fields than FocusSession - use unknown first then cast
-      setHistory(historyData.items as unknown as FocusSession[]);
-      sessionVersionRef.current = sessionData.session?.version ?? 0;
+      const { items } = await api.focus.history(10);
+      setHistory(items as unknown as FocusSession[]);
     } catch (err) {
-      console.error('Failed to load focus data:', err);
-      addToast({ type: 'error', title: 'Failed to load', message: 'Could not load focus data.' });
+      console.error('Failed to load focus history:', err);
+      addToast({ type: 'error', title: 'Failed to load', message: 'Could not load focus history.' });
     } finally {
       setLoading(false);
     }
@@ -82,14 +74,12 @@ export default function FocusPage() {
     setStarting(true);
     try {
       const idempotencyKey = generateIdempotencyKey();
-      const session = await api.focus.start(formData, idempotencyKey);
-      setActiveSession(session);
-      sessionVersionRef.current = session.version;
+      await focusTimer.start({ ...formData, roomId: null }, idempotencyKey);
       setShowStartModal(false);
       addToast({ type: 'success', title: 'Session started!', message: 'Stay focused!' });
     } catch (err: unknown) {
-      const apiError = err as { code?: string; message?: string };
-      if (apiError.code === 'TOO_MANY_OPEN_SESSIONS') {
+      const apiError = err as { code?: string; message?: string; status?: number };
+      if (apiError.code === 'TOO_MANY_OPEN_SESSIONS' || apiError.status === 409) {
         addToast({ type: 'error', title: 'Session already active', message: 'You already have an active focus session.' });
       } else if (apiError.code === 'IDEMPOTENCY_KEY_REUSED') {
         addToast({ type: 'error', title: 'Duplicate request', message: 'This session was already started.' });
@@ -107,10 +97,9 @@ export default function FocusPage() {
     if (!activeSession) return;
     setMutating('pause');
     try {
-      const session = await api.focus.pause(activeSession.id, sessionVersionRef.current);
-      setActiveSession(session);
-      sessionVersionRef.current = session.version;
-      addToast({ type: 'info', title: 'Paused', message: 'Take a breather.' });
+      const ok = await focusTimer.pause();
+      if (!ok) addToast({ type: 'warning', title: 'Out of sync', message: 'Refreshed from server.' });
+      else addToast({ type: 'info', title: 'Paused', message: 'Take a breather.' });
     } catch (err) {
       addToast({ type: 'error', title: 'Failed to pause', message: 'Please try again.' });
     } finally {
@@ -122,10 +111,9 @@ export default function FocusPage() {
     if (!activeSession) return;
     setMutating('resume');
     try {
-      const session = await api.focus.resume(activeSession.id, sessionVersionRef.current);
-      setActiveSession(session);
-      sessionVersionRef.current = session.version;
-      addToast({ type: 'success', title: 'Resumed', message: 'Back to focus!' });
+      const ok = await focusTimer.resume();
+      if (!ok) addToast({ type: 'warning', title: 'Out of sync', message: 'Refreshed from server.' });
+      else addToast({ type: 'success', title: 'Resumed', message: 'Back to focus!' });
     } catch (err) {
       addToast({ type: 'error', title: 'Failed to resume', message: 'Please try again.' });
     } finally {
@@ -137,10 +125,8 @@ export default function FocusPage() {
     if (!activeSession) return;
     setMutating('end');
     try {
-      await api.focus.end(activeSession.id, sessionVersionRef.current);
-      setActiveSession(null);
-      setIsBreak(false);
-      loadData();
+      await focusTimer.stop();
+      loadHistory();
       addToast({ type: 'success', title: 'Session complete!', message: 'Great work!' });
     } catch (err) {
       addToast({ type: 'error', title: 'Failed to end', message: 'Please try again.' });
@@ -153,10 +139,8 @@ export default function FocusPage() {
     if (!activeSession) return;
     setMutating('cancel');
     try {
-      await api.focus.end(activeSession.id, sessionVersionRef.current);
-      setActiveSession(null);
-      setIsBreak(false);
-      loadData();
+      await focusTimer.stop();
+      loadHistory();
       addToast({ type: 'warning', title: 'Session cancelled', message: 'No problem, try again later.' });
     } catch (err) {
       addToast({ type: 'error', title: 'Failed to cancel', message: 'Please try again.' });
@@ -165,10 +149,11 @@ export default function FocusPage() {
     }
   };
 
+  // Progress: timer.remainingMs is ms; focusDurationS / breakDurationS are seconds.
   const progress = activeSession
     ? isBreak
-      ? Math.max(0, 100 - (timeRemaining / (activeSession.breakDurationS || 1)) * 100)
-      : Math.max(0, 100 - (timeRemaining / activeSession.focusDurationS) * 100)
+      ? Math.max(0, 100 - (timer.remainingMs / Math.max(1, activeSession.breakDurationS * 1000)) * 100)
+      : Math.max(0, 100 - (timer.remainingMs / Math.max(1, activeSession.focusDurationS * 1000)) * 100)
     : 0;
 
   if (loading) {
@@ -211,7 +196,7 @@ export default function FocusPage() {
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <div className="font-mono text-5xl font-bold text-space-900 dark:text-white">
-                      {formatDuration(timeRemaining)}
+                      {formatDuration(Math.ceil(timer.remainingMs / 1000))}
                     </div>
                     <Badge variant={isBreak ? 'success' : 'info'} className="mt-2 text-sm px-3 py-1">
                       {isBreak ? 'Break Time' : 'Focus Time'}

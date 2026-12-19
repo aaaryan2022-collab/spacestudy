@@ -17,6 +17,10 @@ export const WALLS = [
 /** The desk zone on the raised platform (right side). E within this range. */
 export const DESK_ZONE = { x: 1150, y: 330, w: 340, h: 190 };
 
+/** Current player identity — set by GameClient on mount via the auth user. */
+export let playerName = 'NovaDreamer';
+export let playerTexture = 'nova';
+
 export const PLAYER = {
   texture: 'nova',
   name: 'NovaDreamer',
@@ -24,6 +28,20 @@ export const PLAYER = {
   startX: 800,
   startY: 640,
 } as const;
+
+/** Called once on client mount to wire the authenticated user's identity. */
+export function setPlayerIdentity(name: string, texture?: string) {
+  playerName = name;
+  if (texture) playerTexture = texture;
+}
+
+/** Read-only accessors for the scene. */
+export function getPlayerName(): string {
+  return playerName;
+}
+export function getPlayerTexture(): string {
+  return playerTexture;
+}
 
 export interface Npc {
   key: string;

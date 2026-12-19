@@ -8,7 +8,7 @@ import { computeElapsedMs } from '@spacestudy/contracts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { RocketLaunchIcon, ChartBarIcon, ClockIcon, TrophyIcon, ArrowRightIcon, FireIcon, ExclamationTriangleIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
+import { RocketLaunchIcon, ChartBarIcon, ClockIcon, TrophyIcon, ArrowRightIcon, FireIcon, ExclamationTriangleIcon, ArrowPathIcon, UsersIcon } from '@heroicons/react/24/outline';
 import { cn, formatDuration, formatDate, formatDateTime } from '@/lib/utils';
 
 const THEME_LABELS: Record<Spaceship['environmentTheme'], string> = {
@@ -197,6 +197,37 @@ export default function DashboardPage() {
                     {unlockCount} item{unlockCount === 1 ? '' : 's'} unlocked
                   </span>
                 </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Focus Together / Room card */}
+        <Card variant="hover">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle className="text-lg">Focus Together</CardTitle>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/game">
+                Enter <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center gap-4">
+              <div className="relative h-24 w-24 rounded-2xl bg-gradient-to-br from-[#6C4CF1] to-[#3fae6f] flex items-center justify-center overflow-hidden">
+                <UsersIcon className="h-12 w-12 text-white" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-space-900 dark:text-white truncate">Study Hub</p>
+                <div className="mt-2 flex items-center gap-2 text-xs text-space-500 dark:text-space-400">
+                  <span className="flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success-400" />
+                    Personal session (room coming soon)
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-space-400 dark:text-space-500">
+                  Walk up to the desk and press E to start a focus timer.
+                </p>
               </div>
             </div>
           </CardContent>
