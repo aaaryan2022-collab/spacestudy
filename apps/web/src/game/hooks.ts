@@ -26,7 +26,7 @@ export function useFocusTimer(): TimerState {
 }
 
 export function useNearDesk(): boolean {
-  return useSyncExternalStore(nearDesk.subscribe, () => nearDesk.isNear);
+  return useSyncExternalStore((cb) => nearDesk.subscribe(cb), () => nearDesk.isNear);
 }
 
 /**
