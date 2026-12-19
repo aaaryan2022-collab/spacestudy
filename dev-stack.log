@@ -1,0 +1,1272 @@
+
+> spacestudy@0.1.0 dev
+> npm run build:contracts && concurrently -n api,worker,web -c blue,magenta,green "npm run dev -w @spacestudy/api" "npm run worker -w @spacestudy/api" "npm run dev -w @spacestudy/web"
+
+
+> spacestudy@0.1.0 build:contracts
+> npm run build -w @spacestudy/contracts
+
+
+> @spacestudy/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+[api] 
+[api] > @spacestudy/api@0.1.0 dev
+[api] > node ../../scripts/run.mjs --cwd apps/api tsx watch src/main.ts
+[api] 
+[worker] 
+[worker] > @spacestudy/api@0.1.0 worker
+[worker] > node ../../scripts/run.mjs --cwd apps/api tsx watch src/worker.ts
+[worker] 
+[web] 
+[web] > @spacestudy/web@0.1.0 dev
+[web] > next dev -p 3000
+[web] 
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797674730772,"pid":1668,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797674730773,"pid":1668,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]    ▲ Next.js 15.5.29
+[web]    - Local:        http://localhost:3000
+[web]    - Network:      http://192.168.1.7:3000
+[web] 
+[web]  ✓ Starting...
+[web]  ✓ Ready in 5.9s
+[web]  ○ Compiling / ...
+[web]  ✓ Compiled / in 7.1s (588 modules)
+[web]  GET / 200 in 8213ms
+[web]  ✓ Compiled in 1382ms (249 modules)
+[api] {"level":30,"time":1797674948143,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1","req":{"method":"GET","url":"/health","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60804},"msg":"incoming request"}
+[api] {"level":30,"time":1797674948147,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1","msg":"Route GET:/health not found"}
+[api] {"level":30,"time":1797674948158,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1","res":{"statusCode":404},"responseTime":14.621699999988778,"msg":"request completed"}
+[api] {"level":30,"time":1797674948546,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-2","req":{"method":"GET","url":"/health","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60806},"msg":"incoming request"}
+[api] {"level":30,"time":1797674948547,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-2","msg":"Route GET:/health not found"}
+[api] {"level":30,"time":1797674948547,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-2","res":{"statusCode":404},"responseTime":0.8641000000061467,"msg":"request completed"}
+[api] {"level":30,"time":1797674948921,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-3","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60808},"msg":"incoming request"}
+[api] {"level":30,"time":1797674948926,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-3","msg":"Route POST:/api/auth/register not found"}
+[api] {"level":30,"time":1797674948927,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-3","res":{"statusCode":404},"responseTime":5.685200000007171,"msg":"request completed"}
+[api] {"level":30,"time":1797674959917,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-4","req":{"method":"POST","url":"/api/v1/auth/register","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60835},"msg":"incoming request"}
+[api] {"level":30,"time":1797674959923,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-4","res":{"statusCode":400},"responseTime":5.412100000015926,"msg":"request completed"}
+[api] {"level":30,"time":1797674969193,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-5","req":{"method":"POST","url":"/api/v1/auth/register","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60852},"msg":"incoming request"}
+[api] {"level":30,"time":1797674969605,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-5","res":{"statusCode":200},"responseTime":412.10329999998794,"msg":"request completed"}
+[api] {"level":30,"time":1797674970004,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-6","req":{"method":"POST","url":"/api/v1/auth/login","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60855},"msg":"incoming request"}
+[api] {"level":30,"time":1797674970133,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-6","res":{"statusCode":200},"responseTime":129.33340000000317,"msg":"request completed"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  GET / 200 in 247ms
+[api] {"level":30,"time":1797675320445,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-7","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":65424},"msg":"incoming request"}
+[api] {"level":30,"time":1797675320447,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-7","res":{"statusCode":401},"responseTime":1.8399000000208616,"msg":"request completed"}
+[web]  ○ Compiling /login ...
+[web]  ✓ Compiled /login in 1990ms (648 modules)
+[web]  GET /login 200 in 2445ms
+[api] {"level":30,"time":1797675332684,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-8","req":{"method":"POST","url":"/api/v1/auth/login","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62292},"msg":"incoming request"}
+[api] {"level":30,"time":1797675333036,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-8","res":{"statusCode":401},"responseTime":352.33179999992717,"msg":"request completed"}
+[web]  ○ Compiling /register ...
+[web]  ✓ Compiled /register in 797ms (655 modules)
+[web]  GET /register 200 in 1001ms
+[api] {"level":30,"time":1797675387104,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-9","req":{"method":"POST","url":"/api/v1/auth/register","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62020},"msg":"incoming request"}
+[api] {"level":30,"time":1797675387260,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-9","res":{"statusCode":200},"responseTime":156.30379999999423,"msg":"request completed"}
+[api] {"level":30,"time":1797675387306,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-a","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51306},"msg":"incoming request"}
+[api] {"level":30,"time":1797675387314,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-a","res":{"statusCode":200},"responseTime":7.353300000075251,"msg":"request completed"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  ○ Compiling /dashboard ...
+[web]  ✓ Compiled /dashboard in 2.1s (747 modules)
+[web]  GET /dashboard 200 in 2426ms
+[web]  GET /dashboard 200 in 93ms
+[api] {"level":30,"time":1797675389987,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-b","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61553},"msg":"incoming request"}
+[api] {"level":30,"time":1797675389990,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-c","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61554},"msg":"incoming request"}
+[api] {"level":30,"time":1797675389992,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-d","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61555},"msg":"incoming request"}
+[api] {"level":30,"time":1797675389994,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-e","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61556},"msg":"incoming request"}
+[api] {"level":30,"time":1797675389997,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-f","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61558},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390000,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-g","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61559},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390016,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-d","res":{"statusCode":200},"responseTime":24.51969999994617,"msg":"request completed"}
+[api] {"level":30,"time":1797675390071,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-h","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":50836},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390079,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-h","res":{"statusCode":200},"responseTime":7.321700000087731,"msg":"request completed"}
+[api] {"level":30,"time":1797675390166,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-c","res":{"statusCode":200},"responseTime":175.61469999991823,"msg":"request completed"}
+[api] {"level":30,"time":1797675390180,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-i","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57281},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390190,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-i","res":{"statusCode":200},"responseTime":9.06409999995958,"msg":"request completed"}
+[api] {"level":30,"time":1797675390196,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-e","res":{"statusCode":200},"responseTime":201.47399999992922,"msg":"request completed"}
+[api] {"level":30,"time":1797675390197,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-b","res":{"statusCode":200},"responseTime":209.2158000000054,"msg":"request completed"}
+[api] {"level":30,"time":1797675390198,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-g","res":{"statusCode":200},"responseTime":198.5834999999497,"msg":"request completed"}
+[api] {"level":30,"time":1797675390200,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-f","res":{"statusCode":200},"responseTime":203.59550000005402,"msg":"request completed"}
+[api] {"level":30,"time":1797675390237,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-j","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53917},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390239,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-k","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53918},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390240,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-l","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53919},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390242,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-m","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53921},"msg":"incoming request"}
+[api] {"level":30,"time":1797675390246,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-j","res":{"statusCode":200},"responseTime":8.571599999908358,"msg":"request completed"}
+[api] {"level":30,"time":1797675390249,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-m","res":{"statusCode":200},"responseTime":6.881800000090152,"msg":"request completed"}
+[api] {"level":30,"time":1797675390253,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-l","res":{"statusCode":200},"responseTime":12.505700000096112,"msg":"request completed"}
+[api] {"level":30,"time":1797675390261,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-k","res":{"statusCode":200},"responseTime":22.02259999990929,"msg":"request completed"}
+[web]  ○ Compiling /dashboard/focus ...
+[web]  ✓ Compiled /dashboard/focus in 1273ms (772 modules)
+[web]  GET /dashboard/focus 200 in 1510ms
+[api] {"level":30,"time":1797675401477,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-n","req":{"method":"GET","url":"/api/v1/focus/history?limit=10","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62654},"msg":"incoming request"}
+[api] {"level":30,"time":1797675401478,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-o","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62655},"msg":"incoming request"}
+[api] {"level":30,"time":1797675401481,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-n","res":{"statusCode":200},"responseTime":4.388299999991432,"msg":"request completed"}
+[api] {"level":30,"time":1797675401482,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-o","res":{"statusCode":200},"responseTime":4.072799999965355,"msg":"request completed"}
+[api] {"level":30,"time":1797675401499,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-p","req":{"method":"GET","url":"/api/v1/focus/history?limit=10","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51715},"msg":"incoming request"}
+[api] {"level":30,"time":1797675401501,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-q","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51717},"msg":"incoming request"}
+[api] {"level":30,"time":1797675401503,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-p","res":{"statusCode":200},"responseTime":4.0605999999679625,"msg":"request completed"}
+[api] {"level":30,"time":1797675401505,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-q","res":{"statusCode":200},"responseTime":3.8906999999890104,"msg":"request completed"}
+[api] {"level":30,"time":1797675404220,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-r","req":{"method":"POST","url":"/api/v1/focus/start","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":65198},"msg":"incoming request"}
+[api] {"level":30,"time":1797675404237,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-r","res":{"statusCode":200},"responseTime":16.348200000007637,"msg":"request completed"}
+[api] {"level":30,"time":1797675404268,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-s","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62708},"msg":"incoming request"}
+[api] {"level":30,"time":1797675404282,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-s","res":{"statusCode":200},"responseTime":13.199699999997392,"msg":"request completed"}
+[api] {"level":30,"time":1797675404293,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-t","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62710},"msg":"incoming request"}
+[api] {"level":30,"time":1797675404304,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-t","res":{"statusCode":200},"responseTime":10.683699999935925,"msg":"request completed"}
+[api] {"level":30,"time":1797675409416,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-u","req":{"method":"POST","url":"/api/v1/focus/f8047dd7-e5c1-42ae-931f-301e10f66d4c/pause","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62653},"msg":"incoming request"}
+[api] {"level":30,"time":1797675409437,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-u","res":{"statusCode":200},"responseTime":20.913700000033714,"msg":"request completed"}
+[api] {"level":30,"time":1797675409456,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-v","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":55073},"msg":"incoming request"}
+[api] {"level":30,"time":1797675409467,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-v","res":{"statusCode":200},"responseTime":10.28539999993518,"msg":"request completed"}
+[api] {"level":30,"time":1797675409480,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-w","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51518},"msg":"incoming request"}
+[api] {"level":30,"time":1797675409491,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-w","res":{"statusCode":200},"responseTime":10.952600000076927,"msg":"request completed"}
+[api] {"level":30,"time":1797675410122,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-x","req":{"method":"POST","url":"/api/v1/focus/f8047dd7-e5c1-42ae-931f-301e10f66d4c/resume","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59283},"msg":"incoming request"}
+[api] {"level":30,"time":1797675410136,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-x","res":{"statusCode":200},"responseTime":13.834499999997206,"msg":"request completed"}
+[api] {"level":30,"time":1797675410156,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-y","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57167},"msg":"incoming request"}
+[api] {"level":30,"time":1797675410168,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-y","res":{"statusCode":200},"responseTime":11.963499999954365,"msg":"request completed"}
+[api] {"level":30,"time":1797675410181,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-z","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57047},"msg":"incoming request"}
+[api] {"level":30,"time":1797675410192,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-z","res":{"statusCode":200},"responseTime":10.446499999961816,"msg":"request completed"}
+[api] {"level":30,"time":1797675412728,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-10","req":{"method":"POST","url":"/api/v1/focus/f8047dd7-e5c1-42ae-931f-301e10f66d4c/end","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":54014},"msg":"incoming request"}
+[api] {"level":30,"time":1797675412749,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-10","res":{"statusCode":200},"responseTime":20.57400000002235,"msg":"request completed"}
+[api] {"level":30,"time":1797675412772,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-11","req":{"method":"GET","url":"/api/v1/focus/history?limit=10","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":56996},"msg":"incoming request"}
+[api] {"level":30,"time":1797675412774,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-12","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":56997},"msg":"incoming request"}
+[api] {"level":30,"time":1797675412777,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-11","res":{"statusCode":200},"responseTime":5.488400000031106,"msg":"request completed"}
+[api] {"level":30,"time":1797675412778,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-12","res":{"statusCode":200},"responseTime":4.759899999946356,"msg":"request completed"}
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[web]  ○ Compiling /dashboard/spaceship ...
+[web]  ✓ Compiled /dashboard/spaceship in 1099ms (791 modules)
+[web]  GET /dashboard/spaceship 200 in 1322ms
+[api] {"level":30,"time":1797675425342,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-13","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53564},"msg":"incoming request"}
+[api] {"level":30,"time":1797675425346,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-14","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":53565},"msg":"incoming request"}
+[api] {"level":30,"time":1797675425350,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-13","res":{"statusCode":200},"responseTime":8.228299999958836,"msg":"request completed"}
+[api] {"level":30,"time":1797675425352,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-14","res":{"statusCode":200},"responseTime":6.453300000051968,"msg":"request completed"}
+[api] {"level":30,"time":1797675425369,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-15","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58161},"msg":"incoming request"}
+[api] {"level":30,"time":1797675425371,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-16","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58163},"msg":"incoming request"}
+[api] {"level":30,"time":1797675425377,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-15","res":{"statusCode":200},"responseTime":8.017400000011548,"msg":"request completed"}
+[api] {"level":30,"time":1797675425378,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-16","res":{"statusCode":200},"responseTime":6.728399999905378,"msg":"request completed"}
+[api] {"level":30,"time":1797675433301,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-17","req":{"method":"PATCH","url":"/api/v1/spaceship/me/customization","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":63098},"msg":"incoming request"}
+[api] {"level":30,"time":1797675433310,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-17","res":{"statusCode":200},"responseTime":9.055099999997765,"msg":"request completed"}
+[web]  GET /dashboard/spaceship 200 in 78ms
+[api] {"level":30,"time":1797675440166,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-18","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":61063},"msg":"incoming request"}
+[api] {"level":30,"time":1797675440171,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-18","res":{"statusCode":200},"responseTime":4.301399999996647,"msg":"request completed"}
+[web]  ○ Compiling / ...
+[web]  ✓ Compiled / in 662ms (480 modules)
+[web]  GET / 200 in 1307ms
+[api] {"level":30,"time":1797675491739,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-19","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64222},"msg":"incoming request"}
+[api] {"level":30,"time":1797675491758,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-19","res":{"statusCode":200},"responseTime":18.54769999999553,"msg":"request completed"}
+[web]  GET /dashboard 200 in 104ms
+[api] {"level":30,"time":1797675492033,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1a","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52063},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492035,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1b","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52064},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492039,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1c","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52065},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492040,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1d","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52066},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492042,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1e","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52068},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492043,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1f","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52069},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492046,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1c","res":{"statusCode":200},"responseTime":7.069599999929778,"msg":"request completed"}
+[api] {"level":30,"time":1797675492047,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1d","res":{"statusCode":200},"responseTime":6.530799999949522,"msg":"request completed"}
+[api] {"level":30,"time":1797675492048,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1e","res":{"statusCode":200},"responseTime":5.599099999992177,"msg":"request completed"}
+[api] {"level":30,"time":1797675492049,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1a","res":{"statusCode":200},"responseTime":16.464500000001863,"msg":"request completed"}
+[api] {"level":30,"time":1797675492050,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1b","res":{"statusCode":200},"responseTime":15.157099999953061,"msg":"request completed"}
+[api] {"level":30,"time":1797675492058,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1f","res":{"statusCode":200},"responseTime":14.336000000010245,"msg":"request completed"}
+[api] {"level":30,"time":1797675492090,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1g","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59894},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492094,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1g","res":{"statusCode":200},"responseTime":4.657400000025518,"msg":"request completed"}
+[api] {"level":30,"time":1797675492096,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1h","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59898},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492099,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1i","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59899},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492102,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1j","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59902},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492104,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1h","res":{"statusCode":200},"responseTime":7.276899999938905,"msg":"request completed"}
+[api] {"level":30,"time":1797675492104,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1k","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59901},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492106,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1i","res":{"statusCode":200},"responseTime":7.526199999963865,"msg":"request completed"}
+[api] {"level":30,"time":1797675492108,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1l","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59904},"msg":"incoming request"}
+[api] {"level":30,"time":1797675492113,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1k","res":{"statusCode":200},"responseTime":8.51679999998305,"msg":"request completed"}
+[api] {"level":30,"time":1797675492114,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1l","res":{"statusCode":200},"responseTime":5.108899999991991,"msg":"request completed"}
+[api] {"level":30,"time":1797675492126,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1j","res":{"statusCode":200},"responseTime":23.885699999984354,"msg":"request completed"}
+[web]  ○ Compiling /game ...
+[web]  ✓ Compiled /game in 1550ms (835 modules)
+[web]  GET /game 200 in 1916ms
+[web]  ✓ Compiled in 515ms (812 modules)
+[web]  ✓ Compiled in 365ms (812 modules)
+[web]  ✓ Compiled in 482ms (812 modules)
+[web]  ✓ Compiled in 350ms (812 modules)
+[web]  ✓ Compiled in 351ms (812 modules)
+[web]  ✓ Compiled in 290ms (812 modules)
+[web]  ✓ Compiled in 334ms (812 modules)
+[web]  ✓ Compiled in 283ms (812 modules)
+[web]  ✓ Compiled in 281ms (812 modules)
+[web]  ✓ Compiled in 294ms (812 modules)
+[web]  ✓ Compiled in 442ms (812 modules)
+[web]  ✓ Compiled in 253ms (812 modules)
+[web]  ✓ Compiled in 1178ms (826 modules)
+[web]  GET /dashboard 200 in 210ms
+[web]  ✓ Compiled in 351ms (812 modules)
+[web]  ✓ Compiled in 177ms (351 modules)
+[web]  ✓ Compiled in 174ms (351 modules)
+[web]  GET /dashboard 200 in 142ms
+[web]  GET /dashboard 200 in 43ms
+[web]  ✓ Compiled in 119ms (337 modules)
+[web]  ✓ Compiled in 449ms (337 modules)
+[web]  ✓ Compiled in 110ms (337 modules)
+[web]  ✓ Compiled in 296ms (351 modules)
+[web]  GET /dashboard 200 in 91ms
+[web]  ✓ Compiled in 166ms (351 modules)
+[web]  ✓ Compiled in 214ms (351 modules)
+[web]  GET /dashboard 200 in 215ms
+[web]  GET /dashboard 200 in 49ms
+[web]  ✓ Compiled in 525ms (351 modules)
+[web]  GET /dashboard 200 in 61ms
+[web]  ✓ Compiled in 725ms (826 modules)
+[web]  GET /dashboard 200 in 153ms
+[web]  ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[web]  GET /dashboard 200 in 247ms
+[api] {"level":30,"time":1797676357885,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1m","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":54810},"msg":"incoming request"}
+[api] {"level":30,"time":1797676357886,"pid":1668,"hostname":"SHADOW-OMEN","reqId":"req-1m","res":{"statusCode":401},"responseTime":0.8066000000108033,"msg":"request completed"}
+[web]  GET /login 200 in 46ms
+[web]  ✓ Compiled in 893ms (827 modules)
+[web]  GET /login 200 in 96ms
+[web]  ✓ Compiled in 572ms (827 modules)
+[web]  GET /login 200 in 109ms
+[worker] 4:03:05 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:03:05 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 515ms (813 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797676386901,"pid":17124,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797676386902,"pid":17124,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 769ms (827 modules)
+[web]  GET /login 200 in 93ms
+[web]  ⨯ ./src/game/GameHud.tsx
+[web] Error:   [31mx[0m Expected '}', got '<eof>'
+[web]      ,-[[36;1;4mD:\SITE\apps\web\src\game\GameHud.tsx[0m:307:1]
+[web]  [2m304[0m |       <path d="M44 52 l6 10 l6 -10 z" fill="#f5f2fa" />
+[web]  [2m305[0m |     </svg>
+[web]  [2m306[0m |   );
+[web]  [2m307[0m | }
+[web]      `----
+[web] 
+[web] Caused by:
+[web]     Syntax Error
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/GameHud.tsx
+[web] ./src/app/game/client.tsx
+[web]  ⨯ ./src/game/GameHud.tsx
+[web] Error:   [31mx[0m Expected '}', got '<eof>'
+[web]      ,-[[36;1;4mD:\SITE\apps\web\src\game\GameHud.tsx[0m:307:1]
+[web]  [2m304[0m |       <path d="M44 52 l6 10 l6 -10 z" fill="#f5f2fa" />
+[web]  [2m305[0m |     </svg>
+[web]  [2m306[0m |   );
+[web]  [2m307[0m | }
+[web]      `----
+[web] 
+[web] Caused by:
+[web]     Syntax Error
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/GameHud.tsx
+[web] ./src/app/game/client.tsx
+[web]  ⨯ ./src/game/GameHud.tsx
+[web] Error:   [31mx[0m Expected '}', got '<eof>'
+[web]      ,-[[36;1;4mD:\SITE\apps\web\src\game\GameHud.tsx[0m:307:1]
+[web]  [2m304[0m |       <path d="M44 52 l6 10 l6 -10 z" fill="#f5f2fa" />
+[web]  [2m305[0m |     </svg>
+[web]  [2m306[0m |   );
+[web]  [2m307[0m | }
+[web]      `----
+[web] 
+[web] Caused by:
+[web]     Syntax Error
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/GameHud.tsx
+[web] ./src/app/game/client.tsx
+[worker] 4:04:32 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:04:32 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ⨯ ./src/game/GameHud.tsx
+[web] Error:   [31mx[0m Expected '}', got '<eof>'
+[web]      ,-[[36;1;4mD:\SITE\apps\web\src\game\GameHud.tsx[0m:307:1]
+[web]  [2m304[0m |       <path d="M44 52 l6 10 l6 -10 z" fill="#f5f2fa" />
+[web]  [2m305[0m |     </svg>
+[web]  [2m306[0m |   );
+[web]  [2m307[0m | }
+[web]      `----
+[web] 
+[web] Caused by:
+[web]     Syntax Error
+[web] 
+[web] Import trace for requested module:
+[web] ./src/game/GameHud.tsx
+[web] ./src/app/game/client.tsx
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797676474103,"pid":31860,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797676474105,"pid":31860,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 1925ms (351 modules)
+[web]  GET /login 200 in 310ms
+[api] 4:06:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:06:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2s (813 modules)
+[api] {"level":30,"time":1797676603784,"pid":21888,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797676603786,"pid":21888,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 121ms (337 modules)
+[worker] 4:07:21 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:07:21 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 629ms (813 modules)
+[api] {"level":30,"time":1797676642282,"pid":37196,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797676642283,"pid":37196,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[api] 4:07:39 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:07:39 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 475ms (813 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797676660661,"pid":45800,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797676660662,"pid":45800,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] prisma:error 
+[worker] Invalid `prisma.$executeRaw()` invocation:
+[worker] 
+[worker] 
+[worker] Raw query failed. Code: `42804`. Message: `ERROR: column "focus_session_id" is of type uuid but expression is of type text
+[worker] HINT: You will need to rewrite or cast the expression.`
+[worker] 4:13:34 pm [tsx] change in ./src\modules\stats\statsService.ts Restarting...
+[api] 4:13:34 pm [tsx] change in ./src\modules\stats\statsService.ts Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797677015716,"pid":17964,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797677015717,"pid":17964,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[api] 4:22:06 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:22:06 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2.1s (813 modules)
+[api] {"level":30,"time":1797677528707,"pid":10488,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797677528709,"pid":10488,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ○ Compiling /game ...
+[web]  ✓ Compiled /game in 3.1s (855 modules)
+[web]  GET /game 200 in 3806ms
+[api] 4:24:53 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:24:53 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2.5s (841 modules)
+[api] {"level":30,"time":1797677697085,"pid":47960,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797677697091,"pid":47960,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 4:25:23 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:25:23 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1917ms (841 modules)
+[api] {"level":30,"time":1797677726550,"pid":43600,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797677726553,"pid":43600,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":2}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":3}
+[worker] {"level":"info","message":"delivered outbox events","delivered":3}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":3}
+[worker] {"level":"info","message":"delivered outbox events","delivered":3}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":3}
+[worker] {"level":"info","message":"delivered outbox events","delivered":3}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":3}
+[worker] {"level":"info","message":"delivered outbox events","delivered":3}
+[worker] 4:42:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:42:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 3.8s (829 modules)
+[api] {"level":30,"time":1797678765326,"pid":49000,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797678765327,"pid":49000,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[api] 4:45:52 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:45:52 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2.9s (815 modules)
+[api] {"level":30,"time":1797678956860,"pid":38820,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797678956862,"pid":38820,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[api] 4:46:27 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:46:27 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1649ms (815 modules)
+[api] {"level":30,"time":1797678990338,"pid":48136,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797678990340,"pid":48136,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 4:47:02 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:47:02 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1535ms (815 modules)
+[api] {"level":30,"time":1797679025458,"pid":25272,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679025459,"pid":25272,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] 4:47:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:47:41 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1488ms (815 modules)
+[api] {"level":30,"time":1797679064573,"pid":30124,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679064575,"pid":30124,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 4:48:23 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:48:23 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1350ms (815 modules)
+[api] {"level":30,"time":1797679105573,"pid":11312,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679105574,"pid":11312,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] 4:49:45 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 4:49:45 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2.5s (815 modules)
+[api] {"level":30,"time":1797679189039,"pid":24108,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679189040,"pid":24108,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[api] 4:50:27 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 4:50:27 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1783ms (815 modules)
+[api] {"level":30,"time":1797679230570,"pid":45192,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679230573,"pid":45192,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ○ Compiling /game ...
+[web]  ✓ Compiled /game in 1670ms (502 modules)
+[web]  GET /game 200 in 2394ms
+[api] {"level":30,"time":1797679305956,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-1","req":{"method":"GET","url":"/api/v1/health","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52679},"msg":"incoming request"}
+[api] {"level":30,"time":1797679305961,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-1","msg":"Route GET:/api/v1/health not found"}
+[api] {"level":30,"time":1797679305972,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-1","res":{"statusCode":404},"responseTime":14.962500000008731,"msg":"request completed"}
+[api] {"level":30,"time":1797679306391,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-2","req":{"method":"GET","url":"/health","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52681},"msg":"incoming request"}
+[api] {"level":30,"time":1797679306391,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-2","msg":"Route GET:/health not found"}
+[api] {"level":30,"time":1797679306392,"pid":45192,"hostname":"SHADOW-OMEN","reqId":"req-2","res":{"statusCode":404},"responseTime":0.7421000000031199,"msg":"request completed"}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":2}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":2}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":2}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  ✓ Compiled in 3s (829 modules)
+[web]  ✓ Compiled in 794ms (353 modules)
+[worker] 5:02:21 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 5:02:21 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 2.6s (815 modules)
+[api] {"level":30,"time":1797679945587,"pid":38584,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797679945589,"pid":38584,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[worker] {"level":"info","message":"swept overdue focus sessions","settled":1}
+[worker] {"level":"info","message":"delivered outbox events","delivered":1}
+[web]  ○ Compiling /game ...
+[web]  ✓ Compiled /game in 643ms (502 modules)
+[web]  GET /game 200 in 1162ms
+[api] {"level":30,"time":1797688353123,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-1","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52688},"msg":"incoming request"}
+[api] {"level":30,"time":1797688353137,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-1","res":{"statusCode":401},"responseTime":13.297800000756979,"msg":"request completed"}
+[web]  GET /login 200 in 51ms
+[api] {"level":30,"time":1797688363539,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-2","req":{"method":"POST","url":"/api/v1/auth/login","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":52420},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363720,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-2","res":{"statusCode":200},"responseTime":180.7905000001192,"msg":"request completed"}
+[api] {"level":30,"time":1797688363752,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-3","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":56255},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363758,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-3","res":{"statusCode":200},"responseTime":5.8543000016361475,"msg":"request completed"}
+[web]  GET /dashboard 200 in 63ms
+[web]  GET /dashboard 200 in 56ms
+[api] {"level":30,"time":1797688363973,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-4","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57330},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363977,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-5","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57333},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363978,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-6","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57334},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363980,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-7","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57336},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363982,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-8","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57337},"msg":"incoming request"}
+[api] {"level":30,"time":1797688363984,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-9","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57338},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364014,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-6","res":{"statusCode":200},"responseTime":35.85169999860227,"msg":"request completed"}
+[api] {"level":30,"time":1797688364021,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-4","res":{"statusCode":200},"responseTime":47.15570000000298,"msg":"request completed"}
+[api] {"level":30,"time":1797688364033,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-a","req":{"method":"GET","url":"/api/v1/focus/active","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60317},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364038,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-a","res":{"statusCode":200},"responseTime":4.705000000074506,"msg":"request completed"}
+[api] {"level":30,"time":1797688364045,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-b","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60319},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364051,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-b","res":{"statusCode":200},"responseTime":6.249599998816848,"msg":"request completed"}
+[api] {"level":30,"time":1797688364077,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-7","res":{"statusCode":200},"responseTime":97.16170000098646,"msg":"request completed"}
+[api] {"level":30,"time":1797688364080,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-9","res":{"statusCode":200},"responseTime":96.34750000014901,"msg":"request completed"}
+[api] {"level":30,"time":1797688364082,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-8","res":{"statusCode":200},"responseTime":99.63700000010431,"msg":"request completed"}
+[api] {"level":30,"time":1797688364091,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-5","res":{"statusCode":200},"responseTime":114.34839999862015,"msg":"request completed"}
+[api] {"level":30,"time":1797688364098,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-c","req":{"method":"GET","url":"/api/v1/focus/history?limit=5","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58002},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364103,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-d","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59925},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364109,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-d","res":{"statusCode":200},"responseTime":5.997600000351667,"msg":"request completed"}
+[api] {"level":30,"time":1797688364110,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-e","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59927},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364111,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-c","res":{"statusCode":200},"responseTime":13.411000000312924,"msg":"request completed"}
+[api] {"level":30,"time":1797688364112,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-f","req":{"method":"GET","url":"/api/v1/stats/summary?range=day","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":59929},"msg":"incoming request"}
+[api] {"level":30,"time":1797688364117,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-e","res":{"statusCode":200},"responseTime":7.6873000003397465,"msg":"request completed"}
+[api] {"level":30,"time":1797688364128,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-f","res":{"statusCode":200},"responseTime":16.291799999773502,"msg":"request completed"}
+[web]  GET /dashboard/spaceship 200 in 59ms
+[api] {"level":30,"time":1797688369292,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-g","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58593},"msg":"incoming request"}
+[api] {"level":30,"time":1797688369293,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-h","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58594},"msg":"incoming request"}
+[api] {"level":30,"time":1797688369295,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-g","res":{"statusCode":200},"responseTime":1.957599999383092,"msg":"request completed"}
+[api] {"level":30,"time":1797688369295,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-h","res":{"statusCode":200},"responseTime":1.538399999961257,"msg":"request completed"}
+[api] {"level":30,"time":1797688369306,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-i","req":{"method":"GET","url":"/api/v1/spaceship/me/unlocks","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64051},"msg":"incoming request"}
+[api] {"level":30,"time":1797688369307,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-j","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64052},"msg":"incoming request"}
+[api] {"level":30,"time":1797688369309,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-j","res":{"statusCode":200},"responseTime":1.7426999993622303,"msg":"request completed"}
+[api] {"level":30,"time":1797688369312,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-i","res":{"statusCode":200},"responseTime":5.775499999523163,"msg":"request completed"}
+[web]  GET /game 200 in 86ms
+[api] {"level":30,"time":1797688409979,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-k","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62524},"msg":"incoming request"}
+[api] {"level":30,"time":1797688409989,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-k","res":{"statusCode":200},"responseTime":9.611999999731779,"msg":"request completed"}
+[web]  GET /game 200 in 70ms
+[api] {"level":30,"time":1797688498953,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-l","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58657},"msg":"incoming request"}
+[api] {"level":30,"time":1797688498958,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-l","res":{"statusCode":200},"responseTime":5.052500000223517,"msg":"request completed"}
+[web]  ✓ Compiled in 853ms (850 modules)
+[web]  ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[web]  ✓ Compiled in 298ms (353 modules)
+[web]  GET /game 200 in 383ms
+[api] {"level":30,"time":1797688529186,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-m","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":63316},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529189,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-m","res":{"statusCode":200},"responseTime":3.1841000001877546,"msg":"request completed"}
+[api] {"level":30,"time":1797688529641,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-n","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64143},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529642,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-o","req":{"method":"GET","url":"/api/v1/astronaut/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64144},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529644,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-p","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":64145},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529646,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-p","res":{"statusCode":200},"responseTime":2.5766000002622604,"msg":"request completed"}
+[api] {"level":30,"time":1797688529647,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-o","res":{"statusCode":200},"responseTime":4.419900000095367,"msg":"request completed"}
+[api] {"level":30,"time":1797688529648,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-n","res":{"statusCode":200},"responseTime":6.916200000792742,"msg":"request completed"}
+[api] {"level":30,"time":1797688529661,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-q","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51497},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529662,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-r","req":{"method":"GET","url":"/api/v1/astronaut/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51499},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529663,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-s","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":51500},"msg":"incoming request"}
+[api] {"level":30,"time":1797688529663,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-r","res":{"statusCode":200},"responseTime":1.4837999995797873,"msg":"request completed"}
+[api] {"level":30,"time":1797688529666,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-q","res":{"statusCode":200},"responseTime":4.867000000551343,"msg":"request completed"}
+[api] {"level":30,"time":1797688529666,"pid":38584,"hostname":"SHADOW-OMEN","reqId":"req-s","res":{"statusCode":200},"responseTime":3.679400000721216,"msg":"request completed"}
+[web]  ○ Compiling /_not-found ...
+[web]  ✓ Compiled /_not-found in 839ms (841 modules)
+[web]  GET /game/console.png 404 in 1017ms
+[web]  GET /game/console.png 404 in 48ms
+[worker] 7:25:37 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 7:25:37 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1032ms (841 modules)
+[api] {"level":30,"time":1797688539113,"pid":29896,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797688539114,"pid":29896,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 7:26:16 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 7:26:16 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 1014ms (855 modules)
+[web]  GET /game 200 in 103ms
+[api] {"level":30,"time":1797688577483,"pid":23420,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797688577484,"pid":23420,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ✓ Compiled in 1355ms (848 modules)
+[web]  GET /game 200 in 1112ms
+[web]  GET /game 200 in 50ms
+[web]  ✓ Compiled in 163ms (347 modules)
+[web]  ✓ Compiled in 442ms (837 modules)
+[web]  GET /game 200 in 526ms
+[web]  GET /game 200 in 46ms
+[web]  GET /game 200 in 48ms
+[web]  ✓ Compiled in 111ms (347 modules)
+[web]  ✓ Compiled in 204ms (347 modules)
+[web]  GET /game 200 in 199ms
+[web]  GET /game 200 in 28ms
+[web]  ✓ Compiled in 479ms (837 modules)
+[web]  GET /game 200 in 73ms
+[web]  ✓ Compiled in 362ms (835 modules)
+[web]  GET /game 200 in 104ms
+[api] {"level":30,"time":1797689154646,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-1","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58106},"msg":"incoming request"}
+[api] {"level":30,"time":1797689154660,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-2","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58108},"msg":"incoming request"}
+[api] {"level":30,"time":1797689154666,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-3","req":{"method":"GET","url":"/api/v1/astronaut/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58109},"msg":"incoming request"}
+[api] {"level":30,"time":1797689154788,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-2","res":{"statusCode":200},"responseTime":127.6988999999594,"msg":"request completed"}
+[web]  ○ Compiling /_not-found ...
+[api] {"level":30,"time":1797689154871,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-3","res":{"statusCode":200},"responseTime":204.87390000000596,"msg":"request completed"}
+[api] {"level":30,"time":1797689154923,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-4","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58115},"msg":"incoming request"}
+[api] {"level":30,"time":1797689154926,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-5","req":{"method":"GET","url":"/api/v1/astronaut/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58116},"msg":"incoming request"}
+[api] {"level":30,"time":1797689154932,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-1","res":{"statusCode":200},"responseTime":284.83419999992475,"msg":"request completed"}
+[api] {"level":30,"time":1797689154932,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-4","res":{"statusCode":200},"responseTime":9.38980000000447,"msg":"request completed"}
+[api] {"level":30,"time":1797689154935,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-5","res":{"statusCode":200},"responseTime":9.474799999967217,"msg":"request completed"}
+[api] {"level":30,"time":1797689155067,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-6","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":55178},"msg":"incoming request"}
+[api] {"level":30,"time":1797689155081,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-6","res":{"statusCode":200},"responseTime":14.622199999983422,"msg":"request completed"}
+[web]  ✓ Compiled /_not-found in 878ms (826 modules)
+[web]  GET /game/console.png 404 in 1086ms
+[web]  GET /game/console.png 404 in 69ms
+[web]  ✓ Compiled in 574ms (840 modules)
+[web]  GET /game 200 in 83ms
+[web]  GET /game/console.png 404 in 64ms
+[web]  GET /game/console.png 404 in 37ms
+[api] {"level":30,"time":1797689180452,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-7","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62590},"msg":"incoming request"}
+[api] {"level":30,"time":1797689180455,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-7","res":{"statusCode":200},"responseTime":2.737900000065565,"msg":"request completed"}
+[api] {"level":30,"time":1797689180560,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-8","req":{"method":"GET","url":"/api/v1/auth/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":62592},"msg":"incoming request"}
+[api] {"level":30,"time":1797689180563,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-8","res":{"statusCode":200},"responseTime":2.3407000000588596,"msg":"request completed"}
+[web]  GET /game/console.png 404 in 45ms
+[api] {"level":30,"time":1797689180908,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-9","req":{"method":"GET","url":"/api/v1/spaceship/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58286},"msg":"incoming request"}
+[web]  GET /game/console.png 404 in 43ms
+[api] {"level":30,"time":1797689180909,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-a","req":{"method":"GET","url":"/api/v1/stats/summary?range=week","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58285},"msg":"incoming request"}
+[api] {"level":30,"time":1797689180910,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-b","req":{"method":"GET","url":"/api/v1/astronaut/me","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":58287},"msg":"incoming request"}
+[api] {"level":30,"time":1797689180910,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-9","res":{"statusCode":200},"responseTime":2.346599999931641,"msg":"request completed"}
+[api] {"level":30,"time":1797689180912,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-a","res":{"statusCode":200},"responseTime":2.8187000000616536,"msg":"request completed"}
+[api] {"level":30,"time":1797689180913,"pid":23420,"hostname":"SHADOW-OMEN","reqId":"req-b","res":{"statusCode":200},"responseTime":3.0855999999912456,"msg":"request completed"}
+[web]  ✓ Compiled in 364ms (840 modules)
+[web]  GET /game 200 in 109ms
+[web]  GET /game/console.png 404 in 65ms
+[web]  GET /game/console.png 404 in 56ms
+[api] 7:36:40 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 7:36:40 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 672ms (826 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797689201174,"pid":38096,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797689201175,"pid":38096,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[api] 7:36:58 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] 7:36:58 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ✓ Compiled in 520ms (826 modules)
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[api] {"level":30,"time":1797689219250,"pid":5044,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797689219251,"pid":5044,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 7:37:15 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 7:37:15 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ✓ Compiled in 923ms (826 modules)
+[api] {"level":30,"time":1797689236914,"pid":39032,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797689236915,"pid":39032,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[worker] 7:37:45 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[api] 7:37:45 pm [tsx] change in ./..\..\packages\contracts\dist\index.js Restarting...
+[web]  ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[web]  ✓ Compiled in 478ms (821 modules)
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\server\app\game\page.js'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\server\\app\\game\\page.js',
+[web]   page: '/game'
+[web] }
+[worker] {"level":"info","message":"focus worker started","intervalMs":1000}
+[web]  ○ Compiling /_error ...
+[api] {"level":30,"time":1797689266557,"pid":33044,"hostname":"SHADOW-OMEN","msg":"Server listening at http://127.0.0.1:3001"}
+[api] {"level":30,"time":1797689266559,"pid":33044,"hostname":"SHADOW-OMEN","msg":"Server listening at http://192.168.1.7:3001"}
+[web]  ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[web] [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\client-development\16.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\client-development\\16.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\client-development\16.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\client-development\\16.pack.gz'
+[web] }
+[web]  ⨯ unhandledRejection:  [Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\client-development\16.pack.gz'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'stat',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\cache\\webpack\\client-development\\16.pack.gz'
+[web] }
+[web] <w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, stat 'D:\SITE\apps\web\.next\cache\webpack\client-development\16.pack.gz'
+[web]  ✓ Compiled /_error in 5.1s (1184 modules)
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\server\app\game\page.js'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\server\\app\\game\\page.js',
+[web]   page: '/game'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json',
+[web]   page: '/game'
+[web] }
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web]  GET /game 500 in 11738ms
+[web]  GET /game 500 in 787ms
+[web]  GET /game 500 in 8762ms
+[web]  GET /game 500 in 92ms
+[web]  ⨯ [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] [Error: ENOENT: no such file or directory, open 'D:\SITE\apps\web\.next\routes-manifest.json'] {
+[web]   errno: -4058,
+[web]   code: 'ENOENT',
+[web]   syscall: 'open',
+[web]   path: 'D:\\SITE\\apps\\web\\.next\\routes-manifest.json'
+[web] }
+[web] <w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename 'D:\SITE\apps\web\.next\cache\webpack\client-development-fallback\0.pack.gz_' -> 'D:\SITE\apps\web\.next\cache\webpack\client-development-fallback\0.pack.gz'

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/lib/auth-context';
 import dynamic from 'next/dynamic';
 import { setPlayerIdentity } from '@/game/layout';
 
@@ -17,15 +16,12 @@ const RoomCanvas = dynamic(() => import('@/game/RoomCanvas').then((m) => m.RoomC
 });
 
 export function GameClient() {
-  const { user } = useAuth();
   const [hud, setHud] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      setPlayerIdentity(user.displayName ?? user.username);
-    }
+    setPlayerIdentity('Pilot');
     setHud(true);
-  }, [user]);
+  }, []);
 
   return (
     <div className="relative h-screen w-full overflow-hidden bg-space-950">
