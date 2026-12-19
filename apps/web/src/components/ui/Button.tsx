@@ -1,11 +1,16 @@
 'use client';
 
-import { ButtonHTMLAttributes, forwardRef, ReactNode } from 'react';
+import { ButtonHTMLAttributes, forwardRef, ReactElement, cloneElement, isValidElement } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
+  /**
+   * Render the button's styles on a single child element (typically a <Link>)
+   * instead of a native <button>. This avoids invalid <button><a/></button>
+   * nesting when the "button" is really a navigation control.
+   */
   asChild?: boolean;
 }
 
@@ -27,19 +32,32 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       lg: 'px-6 py-3 text-base',
     };
 
-    const Comp = asChild
-      ? 'button'
-      : 'button';
+    const composedClassName = [
+      baseStyles,
+      variants[variant],
+      sizes[size],
+      disabled ? 'pointer-events-none opacity-50' : '',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    if (asChild && isValidElement(children)) {
+      const child = children as ReactElement<{ className?: string }>;
+      return cloneElement(child, {
+        className: [composedClassName, child.props.className ?? ''].filter(Boolean).join(' '),
+      });
+    }
 
     return (
-      <Comp
+      <button
         ref={ref}
-        className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+        className={composedClassName}
         disabled={disabled || loading}
         {...props}
       >
         {loading && (
-          <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+          <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
             <circle
               className="opacity-25"
               cx="12"
@@ -57,7 +75,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {children}
-      </Comp>
+      </button>
     );
   }
 );

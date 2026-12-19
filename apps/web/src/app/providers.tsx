@@ -7,7 +7,7 @@ import { AuthProvider } from '@/lib/auth-context';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <AuthProvider>
         <ToastProvider>{children}</ToastProvider>
       </AuthProvider>

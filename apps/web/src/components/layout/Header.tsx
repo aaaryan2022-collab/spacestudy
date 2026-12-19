@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { MinusIcon, XMarkIcon, SunIcon, MoonIcon, BellIcon, Cog6ToothIcon, UserCircleIcon, ArrowRightOnRectangleIcon, Bars3Icon } from '@heroicons/react/24/outline';
-import { useTheme } from 'next-themes';
+import { Cog6ToothIcon, UserCircleIcon, ArrowRightOnRectangleIcon, Bars3Icon } from '@heroicons/react/24/outline';
 import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 
@@ -18,7 +17,26 @@ interface HeaderProps {
 
 export function Header({ onMenuClick, user }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close the avatar dropdown on Escape and on outside click.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="fixed top-0 right-0 left-0 z-30 h-16 bg-white/80 dark:bg-space-950/80 backdrop-blur-lg border-b border-space-200 dark:border-space-700 lg:left-64">
@@ -47,30 +65,12 @@ export function Header({ onMenuClick, user }: HeaderProps) {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="rounded-lg p-2 text-space-500 hover:bg-space-100 dark:hover:bg-space-800"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
-          </button>
-
-          <button
-            type="button"
-            className="relative rounded-lg p-2 text-space-500 hover:bg-space-100 dark:hover:bg-space-800 hidden sm:flex"
-            aria-label="Notifications"
-          >
-            <BellIcon className="h-5 w-5" />
-            <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500" />
-          </button>
-
           {user ? (
-            <div className="relative">
+            <div className="relative" ref={menuRef}>
               <button
                 type="button"
                 className="flex items-center gap-2 rounded-lg p-1 hover:bg-space-100 dark:hover:bg-space-800"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={() => setMobileMenuOpen((open) => !open)}
                 aria-expanded={mobileMenuOpen}
                 aria-haspopup="true"
               >
@@ -81,9 +81,13 @@ export function Header({ onMenuClick, user }: HeaderProps) {
               </button>
 
               {mobileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-lg border border-space-200 bg-white py-1 shadow-lg dark:border-space-700 dark:bg-space-900 animate-in">
+                <div
+                  className="absolute right-0 mt-2 w-48 rounded-lg border border-space-200 bg-white py-1 shadow-lg dark:border-space-700 dark:bg-space-900 animate-in"
+                  role="menu"
+                >
                   <Link
                     href="/dashboard/profile"
+                    role="menuitem"
                     className="flex items-center gap-2 px-4 py-2 text-sm text-space-700 hover:bg-space-50 dark:text-space-300 dark:hover:bg-space-800"
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -92,6 +96,7 @@ export function Header({ onMenuClick, user }: HeaderProps) {
                   </Link>
                   <Link
                     href="/dashboard/settings"
+                    role="menuitem"
                     className="flex items-center gap-2 px-4 py-2 text-sm text-space-700 hover:bg-space-50 dark:text-space-300 dark:hover:bg-space-800"
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -101,6 +106,7 @@ export function Header({ onMenuClick, user }: HeaderProps) {
                   <hr className="my-1 border-space-200 dark:border-space-700" />
                   <a
                     href="/api/auth/logout"
+                    role="menuitem"
                     className="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/30"
                     onClick={() => setMobileMenuOpen(false)}
                   >
