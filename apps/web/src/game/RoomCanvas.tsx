@@ -64,16 +64,16 @@ export function RoomCanvas() {
     };
   }, []);
 
-  if (loading) {
-    return (
-      <div className="absolute inset-0 grid place-items-center bg-space-950 text-space-400 font-display select-none">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 rounded-full border-4 border-cyan-400 border-t-transparent animate-spin" />
-          <p className="text-lg">Loading Study Room...</p>
+  return (
+    <div ref={hostRef} className="absolute inset-0">
+      {loading && (
+        <div className="absolute inset-0 grid place-items-center bg-space-950 text-space-400 font-display select-none">
+          <div className="flex flex-col items-center gap-4">
+            <div className="h-12 w-12 rounded-full border-4 border-cyan-400 border-t-transparent animate-spin" />
+            <p className="text-lg">Loading Study Room...</p>
+          </div>
         </div>
-      </div>
-    );
-  }
-
-  return <div ref={hostRef} className="absolute inset-0" />;
+      )}
+    </div>
+  );
 }
