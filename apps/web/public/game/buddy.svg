@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="60" height="90" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">
-
-  <rect width="60" height="90" fill="#8b5cf6"/>
-  <ellipse cx="30" cy="20" rx="15" ry="15" fill="#1e3a5f"/>
-  <text x="30" y="70" fill="#fff" font-size="10" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">BUDDY</text>
-
+  <!-- StudyBuddy NPC, orange suit (0.75x of the suit template). Face port r10@(30,28). -->
+  <g>
+    <rect x="10" y="35" width="40" height="20" rx="9" fill="#9a3412" opacity="0.55"/>
+    <rect x="9.5" y="35" width="9" height="15" rx="4.5" fill="#f97316"/>
+    <rect x="41.5" y="35" width="9" height="15" rx="4.5" fill="#f97316"/>
+    <circle cx="14" cy="48" r="3.5" fill="#fb923c"/>
+    <circle cx="46" cy="48" r="3.5" fill="#fb923c"/>
+    <rect x="19" y="49" width="11" height="9" rx="4" fill="#9a3412"/>
+    <rect x="30" y="49" width="11" height="9" rx="4" fill="#9a3412"/>
+    <rect x="18" y="34" width="24" height="21" rx="10" fill="#f97316"/>
+    <path d="M20 41 Q30 37 40 41" stroke="#fb923c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <rect x="24" y="41" width="12" height="9" rx="2.5" fill="#fb923c"/>
+    <circle cx="27" cy="45.5" r="1.1" fill="#9a3412"/>
+    <circle cx="30" cy="45.5" r="1.1" fill="#9a3412"/>
+    <circle cx="33" cy="45.5" r="1.1" fill="#9a3412"/>
+    <ellipse cx="30" cy="34" rx="12" ry="4.5" fill="#9a3412"/>
+    <ellipse cx="30" cy="33" rx="10" ry="3.5" fill="#fb923c" opacity="0.5"/>
+    <circle cx="30" cy="28" r="10" fill="#ffe0c2"/>
+    <circle cx="26" cy="27" r="1.8" fill="#3a2a1e"/>
+    <circle cx="34" cy="27" r="1.8" fill="#3a2a1e"/>
+    <path d="M26 32.5 Q30 35 34 32.5" stroke="#b5734f" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="30" cy="24" rx="19" ry="16" fill="#e8f7ff" opacity="0.22"/>
+    <ellipse cx="30" cy="24" rx="19" ry="16" fill="none" stroke="#bfe8ff" stroke-width="1.6" opacity="0.85"/>
+    <path d="M13 15 Q20 8 31 8.5" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.6"/>
+  </g>
 </svg>

@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "docs/assets/art-direction-brief.md",
+  "notes": [
+    "Status: production = upgraded hero asset, matches the art brief. greybox = original placeholder, still contains a debug label, upgrade pending. planned = not started.",
+    "All assets are original vector SVG authored in-repo (no external source). Each file lives in apps/web/public/game/<key>.svg and is loaded by key in RoomScene.preload().",
+    "Character assets must keep the reserved face port (avatar slot) at a stable position: circle r=13 centred at (40,32) in the 80x100 suit canvas; NPCs scale to r=10 centred at (30,28) in the 60x90 canvas.",
+    "No asset may contain <text> labels. React/Phaser draws all names, timers and HUD at runtime."
+  ],
+  "assets": [
+    {
+      "id": "astronaut_blue",
+      "role": "player/companion chibi astronaut, suit colour blue",
+      "path": "apps/web/public/game/astronaut_blue.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: blue #3b82f6/#1e40af/#60a5fa", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "astronaut_cyan",
+      "role": "player/companion chibi astronaut, suit colour cyan",
+      "path": "apps/web/public/game/astronaut_cyan.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: cyan #06b6d4/#164e63/#22d3ee", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "astronaut_green",
+      "role": "player/companion chibi astronaut, suit colour green",
+      "path": "apps/web/public/game/astronaut_green.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: green #22c55e/#166534/#4ade80", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "astronaut_orange",
+      "role": "player/companion chibi astronaut, suit colour orange",
+      "path": "apps/web/public/game/astronaut_orange.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: orange #f97316/#9a3412/#fb923c", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "astronaut_pink",
+      "role": "player/companion chibi astronaut, suit colour pink",
+      "path": "apps/web/public/game/astronaut_pink.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: pink #ec4899/#9d174d/#f472b6", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "astronaut_purple",
+      "role": "player/companion chibi astronaut, suit colour purple",
+      "path": "apps/web/public/game/astronaut_purple.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x100",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r13 @ (40,32)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: purple #8b5cf6/#5b21b6/#a78bfa", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi bubble-helmet astronaut, transparent bg, no text, reserved face port"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "buddy",
+      "role": "NPC companion StudyBuddy (orange suit, near sofa)",
+      "path": "apps/web/public/game/buddy.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "60x90",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r10 @ (30,28)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: orange #f97316/#9a3412/#fb923c", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi companion astronaut, orange suit, transparent bg, no text"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "techstar",
+      "role": "NPC companion TechStar (green suit, near desk)",
+      "path": "apps/web/public/game/techstar.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "60x90",
+        "alpha": true,
+        "anchor": "bottom-center feet",
+        "frames": 1,
+        "filtering": "antialiased",
+        "face_port": "r10 @ (30,28)"
+      },
+      "visual_locks": ["silhouette", "proportions", "palette-role: green #22c55e/#166534/#4ade80", "glass-with-face-port", "boots"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "chibi companion astronaut, green suit, transparent bg, no text"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "room_bg",
+      "role": "full-bleed ship interior backdrop",
+      "path": "apps/web/public/game/room_bg.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "1600x900",
+        "alpha": false,
+        "anchor": "top-left origin",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["dark-hull #0a0e1f base", "cool central glow", "star speckle", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "dark ship interior, top window band, central planet-hologram glow, floor bands, subtle panel seams"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "window_bg",
+      "role": "top window strip with planet and stars",
+      "path": "apps/web/public/game/window_bg.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "1400x200",
+        "alpha": true,
+        "anchor": "center, placed at (800,60)",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["dark-glass window frame", "cool planet accent", "star speckle", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "curtained window strip, one planet, sparse twinkling stars, transparent background"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "wall_panel_left",
+      "role": "left raised wall panel",
+      "path": "apps/web/public/game/wall_panel_left.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x500",
+        "alpha": true,
+        "anchor": "center, placed at (40,450)",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["raised brushed-metal panel #1a2340", "cyan seam glow", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "tall raised hull panel with glowing cyan seams and rivets, transparent background"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "wall_panel_right",
+      "role": "right raised wall panel (flipped copy of left)",
+      "path": "apps/web/public/game/wall_panel_right.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "80x500",
+        "alpha": true,
+        "anchor": "center, placed at (1560,450), flipX",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["raised brushed-metal panel #1a2340", "cyan seam glow", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "mirror of wall_panel_left"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "floor_glow_1",
+      "role": "cool floor light pool (left)",
+      "path": "apps/web/public/game/floor_glow_1.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "200x200",
+        "alpha": true,
+        "anchor": "center, placed at (400,700), scale 1.2, alpha 0.6",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["radial cyan #35e0ff fade", "transparent background", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "soft radial cyan floor glow"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "floor_glow_2",
+      "role": "warm floor light pool (right)",
+      "path": "apps/web/public/game/floor_glow_2.svg",
+      "status": "production",
+      "technical": {
+        "dimensions": "200x200",
+        "alpha": true,
+        "anchor": "center, placed at (1200,700), scale 1.2, alpha 0.6",
+        "frames": 1,
+        "filtering": "antialiased"
+      },
+      "visual_locks": ["radial warm #f97316 fade", "transparent background", "no baked text"],
+      "source": {
+        "kind": "generated-or-authored",
+        "url_or_tool": "",
+        "creator": "SpaceStudy team (placeholder art)",
+        "created_at": "2026-12-20",
+        "license": "original, project-internal",
+        "attribution": "",
+        "prompt_or_source_record": "soft radial warm floor glow"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Aryan"
+      }
+    },
+    {
+      "id": "sofa",
+      "role": "rest zone furniture",
+      "path": "apps/web/public/game/sofa.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "300x120", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "globe",
+      "role": "interactive hologram globe on dais (View Galaxy)",
+      "path": "apps/web/public/game/globe.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "200x200", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "globe_dais",
+      "role": "hologram platform under the globe",
+      "path": "apps/web/public/game/globe_dais.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "220x30", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "desk",
+      "role": "focus timer furniture (Start Study)",
+      "path": "apps/web/public/game/desk.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "340x160", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "chair",
+      "role": "desk chair",
+      "path": "apps/web/public/game/chair.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "60x80", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "console",
+      "role": "low console strip along the floor",
+      "path": "apps/web/public/game/console.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "480x60", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "monitor_left",
+      "role": "left desk monitor",
+      "path": "apps/web/public/game/monitor_left.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "120x100", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "monitor_right",
+      "role": "right desk monitor",
+      "path": "apps/web/public/game/monitor_right.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "120x100", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "screen",
+      "role": "'Focus Together. Achieve More.' display",
+      "path": "apps/web/public/game/screen.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "250x100", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "bookshelf",
+      "role": "shelf with books and trophy",
+      "path": "apps/web/public/game/bookshelf.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "300x140", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "plant_large",
+      "role": "large plant prop",
+      "path": "apps/web/public/game/plant_large.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "100x140", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "plant_small",
+      "role": "small plant prop",
+      "path": "apps/web/public/game/plant_small.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "70x100", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "rocket",
+      "role": "wall-mounted rocket accent",
+      "path": "apps/web/public/game/rocket.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "80x160", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    },
+    {
+      "id": "trophy",
+      "role": "reward trophy on shelf",
+      "path": "apps/web/public/game/trophy.svg",
+      "status": "greybox",
+      "technical": { "dimensions": "60x100", "alpha": true, "frames": 1 },
+      "source": { "kind": "placeholder" },
+      "verification": { "technical_checks_passed": false }
+    }
+  ]
+}

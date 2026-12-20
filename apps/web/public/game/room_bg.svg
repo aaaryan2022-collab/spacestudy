@@ -1,18 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b101f"/>
+      <stop offset="1" stop-color="#101a33"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1526"/>
+      <stop offset="0.25" stop-color="#111c36"/>
+      <stop offset="1" stop-color="#0c1322"/>
+    </linearGradient>
+    <radialGradient id="hologramGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#35e0ff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#35e0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04060d" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
 
+  <!-- hull base -->
   <rect width="1600" height="900" fill="#0a0e1f"/>
-  <rect x="0" y="0" width="1600" height="120" fill="#0d1120"/>
-  <rect x="0" y="870" width="1600" height="30" fill="#0d1120"/>
-  <rect x="100" y="100" width="1400" height="200" rx="0" fill="#0d1120"/>
-  <circle cx="1200" cy="100" r="80" fill="#1e3a5f"/>
-  <circle cx="1220" cy="85" r="12" fill="#3b82f6"/>
-  <circle cx="200" cy="50" r="2" fill="#ffffff"/>
-  <circle cx="400" cy="80" r="1.5" fill="#ffffff"/>
-  <circle cx="600" cy="30" r="2" fill="#ffffff"/>
-  <circle cx="800" cy="60" r="1.5" fill="#ffffff"/>
-  <circle cx="1000" cy="40" r="2" fill="#ffffff"/>
-  <circle cx="1300" cy="70" r="1.5" fill="#ffffff"/>
-  <text x="800" y="450" fill="#334466" font-size="24" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">ROOM BG</text>
 
+  <!-- upper wall band -->
+  <rect width="1600" height="560" fill="url(#wall)"/>
+  <!-- wall panel seams -->
+  <g stroke="#1e2a4a" stroke-width="2" opacity="0.5">
+    <line x1="0" y1="180" x2="1600" y2="180"/>
+    <line x1="0" y1="380" x2="1600" y2="380"/>
+  </g>
+  <g stroke="#233358" stroke-width="2">
+    <line x1="200" y1="0" x2="200" y2="560" opacity="0.35"/>
+    <line x1="500" y1="0" x2="500" y2="560" opacity="0.3"/>
+    <line x1="1100" y1="0" x2="1100" y2="560" opacity="0.3"/>
+    <line x1="1400" y1="0" x2="1400" y2="560" opacity="0.35"/>
+  </g>
+  <!-- rivets along wall bands -->
+  <g fill="#35508a" opacity="0.4">
+    <circle cx="60" cy="190" r="2.5"/><circle cx="200" cy="190" r="2.5"/><circle cx="340" cy="190" r="2.5"/><circle cx="480" cy="190" r="2.5"/><circle cx="620" cy="190" r="2.5"/><circle cx="980" cy="190" r="2.5"/><circle cx="1120" cy="190" r="2.5"/><circle cx="1260" cy="190" r="2.5"/><circle cx="1400" cy="190" r="2.5"/><circle cx="1540" cy="190" r="2.5"/>
+    <circle cx="60" cy="390" r="2.5"/><circle cx="200" cy="390" r="2.5"/><circle cx="340" cy="390" r="2.5"/><circle cx="480" cy="390" r="2.5"/><circle cx="620" cy="390" r="2.5"/><circle cx="980" cy="390" r="2.5"/><circle cx="1120" cy="390" r="2.5"/><circle cx="1260" cy="390" r="2.5"/><circle cx="1400" cy="390" r="2.5"/><circle cx="1540" cy="390" r="2.5"/>
+  </g>
+
+  <!-- floor plane -->
+  <rect y="560" width="1600" height="340" fill="url(#floor)"/>
+  <line x1="0" y1="560" x2="1600" y2="560" stroke="#26426b" stroke-width="3" opacity="0.6"/>
+  <!-- floor plank seams, subtle perspective -->
+  <g stroke="#1c2a48" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="660" x2="1600" y2="660"/>
+    <line x1="0" y1="780" x2="1600" y2="780"/>
+  </g>
+
+  <!-- central hologram dais glow -->
+  <ellipse cx="800" cy="640" rx="260" ry="130" fill="url(#hologramGlow)"/>
+  <ellipse cx="800" cy="640" rx="150" ry="60" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.25"/>
+
+  <!-- faint stars in the top band -->
+  <g fill="#ffffff">
+    <circle cx="220" cy="60" r="2" opacity="0.8"/>
+    <circle cx="380" cy="120" r="1.5" opacity="0.6"/>
+    <circle cx="560" cy="45" r="1.8" opacity="0.7"/>
+    <circle cx="1240" cy="70" r="1.6" opacity="0.7"/>
+    <circle cx="1380" cy="130" r="2" opacity="0.6"/>
+    <circle cx="1500" cy="50" r="1.4" opacity="0.8"/>
+  </g>
+
+  <!-- soft vignette -->
+  <rect width="1600" height="900" fill="url(#vignette)"/>
 </svg>

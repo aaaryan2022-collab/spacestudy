@@ -1,15 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1400" height="200" viewBox="0 0 1400 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1530"/>
+      <stop offset="1" stop-color="#12244a"/>
+    </linearGradient>
+    <radialGradient id="planetGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="0.35" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.6" stop-color="#2f6fd0"/>
+      <stop offset="1" stop-color="#1a3f8f"/>
+    </radialGradient>
+  </defs>
 
-  <rect width="1400" height="200" fill="#0d1120"/>
-  <circle cx="1100" cy="100" r="80" fill="#1e3a5f"/>
-  <circle cx="1120" cy="85" r="12" fill="#3b82f6"/>
-  <circle cx="200" cy="50" r="2" fill="#ffffff"/>
-  <circle cx="400" cy="80" r="1.5" fill="#ffffff"/>
-  <circle cx="600" cy="30" r="2" fill="#ffffff"/>
-  <circle cx="800" cy="60" r="1.5" fill="#ffffff"/>
-  <circle cx="1000" cy="40" r="2" fill="#ffffff"/>
-  <circle cx="1300" cy="70" r="1.5" fill="#ffffff"/>
-  <text x="700" y="100" fill="#35e0ff" font-size="16" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">WINDOW + PLANET</text>
+  <!-- long porthole capsule frame -->
+  <rect x="40" y="30" width="1320" height="140" rx="70" fill="#1a2340"/>
+  <rect x="52" y="40" width="1296" height="120" rx="60" fill="url(#glass)"/>
+  <g fill="#35e0ff" opacity="0.5">
+    <circle cx="60" cy="35" r="2.5"/><circle cx="350" cy="35" r="2.5"/><circle cx="700" cy="35" r="2.5"/><circle cx="1050" cy="35" r="2.5"/><circle cx="1340" cy="35" r="2.5"/>
+    <circle cx="60" cy="165" r="2.5"/><circle cx="350" cy="165" r="2.5"/><circle cx="700" cy="165" r="2.5"/><circle cx="1050" cy="165" r="2.5"/><circle cx="1340" cy="165" r="2.5"/>
+  </g>
 
+  <!-- stars inside the glass -->
+  <g fill="#ffffff">
+    <circle cx="160" cy="70" r="2" opacity="0.9"/>
+    <circle cx="240" cy="130" r="1.5" opacity="0.6"/>
+    <circle cx="330" cy="80" r="1.8" opacity="0.8"/>
+    <circle cx="430" cy="140" r="1.4" opacity="0.5"/>
+    <circle cx="520" cy="60" r="2" opacity="0.7"/>
+    <circle cx="610" cy="110" r="1.5" opacity="0.6"/>
+    <circle cx="680" cy="150" r="1.6" opacity="0.5"/>
+    <circle cx="760" cy="70" r="1.8" opacity="0.8"/>
+    <circle cx="850" cy="130" r="1.4" opacity="0.5"/>
+    <circle cx="1180" cy="80" r="1.8" opacity="0.7"/>
+    <circle cx="1260" cy="130" r="1.5" opacity="0.6"/>
+    <circle cx="1330" cy="70" r="2" opacity="0.8"/>
+  </g>
+
+  <!-- planet on the right of the window -->
+  <circle cx="1100" cy="100" r="95" fill="url(#planetGlow)"/>
+  <circle cx="1100" cy="100" r="62" fill="url(#planet)"/>
+  <path d="M1065 80 q20 -18 45 -8 q-6 22 -30 30 q-18 4 -15 -22z" fill="#7fc8f0" opacity="0.75"/>
+  <path d="M1108 118 q24 -8 38 8 q-10 18 -32 12 q-12 -8 -6 -20z" fill="#7fc8f0" opacity="0.6"/>
+  <path d="M1046 70 a62 62 0 0 1 60 -28" fill="none" stroke="#bfe3ff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
 </svg>
