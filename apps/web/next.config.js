@@ -1,7 +1,8 @@
+const path = require('path');
 /** @type {import('next').NextConfig} */
 const API_ORIGIN = process.env.API_ORIGIN || "http://localhost:3001";
 
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
   transpilePackages: ['@spacestudy/contracts'],
   async rewrites() {
@@ -12,6 +13,24 @@ const nextConfig = {
       },
     ];
   },
+  experimental: {
+    optimizePackageImports: ['@heroicons/react'],
+  },
+  // Phaser is client-only (dynamic import in RoomCanvas). Stub its dev-only
+  // hard require so source-resolution can never break the build.
+  webpack: (config) => {
+    const NormalModuleReplacementPlugin = require('webpack').NormalModuleReplacementPlugin;
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': path.resolve(__dirname, './src'),
+      phaser3spectorjs: path.resolve(__dirname, './lib/phaser3spectorjs-stub.js'),
+    };
+    config.plugins.push(
+      new NormalModuleReplacementPlugin(
+        /^phaser3spectorjs$/,
+        path.resolve(__dirname, './lib/phaser3spectorjs-stub.js')
+      )
+    );
+    return config;
+  },
 };
-
-module.exports = nextConfig;

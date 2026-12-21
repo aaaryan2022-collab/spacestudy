@@ -3,7 +3,9 @@
   "configurations": [
     {
       "name": "web",
-      "url": "http://localhost:3000"
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:web"],
+      "port": 3000
     }
   ]
 }
