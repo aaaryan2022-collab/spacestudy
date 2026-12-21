@@ -18,12 +18,9 @@ export function RoomCanvas() {
   useEffect(() => {
     if (!hostRef.current || gameRef.current) return;
 
-    // Calculate scale based on container size and devicePixelRatio
-    const container = hostRef.current;
-    const dpr = window.devicePixelRatio || 1;
-    const containerWidth = container.clientWidth;
-    const containerHeight = container.clientHeight;
-
+    // Base game size is the world (1600x900, 16:9). FIT scales that whole
+    // world into the parent element and letterboxes as needed, so the camera
+    // always shows the full room regardless of viewport aspect or DPR.
     const game = new Phaser.Game({
       type: Phaser.AUTO,
       parent: hostRef.current,
@@ -34,14 +31,11 @@ export function RoomCanvas() {
       antialias: true,
       physics: {
         default: 'arcade',
-        arcade: { debug: process.env.NODE_ENV === 'development' },
+        arcade: { debug: false },
       },
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
-        width: containerWidth,
-        height: containerHeight,
-        zoom: Math.min(dpr, 2), // cap at 2x for performance
       },
       render: {
         antialias: true,

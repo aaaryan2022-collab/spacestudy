@@ -1,70 +1,187 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070f"/>
+      <stop offset="1" stop-color="#0e1830"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#a9e2ff"/>
+      <stop offset="0.45" stop-color="#3f9fff"/>
+      <stop offset="0.8" stop-color="#1f5fd0"/>
+      <stop offset="1" stop-color="#163f8f"/>
+    </radialGradient>
+    <radialGradient id="nebula" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <!-- back wall: structural blue-grey with a lit top edge -->
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0b101f"/>
-      <stop offset="1" stop-color="#101a33"/>
+      <stop offset="0" stop-color="#243a5e"/>
+      <stop offset="0.5" stop-color="#1a2b47"/>
+      <stop offset="1" stop-color="#13203a"/>
     </linearGradient>
+    <!-- main floor: lighter grey-blue so the room reads as a lit interior -->
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d1526"/>
-      <stop offset="0.25" stop-color="#111c36"/>
-      <stop offset="1" stop-color="#0c1322"/>
+      <stop offset="0" stop-color="#3a4d72"/>
+      <stop offset="0.4" stop-color="#2f4062"/>
+      <stop offset="1" stop-color="#243450"/>
     </linearGradient>
+    <!-- raised right platform deck: slightly lighter, warmer near the desk lights -->
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#41557c"/>
+      <stop offset="1" stop-color="#2c3f60"/>
+    </linearGradient>
+    <!-- front-right alcove: recessed, darker bay -->
+    <linearGradient id="alcove" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a30"/>
+      <stop offset="1" stop-color="#0a1224"/>
+    </linearGradient>
+    <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#35e0ff" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="warmPool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="hologramGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.28"/>
-      <stop offset="0.55" stop-color="#35e0ff" stop-opacity="0.1"/>
+      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#35e0ff" stop-opacity="0.12"/>
       <stop offset="1" stop-color="#35e0ff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
-      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#04060d" stop-opacity="0.55"/>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.85">
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04060d" stop-opacity="0.5"/>
     </radialGradient>
+    <clipPath id="floorClip"><rect x="0" y="580" width="1000" height="320"/></clipPath>
+    <clipPath id="deckClip"><rect x="1000" y="300" width="600" height="400"/></clipPath>
   </defs>
 
-  <!-- hull base -->
-  <rect width="1600" height="900" fill="#0a0e1f"/>
+  <!-- ===== SKY / OVERHEAD BAND ===== -->
+  <rect width="1600" height="300" fill="url(#sky)"/>
+  <ellipse cx="800" cy="150" rx="720" ry="230" fill="url(#nebula)"/>
 
-  <!-- upper wall band -->
-  <rect width="1600" height="560" fill="url(#wall)"/>
-  <!-- wall panel seams -->
-  <g stroke="#1e2a4a" stroke-width="2" opacity="0.5">
-    <line x1="0" y1="180" x2="1600" y2="180"/>
-    <line x1="0" y1="380" x2="1600" y2="380"/>
-  </g>
-  <g stroke="#233358" stroke-width="2">
-    <line x1="200" y1="0" x2="200" y2="560" opacity="0.35"/>
-    <line x1="500" y1="0" x2="500" y2="560" opacity="0.3"/>
-    <line x1="1100" y1="0" x2="1100" y2="560" opacity="0.3"/>
-    <line x1="1400" y1="0" x2="1400" y2="560" opacity="0.35"/>
-  </g>
-  <!-- rivets along wall bands -->
-  <g fill="#35508a" opacity="0.4">
-    <circle cx="60" cy="190" r="2.5"/><circle cx="200" cy="190" r="2.5"/><circle cx="340" cy="190" r="2.5"/><circle cx="480" cy="190" r="2.5"/><circle cx="620" cy="190" r="2.5"/><circle cx="980" cy="190" r="2.5"/><circle cx="1120" cy="190" r="2.5"/><circle cx="1260" cy="190" r="2.5"/><circle cx="1400" cy="190" r="2.5"/><circle cx="1540" cy="190" r="2.5"/>
-    <circle cx="60" cy="390" r="2.5"/><circle cx="200" cy="390" r="2.5"/><circle cx="340" cy="390" r="2.5"/><circle cx="480" cy="390" r="2.5"/><circle cx="620" cy="390" r="2.5"/><circle cx="980" cy="390" r="2.5"/><circle cx="1120" cy="390" r="2.5"/><circle cx="1260" cy="390" r="2.5"/><circle cx="1400" cy="390" r="2.5"/><circle cx="1540" cy="390" r="2.5"/>
+  <!-- big overhead planet -->
+  <g>
+    <circle cx="800" cy="150" r="128" fill="url(#planet)"/>
+    <path d="M 744 92 C 770 78, 808 86, 814 108 C 820 132, 792 152, 768 148 C 744 144, 730 114, 744 92 Z" fill="#7fe0a8" opacity="0.7"/>
+    <path d="M 832 172 C 860 160, 890 174, 884 200 C 878 220, 840 218, 832 202 C 826 190, 822 178, 832 172 Z" fill="#5fcf8f" opacity="0.65"/>
+    <ellipse cx="758" cy="106" rx="42" ry="21" fill="#fff" opacity="0.28"/>
+    <circle cx="800" cy="150" r="128" fill="none" stroke="#0a2f6b" stroke-width="3" opacity="0.5"/>
+    <path d="M 800 22 A 128 128 0 0 1 928 150" fill="none" stroke="#a9e2ff" stroke-width="4" opacity="0.45"/>
   </g>
 
-  <!-- floor plane -->
-  <rect y="560" width="1600" height="340" fill="url(#floor)"/>
-  <line x1="0" y1="560" x2="1600" y2="560" stroke="#26426b" stroke-width="3" opacity="0.6"/>
-  <!-- floor plank seams, subtle perspective -->
-  <g stroke="#1c2a48" stroke-width="2" opacity="0.55">
-    <line x1="0" y1="660" x2="1600" y2="660"/>
-    <line x1="0" y1="780" x2="1600" y2="780"/>
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="200" cy="70" r="2.2" opacity="0.85"/>
+    <circle cx="340" cy="150" r="1.6" opacity="0.6"/>
+    <circle cx="480" cy="60" r="1.8" opacity="0.7"/>
+    <circle cx="1180" cy="90" r="2" opacity="0.75"/>
+    <circle cx="1320" cy="160" r="1.5" opacity="0.6"/>
+    <circle cx="1440" cy="60" r="1.8" opacity="0.8"/>
+    <circle cx="1490" cy="210" r="1.4" opacity="0.6"/>
+    <circle cx="1100" cy="230" r="1.6" opacity="0.5"/>
   </g>
+
+  <!-- ===== BACK WALL BAND ===== -->
+  <rect y="300" width="1600" height="280" fill="url(#wall)"/>
+  <!-- lit top edge where wall meets space -->
+  <rect y="300" width="1600" height="4" fill="#4a6a9a" opacity="0.6"/>
+  <!-- structural panel bevels -->
+  <g stroke="#31496f" stroke-width="2" opacity="0.5">
+    <line x1="180" y1="304" x2="180" y2="580"/>
+    <line x1="420" y1="304" x2="420" y2="580"/>
+    <line x1="1180" y1="304" x2="1180" y2="580"/>
+    <line x1="1420" y1="304" x2="1420" y2="580"/>
+  </g>
+  <g stroke="#0f1a30" stroke-width="2" opacity="0.5">
+    <line x1="184" y1="304" x2="184" y2="580"/>
+    <line x1="424" y1="304" x2="424" y2="580"/>
+    <line x1="1184" y1="304" x2="1184" y2="580"/>
+    <line x1="1424" y1="304" x2="1424" y2="580"/>
+  </g>
+
+  <!-- central doorway (arch) with cyan glow -->
+  <g>
+    <rect x="640" y="360" width="320" height="220" rx="26" fill="#0b1526"/>
+    <rect x="640" y="360" width="320" height="220" rx="26" fill="url(#doorGlow)"/>
+    <rect x="652" y="372" width="296" height="208" rx="20" fill="none" stroke="#35e0ff" stroke-width="3" opacity="0.7"/>
+    <!-- doorway floor light spill -->
+    <path d="M 664 580 L 936 580 L 980 640 L 620 640 Z" fill="#35e0ff" opacity="0.10"/>
+    <rect x="700" y="392" width="200" height="6" rx="3" fill="#9ff0ff" opacity="0.5"/>
+  </g>
+
+  <!-- warm accent light strips on right wall (desk side) -->
+  <g fill="#fb923c" opacity="0.55">
+    <rect x="1150" y="330" width="8" height="230" rx="4"/>
+    <rect x="1360" y="330" width="8" height="230" rx="4"/>
+    <rect x="1500" y="330" width="8" height="230" rx="4"/>
+  </g>
+  <!-- cool light strips on left wall -->
+  <g fill="#35e0ff" opacity="0.45">
+    <rect x="60" y="340" width="150" height="5" rx="2.5"/>
+    <rect x="60" y="360" width="120" height="5" rx="2.5"/>
+  </g>
+  <!-- rivets -->
+  <g fill="#4a6a9a" opacity="0.5">
+    <circle cx="60" cy="320" r="2.5"/><circle cx="300" cy="320" r="2.5"/><circle cx="560" cy="320" r="2.5"/><circle cx="1040" cy="320" r="2.5"/><circle cx="1300" cy="320" r="2.5"/><circle cx="1540" cy="320" r="2.5"/>
+    <circle cx="60" cy="562" r="2.5"/><circle cx="300" cy="562" r="2.5"/><circle cx="560" cy="562" r="2.5"/><circle cx="1040" cy="562" r="2.5"/><circle cx="1300" cy="562" r="2.5"/><circle cx="1540" cy="562" r="2.5"/>
+  </g>
+
+  <!-- ===== MAIN FLOOR (left / centre) ===== -->
+  <rect x="0" y="580" width="1000" height="320" fill="url(#floor)"/>
+  <line x1="0" y1="580" x2="1000" y2="580" stroke="#5a7aa8" stroke-width="3" opacity="0.5"/>
+  <g clip-path="url(#floorClip)" stroke="#22334f" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="604" x2="1000" y2="604"/>
+    <line x1="0" y1="644" x2="1000" y2="644"/>
+    <line x1="0" y1="696" x2="1000" y2="696"/>
+    <line x1="0" y1="762" x2="1000" y2="762"/>
+    <line x1="0" y1="846" x2="1000" y2="846"/>
+  </g>
+  <g clip-path="url(#floorClip)" stroke="#22334f" stroke-width="2" opacity="0.4">
+    <line x1="60" y1="900" x2="620" y2="470"/>
+    <line x1="260" y1="900" x2="660" y2="470"/>
+    <line x1="460" y1="900" x2="700" y2="470"/>
+    <line x1="660" y1="900" x2="740" y2="470"/>
+    <line x1="860" y1="900" x2="780" y2="470"/>
+    <line x1="1000" y1="900" x2="820" y2="470"/>
+  </g>
+
+  <!-- ===== RAISED RIGHT PLATFORM (desk deck) ===== -->
+  <rect x="1000" y="300" width="600" height="400" fill="url(#deck)"/>
+  <g clip-path="url(#deckClip)" stroke="#26395a" stroke-width="2" opacity="0.45">
+    <line x1="1000" y1="360" x2="1600" y2="360"/>
+    <line x1="1000" y1="440" x2="1600" y2="440"/>
+    <line x1="1000" y1="540" x2="1600" y2="540"/>
+    <line x1="1000" y1="650" x2="1600" y2="650"/>
+    <line x1="1120" y1="300" x2="1120" y2="700"/>
+    <line x1="1300" y1="300" x2="1300" y2="700"/>
+    <line x1="1460" y1="300" x2="1460" y2="700"/>
+  </g>
+  <!-- warm light pool over the desk deck -->
+  <ellipse cx="1310" cy="470" rx="320" ry="220" fill="url(#warmPool)"/>
+  <!-- platform step: lit front edge (faces the main floor) -->
+  <rect x="1000" y="686" width="600" height="14" fill="#182742"/>
+  <rect x="1000" y="686" width="600" height="4" fill="#fb923c" opacity="0.7"/>
+  <!-- platform step: lit left edge -->
+  <rect x="1000" y="300" width="14" height="400" fill="#182742"/>
+  <rect x="1000" y="300" width="4" height="400" fill="#fb923c" opacity="0.55"/>
+
+  <!-- ===== FRONT-RIGHT ALCOVE (recessed bay for shelf / trophy) ===== -->
+  <rect x="1014" y="700" width="586" height="200" fill="url(#alcove)"/>
+  <!-- alcove ceiling light -->
+  <rect x="1014" y="700" width="586" height="5" fill="#35e0ff" opacity="0.4"/>
+  <!-- warm niche behind the bookshelf -->
+  <rect x="1180" y="716" width="280" height="150" rx="10" fill="#1a1206" opacity="0.6"/>
+  <rect x="1180" y="716" width="280" height="150" rx="10" fill="url(#warmPool)"/>
+  <rect x="1180" y="716" width="280" height="150" rx="10" fill="none" stroke="#fb923c" stroke-width="2" opacity="0.35"/>
+  <!-- alcove side wall shading -->
+  <path d="M 1014 700 L 1014 900 L 1040 880 L 1040 720 Z" fill="#0a1224" opacity="0.7"/>
 
   <!-- central hologram dais glow -->
-  <ellipse cx="800" cy="640" rx="260" ry="130" fill="url(#hologramGlow)"/>
-  <ellipse cx="800" cy="640" rx="150" ry="60" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.25"/>
-
-  <!-- faint stars in the top band -->
-  <g fill="#ffffff">
-    <circle cx="220" cy="60" r="2" opacity="0.8"/>
-    <circle cx="380" cy="120" r="1.5" opacity="0.6"/>
-    <circle cx="560" cy="45" r="1.8" opacity="0.7"/>
-    <circle cx="1240" cy="70" r="1.6" opacity="0.7"/>
-    <circle cx="1380" cy="130" r="2" opacity="0.6"/>
-    <circle cx="1500" cy="50" r="1.4" opacity="0.8"/>
-  </g>
+  <ellipse cx="770" cy="660" rx="290" ry="150" fill="url(#hologramGlow)"/>
+  <ellipse cx="770" cy="660" rx="165" ry="66" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.22"/>
 
   <!-- soft vignette -->
   <rect width="1600" height="900" fill="url(#vignette)"/>
