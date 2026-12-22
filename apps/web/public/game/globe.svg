@@ -8,7 +8,7 @@
       <stop offset="1" stop-color="#163f8f"/>
     </radialGradient>
     <radialGradient id="globeGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.75"/>
       <stop offset="1" stop-color="#35e0ff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="holoBeam" x1="0" y1="0" x2="0" y2="1">

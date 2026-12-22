@@ -180,8 +180,9 @@
   <path d="M 1014 700 L 1014 900 L 1040 880 L 1040 720 Z" fill="#0a1224" opacity="0.7"/>
 
   <!-- central hologram dais glow -->
-  <ellipse cx="770" cy="660" rx="290" ry="150" fill="url(#hologramGlow)"/>
-  <ellipse cx="770" cy="660" rx="165" ry="66" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.22"/>
+  <ellipse cx="770" cy="660" rx="330" ry="175" fill="url(#hologramGlow)"/>
+  <ellipse cx="770" cy="660" rx="180" ry="72" fill="none" stroke="#35e0ff" stroke-width="2.5" opacity="0.4"/>
+  <ellipse cx="770" cy="660" rx="120" ry="46" fill="#35e0ff" opacity="0.12"/>
 
   <!-- soft vignette -->
   <rect width="1600" height="900" fill="url(#vignette)"/>

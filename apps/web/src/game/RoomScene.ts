@@ -54,6 +54,7 @@ interface AstronautParts {
 export class RoomScene extends Phaser.Scene {
   private player!: AstronautParts;
   private npcs: Phaser.Physics.Arcade.Sprite[] = [];
+  private npcShadows: { npc: Phaser.Physics.Arcade.Sprite; shadow: Phaser.GameObjects.Graphics }[] = [];
   private nameTags: { tag: Phaser.GameObjects.Text; target: Phaser.GameObjects.Sprite }[] = [];
   private furniture: { obj: Depthable; footY: number; body?: Phaser.Physics.Arcade.StaticBody }[] = [];
   private ambientProps: { obj: Phaser.GameObjects.Image; anim: string; baseY: number; phase: number }[] = [];
@@ -181,6 +182,15 @@ export class RoomScene extends Phaser.Scene {
       body.allowGravity = false;
       body.setSize(npc.width * 0.6, npc.height * 0.6).setOffset(npc.width * 0.2, npc.height * 0.4);
       this.npcs.push(npc);
+
+      // Soft contact shadow so the NPC reads as grounded, not floating
+      const shadow = this.add.graphics();
+      shadow.fillStyle(0x000000, 0.22);
+      shadow.fillEllipse(0, 0, npc.width * 0.7, npc.height * 0.18);
+      shadow.setPosition(npc.x, npc.y + npc.height * 0.4);
+      shadow.setDepth(npc.depth - 1);
+      this.npcShadows.push({ npc, shadow });
+
       this.nameTags.push({
         tag: this.addNameTag(n.name, npc),
         target: npc,
@@ -576,6 +586,12 @@ export class RoomScene extends Phaser.Scene {
     // Sort by footY (lower on screen = higher depth = draws in front)
     entries.sort((a, b) => a.footY - b.footY);
     entries.forEach((e, i) => e.obj.setDepth(10 + i * 5));
+
+    // Keep each NPC's contact shadow just under its sprite
+    for (const s of this.npcShadows) {
+      s.shadow.setPosition(s.npc.x, s.npc.y + s.npc.height * 0.4);
+      s.shadow.setDepth(s.npc.depth - 1);
+    }
 
     // Ambient animations
     for (const a of this.ambientProps) {

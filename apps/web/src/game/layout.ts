@@ -66,7 +66,7 @@ export const PROPS: Prop[] = [
 
   // Furniture (sorted by footY at runtime)
   { key: 'sofa', x: 280, y: 650, depthOffset: 0, scale: 1.0 },
-  { key: 'globe', x: 770, y: 660, depthOffset: 0, anim: 'none', scale: 1.0 },
+  { key: 'globe', x: 770, y: 655, depthOffset: 0, anim: 'none', scale: 1.18 },
   { key: 'globe_dais', x: 770, y: 730, depthOffset: -5, scale: 1.0 }, // sits under globe
   { key: 'desk', x: 1310, y: 430, depthOffset: 0, scale: 1.0 },
   { key: 'chair', x: 1310, y: 540, depthOffset: 10, scale: 1.0 }, // behind desk

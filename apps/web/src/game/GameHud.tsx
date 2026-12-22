@@ -132,13 +132,13 @@ export function GameHud() {
       {/* ===== TOP-LEFT: profile + level + XP, then menu rail ===== */}
       <div className={`absolute left-4 top-4 flex flex-col gap-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-4 rounded-xl border border-space-700/60 bg-space-900/70 p-4 backdrop-blur-md">
-          <div className="grid h-14 w-14 place-items-center rounded-full bg-space-800 font-display text-2xl font-semibold text-accent-400 ring-1 ring-space-700">
+          <div className="grid h-14 w-14 place-items-center rounded-full bg-space-800 font-display text-2xl font-semibold text-blue-300 ring-2 ring-blue-500/50">
             <span aria-hidden>{displayName.charAt(0).toUpperCase()}</span>
           </div>
           <div className="min-w-[180px]">
             <div className="flex items-center gap-2">
               <span className="font-display text-base font-semibold">{displayName}</span>
-              <StarIcon className="h-4 w-4 text-accent-500" aria-hidden />
+              <StarIcon className="h-4 w-4 text-amber-400" aria-hidden />
             </div>
             <div className="text-xs text-space-400">
               Level {level} · Astronaut
@@ -146,7 +146,7 @@ export function GameHud() {
             <div className="mt-2 flex items-center gap-2">
               <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-space-800">
                 <div
-                  className="h-full rounded-full bg-accent-500"
+                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
                   style={{ width: `${Math.min(100, Math.max(0, xp / 10))}%` }}
                 />
               </div>
@@ -161,11 +161,11 @@ export function GameHud() {
       <div className={`absolute right-4 top-4 flex flex-col items-end gap-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
-            <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-accent-500" aria-hidden />
+            <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-violet-500" aria-hidden />
             <span className="font-mono text-sm text-space-100">250</span>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
-            <StarIcon className="h-4 w-4 text-accent-500" />
+            <StarIcon className="h-4 w-4 text-amber-400" />
             <span className="font-mono text-sm text-space-100">42</span>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
@@ -184,7 +184,7 @@ export function GameHud() {
 
         {/* Focus Timer card */}
         <div className="pointer-events-auto flex flex-col items-center gap-4 rounded-xl border border-space-700/60 bg-space-900/80 px-6 py-4 backdrop-blur-md">
-          <div className="text-xs font-medium uppercase tracking-[0.2em] text-space-400">
+          <div className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-300/80">
             Focus Timer
           </div>
           <div className="font-mono text-5xl font-semibold tabular-nums text-space-50">
@@ -192,7 +192,7 @@ export function GameHud() {
           </div>
           <div className="h-2.5 w-48 overflow-hidden rounded-full bg-space-800">
             <div
-              className="h-full rounded-full bg-accent-500"
+              className="h-full rounded-full bg-emerald-500"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
@@ -209,7 +209,7 @@ export function GameHud() {
                   else if (paused) focusTimer.resume();
                   else focusTimer.start({ focusMinutes, breakMinutes });
                 }}
-                className="flex h-10 items-center gap-2 rounded-lg bg-accent-500 px-4 shadow-glow transition-all duration-200 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                className="flex h-10 items-center gap-2 rounded-lg bg-emerald-500 px-4 shadow-glow-green transition-all duration-200 hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <span className="text-sm font-medium text-white">
                   {running ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
@@ -234,11 +234,11 @@ export function GameHud() {
       <div className={`absolute bottom-4 left-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto w-60 rounded-xl border border-space-700/60 bg-space-900/70 p-4 backdrop-blur-md">
           <div className="mb-4 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-space-400">
-            <MapPinIcon className="h-4 w-4 text-accent-500" /> Current Room
+            <MapPinIcon className="h-4 w-4 text-cyan-400" /> Current Room
           </div>
           <div className="flex items-center gap-4">
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-space-800 ring-1 ring-space-700">
-              <GlobeAltIcon className="h-6 w-6 text-accent-400" />
+              <GlobeAltIcon className="h-6 w-6 text-cyan-400" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="font-display text-sm font-semibold text-space-100">Study Hub</div>
@@ -248,7 +248,7 @@ export function GameHud() {
               </div>
             </div>
           </div>
-          <button className="mt-4 w-full rounded-lg border border-space-700 bg-space-800/70 px-4 py-2 text-sm font-medium text-space-300 transition-all duration-200 hover:bg-space-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-500">
+          <button className="mt-4 w-full rounded-lg bg-violet-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.4)] transition-all duration-200 hover:bg-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">
             Leave
           </button>
         </div>
@@ -267,7 +267,7 @@ export function GameHud() {
       {nearDesk && !running && !paused && !finished && (
         <div className={`absolute bottom-6 left-1/2 -translate-x-1/2 ${hudFade}`}>
           <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-space-700/60 bg-space-900/80 px-4 py-2 text-xs text-space-300 backdrop-blur-md">
-            Press <kbd className="rounded bg-space-800 px-2 py-0.5 font-mono text-xs text-accent-400">E</kbd> to interact
+            Press <kbd className="rounded bg-space-800 px-2 py-0.5 font-mono text-xs text-cyan-300">E</kbd> to interact
           </div>
         </div>
       )}
@@ -302,7 +302,7 @@ function Sidebar() {
             key={it.label}
             className={`flex items-center gap-4 rounded-lg px-4 py-2 text-sm transition-colors duration-200 ${
               it.active
-                ? 'bg-accent-900/30 font-medium text-accent-400'
+                ? 'bg-violet-500 font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.45)]'
                 : 'font-medium text-space-300 hover:bg-space-800 hover:text-space-100'
             } ${!open ? 'w-10 justify-center px-0' : ''}`}
           >
