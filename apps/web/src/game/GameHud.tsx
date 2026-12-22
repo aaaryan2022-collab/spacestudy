@@ -18,7 +18,7 @@ import {
   PauseIcon,
   StopIcon,
   ArrowUpOnSquareIcon,
-  SparklesIcon,
+  GlobeAltIcon,
   MapPinIcon,
 } from '@heroicons/react/24/outline';
 import { StarIcon } from '@heroicons/react/24/solid';
@@ -53,8 +53,6 @@ export function GameHud() {
   const running = timer.status === 'running';
   const paused = timer.status === 'paused';
   const finished = timer.status === 'finished';
-
-  const progress = timer.totalMs ? timer.remainingMs / timer.totalMs : 0;
 
   const hudFade = running ? 'opacity-40 pointer-events-none' : 'opacity-100';
   const mainButton = useMemo(() => {
@@ -92,6 +90,17 @@ export function GameHud() {
   const displayName = user ? (user.displayName ?? user.username) : 'Pilot';
   const focusMinutes = (user?.focusDefaults?.focusMinutes ?? 25) as 5 | 10 | 15 | 25 | 45 | 60 | 90 | 120;
   const breakMinutes = (user?.focusDefaults?.breakMinutes ?? 5) as 0 | 5 | 10 | 15 | 30;
+  // Idle shows the upcoming session length; the store reports 0 when idle.
+  const idleMs = focusMinutes * 60_000;
+  const clockMs = timer.status === 'idle' ? idleMs : timer.remainingMs;
+  const progress =
+    timer.status === 'idle'
+      ? 1
+      : timer.status === 'finished'
+        ? 0
+        : timer.totalMs
+          ? timer.remainingMs / timer.totalMs
+          : 0;
   const sessionsCompleted = stats?.sessionsCompleted ?? 0;
   const currentStreak = stats?.currentStreak ?? 0;
   const totalFocusSeconds = stats?.focusSeconds ?? 0;
@@ -100,17 +109,18 @@ export function GameHud() {
   // dedicated progression model. Swap for real data when levels land.
   const level = Math.min(99, 1 + Math.floor(sessionsCompleted / 10));
   const xp = Math.min(1000, (sessionsCompleted % 10) * 100 + (currentStreak > 0 ? currentStreak * 15 : 100));
+  const xpLabel = currentStreak > 0 ? `${Math.round((currentStreak / 7) * 142)} / 1,000 XP` : '350 / 1,000 XP';
 
   // Loading skeleton only while actually fetching (logged-in path).
   if (authLoading || (user && loading)) {
     return (
-      <div className="pointer-events-none absolute inset-0 select-none font-display text-white">
-        <div className="absolute left-4 top-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-space-950/80 p-3 pr-5 shadow-glow backdrop-blur animate-pulse">
+      <div className="pointer-events-none absolute inset-0 select-none font-sans text-space-50">
+        <div className="absolute left-4 top-4 flex items-center gap-4 rounded-xl border border-space-700/60 bg-space-900/70 p-4 backdrop-blur-md animate-pulse">
           <div className="h-14 w-14 rounded-full bg-space-800" />
           <div className="min-w-[180px] space-y-2">
-            <div className="h-4 w-32 bg-space-800 rounded" />
-            <div className="h-3 w-40 bg-space-800 rounded" />
-            <div className="h-1.5 w-40 bg-space-800 rounded-full" />
+            <div className="h-4 w-32 rounded bg-space-800" />
+            <div className="h-3 w-40 rounded bg-space-800" />
+            <div className="h-2.5 w-40 rounded-full bg-space-800" />
           </div>
         </div>
       </div>
@@ -118,33 +128,29 @@ export function GameHud() {
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0 select-none font-display text-white">
-      {/* ===== TOP-LEFT: profile + level + XP + menu column ===== */}
-      <div className={`absolute left-4 top-4 flex flex-col gap-3 transition-opacity duration-300 ${hudFade}`}>
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/10 bg-space-950/70 p-3 pr-5 shadow-glow backdrop-blur">
-          <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#5b4bd6] to-[#8a6bff] text-2xl ring-2 ring-white/20">
+    <div className="pointer-events-none absolute inset-0 select-none font-sans text-space-50">
+      {/* ===== TOP-LEFT: profile + level + XP, then menu rail ===== */}
+      <div className={`absolute left-4 top-4 flex flex-col gap-4 transition-opacity duration-300 ${hudFade}`}>
+        <div className="pointer-events-auto flex items-center gap-4 rounded-xl border border-space-700/60 bg-space-900/70 p-4 backdrop-blur-md">
+          <div className="grid h-14 w-14 place-items-center rounded-full bg-space-800 font-display text-2xl font-semibold text-accent-400 ring-1 ring-space-700">
             <span aria-hidden>{displayName.charAt(0).toUpperCase()}</span>
           </div>
           <div className="min-w-[180px]">
             <div className="flex items-center gap-2">
-              <span className="text-lg font-semibold">{displayName}</span>
-              <StarIcon className="h-4 w-4 text-amber-400" aria-hidden />
+              <span className="font-display text-base font-semibold">{displayName}</span>
+              <StarIcon className="h-4 w-4 text-accent-500" aria-hidden />
             </div>
-            <div className="text-xs text-space-300">
-              Level {level} • Astronaut
+            <div className="text-xs text-space-400">
+              Level {level} · Astronaut
             </div>
             <div className="mt-2 flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-space-800">
+              <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-space-800">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#35e0ff] to-[#8b5cf6]"
+                  className="h-full rounded-full bg-accent-500"
                   style={{ width: `${Math.min(100, Math.max(0, xp / 10))}%` }}
                 />
               </div>
-              <span className="text-[11px] tabular-nums text-space-300">
-                {currentStreak > 0
-                  ? `${(currentStreak / 7) * 142 | 0} / 1,000 XP`
-                  : '350 / 1,000 XP'}
-              </span>
+              <span className="font-mono text-xs text-space-400">{xpLabel}</span>
             </div>
           </div>
         </div>
@@ -152,70 +158,71 @@ export function GameHud() {
       </div>
 
       {/* ===== TOP-RIGHT: resources + settings, then focus timer ===== */}
-      <div className={`absolute right-4 top-4 flex flex-col items-end gap-3 transition-opacity duration-300 ${hudFade}`}>
+      <div className={`absolute right-4 top-4 flex flex-col items-end gap-4 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-            <span className="grid h-4 w-4 place-items-center">
-              <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-gradient-to-br from-fuchsia-400 to-purple-600" />
-            </span>
-            <span className="text-sm font-semibold tabular-nums">250</span>
+          <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
+            <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-accent-500" aria-hidden />
+            <span className="font-mono text-sm text-space-100">250</span>
           </div>
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-            <StarIcon className="h-4 w-4 text-amber-400" />
-            <span className="text-sm font-semibold tabular-nums">42</span>
+          <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
+            <StarIcon className="h-4 w-4 text-accent-500" />
+            <span className="font-mono text-sm text-space-100">42</span>
           </div>
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-            <UsersIcon className="h-4 w-4 text-space-300" />
-            <span className="text-sm tabular-nums">3</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-success-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
+            <UsersIcon className="h-4 w-4 text-space-400" />
+            <span className="font-mono text-sm text-space-100">3</span>
+            <span className="h-2 w-2 rounded-full bg-success-400" aria-label="Crew online" />
           </div>
-          <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-space-950/70 px-3 py-2 backdrop-blur">
-            <SparklesIcon className="h-4 w-4 text-amber-400" />
-            <span className="text-xs text-space-300 capitalize">{environmentTheme}</span>
+          <div className="flex items-center gap-2 rounded-xl border border-space-700/60 bg-space-900/70 px-4 py-2 backdrop-blur-md">
+            <MapPinIcon className="h-4 w-4 text-space-400" />
+            <span className="text-xs font-medium capitalize text-space-300">{environmentTheme}</span>
           </div>
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-space-950/70 backdrop-blur">
+          <div className="grid h-10 w-10 place-items-center rounded-xl border border-space-700/60 bg-space-900/70 backdrop-blur-md">
             <Cog6ToothIcon className="h-5 w-5 text-space-300" />
           </div>
         </div>
 
-        {/* Focus Timer card (moved to top-right to match reference) */}
-        <div className="pointer-events-auto flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-space-950/80 px-6 py-4 shadow-glow backdrop-blur">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-cyan-300">
+        {/* Focus Timer card */}
+        <div className="pointer-events-auto flex flex-col items-center gap-4 rounded-xl border border-space-700/60 bg-space-900/80 px-6 py-4 backdrop-blur-md">
+          <div className="text-xs font-medium uppercase tracking-[0.2em] text-space-400">
             Focus Timer
           </div>
-          <div className="text-5xl font-bold tabular-nums text-white">
-            {formatClock(timer.remainingMs)}
+          <div className="font-mono text-5xl font-semibold tabular-nums text-space-50">
+            {formatClock(clockMs)}
           </div>
-          <div className="h-1.5 w-48 overflow-hidden rounded-full bg-space-800">
+          <div className="h-2.5 w-48 overflow-hidden rounded-full bg-space-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#35e0ff] to-[#8b5cf6]"
+              className="h-full rounded-full bg-accent-500"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
 
           {finished ? (
-            <div className="mt-1 flex items-center gap-2 text-sm text-success-400">
-              <ArrowUpOnSquareIcon className="h-4 w-4" /> Session complete!
+            <div className="flex items-center gap-2 text-sm font-medium text-success-400">
+              <ArrowUpOnSquareIcon className="h-4 w-4" /> Session complete
             </div>
           ) : (
-            <div className="mt-1 flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => {
                   if (running) focusTimer.pause();
                   else if (paused) focusTimer.resume();
                   else focusTimer.start({ focusMinutes, breakMinutes });
                 }}
-                className="flex items-center gap-2 rounded-lg bg-success-500 px-5 py-2 text-sm font-semibold text-white shadow-glow-green hover:brightness-110"
+                className="flex h-10 items-center gap-2 rounded-lg bg-accent-500 px-4 shadow-glow transition-all duration-200 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
               >
-                {running ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
-                {mainButton}
+                <span className="text-sm font-medium text-white">
+                  {running ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
+                  <span>{mainButton}</span>
+                </span>
               </button>
               {(running || paused) && (
                 <button
                   onClick={() => focusTimer.stop()}
-                  className="flex items-center gap-2 rounded-lg border border-white/15 bg-space-800/70 px-4 py-2 text-sm font-semibold text-space-100 hover:bg-space-700"
+                  className="flex h-10 items-center gap-2 rounded-lg border border-space-700 bg-space-800/70 px-4 transition-all duration-200 hover:bg-space-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-500"
                 >
-                  <StopIcon className="h-4 w-4" /> Stand up
+                  <StopIcon className="h-4 w-4 text-space-300" />
+                  <span className="text-sm font-medium text-space-100">Stand up</span>
                 </button>
               )}
             </div>
@@ -225,21 +232,23 @@ export function GameHud() {
 
       {/* ===== BOTTOM-LEFT: current room card ===== */}
       <div className={`absolute bottom-4 left-4 transition-opacity duration-300 ${hudFade}`}>
-        <div className="pointer-events-auto w-60 rounded-2xl border border-white/10 bg-space-950/70 p-3 backdrop-blur">
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-space-300">
-            <MapPinIcon className="h-4 w-4 text-cyan-300" /> Current Room
+        <div className="pointer-events-auto w-60 rounded-xl border border-space-700/60 bg-space-900/70 p-4 backdrop-blur-md">
+          <div className="mb-4 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-space-400">
+            <MapPinIcon className="h-4 w-4 text-accent-500" /> Current Room
           </div>
-          <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#2b3a68] text-xl">🪐</div>
+          <div className="flex items-center gap-4">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-space-800 ring-1 ring-space-700">
+              <GlobeAltIcon className="h-6 w-6 text-accent-400" />
+            </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold">Study Hub</div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-space-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-success-400" />
+              <div className="font-display text-sm font-semibold text-space-100">Study Hub</div>
+              <div className="mt-1 flex items-center gap-2 text-xs text-space-400">
+                <span className="h-2 w-2 rounded-full bg-success-400" />
                 4 / 8 players
               </div>
             </div>
           </div>
-          <button className="pointer-events-auto mt-2 w-full rounded-lg border border-white/15 bg-space-800/70 px-3 py-1.5 text-xs font-semibold text-space-100 hover:bg-space-700">
+          <button className="mt-4 w-full rounded-lg border border-space-700 bg-space-800/70 px-4 py-2 text-sm font-medium text-space-300 transition-all duration-200 hover:bg-space-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-500">
             Leave
           </button>
         </div>
@@ -247,8 +256,8 @@ export function GameHud() {
 
       {/* ===== BOTTOM-RIGHT: minimap ===== */}
       <div className={`absolute bottom-4 right-4 transition-opacity duration-300 ${hudFade}`}>
-        <div className="pointer-events-auto rounded-2xl border border-white/10 bg-space-950/70 p-2 backdrop-blur">
-          <div className="h-24 w-28 rounded-lg bg-[#1a2140] p-1.5">
+        <div className="pointer-events-auto rounded-xl border border-space-700/60 bg-space-900/70 p-2 backdrop-blur-md">
+          <div className="h-24 w-28 rounded-lg bg-[#1a2140] p-2">
             <Minimap />
           </div>
         </div>
@@ -257,8 +266,8 @@ export function GameHud() {
       {/* ===== BOTTOM-CENTER: interaction hint ===== */}
       {nearDesk && !running && !paused && !finished && (
         <div className={`absolute bottom-6 left-1/2 -translate-x-1/2 ${hudFade}`}>
-          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-space-950/80 px-4 py-1.5 text-xs text-space-200 backdrop-blur">
-            Press <kbd className="rounded bg-space-800 px-1.5 py-0.5 font-mono text-cyan-300">E</kbd> to interact
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-space-700/60 bg-space-900/80 px-4 py-2 text-xs text-space-300 backdrop-blur-md">
+            Press <kbd className="rounded bg-space-800 px-2 py-0.5 font-mono text-xs text-accent-400">E</kbd> to interact
           </div>
         </div>
       )}
@@ -267,7 +276,7 @@ export function GameHud() {
       <div className={`absolute right-1/2 top-4 translate-x-1/2 ${running ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <button
           onClick={() => focusTimer.stop()}
-          className="pointer-events-auto flex items-center gap-2 rounded-lg border border-white/15 bg-space-950/70 px-3 py-1.5 text-xs font-medium text-space-100 backdrop-blur hover:bg-space-800"
+          className="pointer-events-auto flex items-center gap-2 rounded-lg border border-space-700/60 bg-space-900/70 px-4 py-2 text-sm font-medium text-space-300 backdrop-blur-md transition-all duration-200 hover:bg-space-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-500"
         >
           <XMarkIcon className="h-4 w-4" /> Stand up
         </button>
@@ -287,24 +296,24 @@ function Sidebar() {
   ];
   return (
     <div className="pointer-events-auto flex items-center gap-2">
-      <div className={`flex flex-col gap-1.5 rounded-2xl border border-white/10 bg-space-950/70 p-2 backdrop-blur transition-all ${open ? '' : 'opacity-60'}`}>
+      <div className={`flex flex-col gap-2 rounded-xl border border-space-700/60 bg-space-900/70 p-2 backdrop-blur-md transition-all ${open ? '' : 'opacity-60'}`}>
         {items.map((it) => (
           <button
             key={it.label}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
+            className={`flex items-center gap-4 rounded-lg px-4 py-2 text-sm transition-colors duration-200 ${
               it.active
-                ? 'bg-[#6C4CF1] font-semibold text-white shadow-glow'
-                : 'text-space-200 hover:bg-white/5'
-            } ${!open ? 'w-10 justify-center' : ''}`}
+                ? 'bg-accent-900/30 font-medium text-accent-400'
+                : 'font-medium text-space-300 hover:bg-space-800 hover:text-space-100'
+            } ${!open ? 'w-10 justify-center px-0' : ''}`}
           >
-            <it.icon className="h-5 w-5" />
+            <it.icon className="h-5 w-5 shrink-0" />
             {open && it.label}
           </button>
         ))}
       </div>
       <button
         onClick={() => setOpen((v: boolean) => !v)}
-        className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-space-950/70 text-space-300 backdrop-blur hover:bg-space-800"
+        className="grid h-9 w-9 place-items-center rounded-lg border border-space-700/60 bg-space-900/70 text-space-400 backdrop-blur-md transition-all duration-200 hover:bg-space-800 hover:text-space-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-500"
         aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
       >
         {open ? <ChevronLeftIcon className="h-5 w-5" /> : <ChevronRightIcon className="h-5 w-5" />}
