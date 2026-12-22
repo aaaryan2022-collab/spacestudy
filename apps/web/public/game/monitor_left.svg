@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="120" height="100" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="monBezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3a5f"/>
+      <stop offset="1" stop-color="#1a2140"/>
+    </linearGradient>
+    <linearGradient id="monScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2c3f"/>
+      <stop offset="1" stop-color="#0a1f30"/>
+    </linearGradient>
+  </defs>
 
-  <rect width="120" height="100" fill="#0d1120"/>
-  <rect x="10" y="10" width="100" height="70" rx="4" fill="#1e3a5f"/>
-  <rect x="10" y="85" width="100" height="5" rx="0" fill="#374151"/>
-  <rect x="55" y="90" width="10" height="5" rx="0" fill="#374151"/>
-  <text x="60" y="50" fill="#35e0ff" font-size="12" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">MONITOR</text>
+  <!-- stand -->
+  <rect x="54" y="82" width="12" height="10" fill="#1a2140"/>
+  <rect x="42" y="92" width="36" height="5" rx="2" fill="#0d1120"/>
 
+  <!-- bezel -->
+  <rect x="8" y="6" width="104" height="78" rx="6" fill="url(#monBezel)"/>
+
+  <!-- screen (code editor) -->
+  <rect x="14" y="12" width="92" height="66" rx="3" fill="url(#monScreen)"/>
+  <line x1="30" y1="20" x2="30" y2="72" stroke="#234a6b" stroke-width="1.5"/>
+  <rect x="34" y="22" width="40" height="3" rx="1" fill="#f97316" opacity="0.85"/>
+  <rect x="34" y="30" width="58" height="3" rx="1" fill="#35e0ff" opacity="0.8"/>
+  <rect x="34" y="38" width="46" height="3" rx="1" fill="#a7ecff" opacity="0.7"/>
+  <rect x="34" y="46" width="62" height="3" rx="1" fill="#22c55e" opacity="0.75"/>
+  <rect x="34" y="54" width="38" height="3" rx="1" fill="#35e0ff" opacity="0.65"/>
+  <rect x="34" y="62" width="52" height="3" rx="1" fill="#8b5cf6" opacity="0.7"/>
+
+  <!-- power light -->
+  <circle cx="102" cy="78" r="2" fill="#35e0ff" opacity="0.85"/>
 </svg>

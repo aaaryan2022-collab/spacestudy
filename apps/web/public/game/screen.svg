@@ -1,10 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="250" height="100" viewBox="0 0 250 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="scrFrame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3a5f"/>
+      <stop offset="1" stop-color="#151d33"/>
+    </linearGradient>
+    <radialGradient id="scrGlow" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#12365a"/>
+      <stop offset="1" stop-color="#0a1424"/>
+    </radialGradient>
+    <radialGradient id="scrPlanet" cx="0.35" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#8fd3ff"/>
+      <stop offset="0.7" stop-color="#3f9fff"/>
+      <stop offset="1" stop-color="#1f5fd0"/>
+    </radialGradient>
+  </defs>
 
-  <rect width="250" height="100" fill="#0d1120"/>
-  <rect x="15" y="15" width="220" height="70" rx="4" fill="#1e3a5f"/>
-  <rect x="25" y="25" width="80" height="15" rx="2" fill="#35e0ff33"/>
-  <rect x="25" y="50" width="120" height="10" rx="2" fill="#22c55e33"/>
-  <text x="125" y="50" fill="#35e0ff" font-size="14" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">SCREEN</text>
+  <!-- frame -->
+  <rect x="6" y="6" width="238" height="88" rx="10" fill="url(#scrFrame)"/>
+  <rect x="6" y="6" width="238" height="88" rx="10" fill="none" stroke="#3a4d7a" stroke-width="1.5" opacity="0.6"/>
 
+  <!-- screen glass -->
+  <rect x="14" y="14" width="222" height="72" rx="6" fill="url(#scrGlow)"/>
+
+  <!-- planet-orbit icon (left) -->
+  <g transform="translate(56 50)">
+    <circle r="22" fill="url(#scrPlanet)"/>
+    <path d="M -14 -6 C -4 -12, 10 -8, 14 2 C 10 12, -8 12, -14 6 Z" fill="#7fe0a8" opacity="0.7"/>
+    <g transform="rotate(-22 0 0)">
+      <ellipse rx="32" ry="10" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.85"/>
+      <circle cx="32" cy="-3" r="3.5" fill="#f97316"/>
+    </g>
+  </g>
+
+  <!-- tagline bars (no baked text) -->
+  <rect x="104" y="38" width="96" height="9" rx="4" fill="#35e0ff" opacity="0.85"/>
+  <rect x="104" y="54" width="76" height="9" rx="4" fill="#7fe7ff" opacity="0.6"/>
+  <rect x="104" y="70" width="56" height="6" rx="3" fill="#8b9bb8" opacity="0.5"/>
+
+  <!-- corner bracket accent -->
+  <path d="M 14 30 L 14 18 L 30 18" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.6"/>
+  <path d="M 236 70 L 236 82 L 220 82" fill="none" stroke="#35e0ff" stroke-width="2" opacity="0.6"/>
+
+  <!-- status light -->
+  <circle cx="230" cy="20" r="2.5" fill="#22c55e" opacity="0.85"/>
 </svg>

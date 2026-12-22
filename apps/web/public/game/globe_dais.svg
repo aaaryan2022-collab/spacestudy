@@ -1,9 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="220" height="30" viewBox="0 0 220 30" xmlns="http://www.w3.org/2000/svg">
+<svg width="320" height="160" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="daisTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4470"/>
+      <stop offset="1" stop-color="#232c52"/>
+    </linearGradient>
+    <linearGradient id="daisSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2140"/>
+      <stop offset="1" stop-color="#0d1120"/>
+    </linearGradient>
+    <radialGradient id="daisGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35e0ff" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#35e0ff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#35e0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
 
-  <rect width="220" height="30" fill="#1a2340"/>
-  <rect x="20" y="0" width="180" height="20" rx="0" fill="#0d1120"/>
-  <rect x="30" y="5" width="160" height="10" rx="0" fill="#35e0ff22"/>
-  <text x="110" y="15" fill="#35e0ff" font-size="12" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">DAIS</text>
+  <!-- platform side -->
+  <ellipse cx="160" cy="88" rx="150" ry="62" fill="url(#daisSide)"/>
+  <ellipse cx="160" cy="70" rx="150" ry="62" fill="url(#daisTop)"/>
 
+  <!-- raised lip -->
+  <ellipse cx="160" cy="70" rx="150" ry="62" fill="none" stroke="#4a5685" stroke-width="3"/>
+
+  <!-- concentric rings -->
+  <ellipse cx="160" cy="70" rx="120" ry="48" fill="none" stroke="#3a4470" stroke-width="2"/>
+  <ellipse cx="160" cy="70" rx="92" ry="37" fill="none" stroke="#4a5685" stroke-width="2"/>
+  <ellipse cx="160" cy="70" rx="64" ry="26" fill="url(#daisGlow)"/>
+
+  <!-- glowing holo-ring -->
+  <ellipse cx="160" cy="70" rx="64" ry="26" fill="none" stroke="#35e0ff" stroke-width="3" opacity="0.85"/>
+  <ellipse cx="160" cy="70" rx="52" ry="20" fill="none" stroke="#7fe7ff" stroke-width="1.5" opacity="0.6" stroke-dasharray="8 8"/>
+
+  <!-- center pad -->
+  <ellipse cx="160" cy="70" rx="34" ry="14" fill="#0d1120"/>
+  <ellipse cx="160" cy="68" rx="26" ry="10" fill="#1e3a5f"/>
+
+  <!-- accent studs -->
+  <circle cx="36" cy="70" r="3" fill="#35e0ff" opacity="0.7"/>
+  <circle cx="284" cy="70" r="3" fill="#35e0ff" opacity="0.7"/>
+  <circle cx="80" cy="32" r="3" fill="#35e0ff" opacity="0.6"/>
+  <circle cx="240" cy="32" r="3" fill="#35e0ff" opacity="0.6"/>
 </svg>

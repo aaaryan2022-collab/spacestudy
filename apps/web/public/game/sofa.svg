@@ -1,11 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="300" height="120" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sofaCushion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#40427e"/>
+      <stop offset="1" stop-color="#282a52"/>
+    </linearGradient>
+    <linearGradient id="sofaBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1f3a"/>
+      <stop offset="1" stop-color="#14162b"/>
+    </linearGradient>
+  </defs>
 
-  <rect width="300" height="120" fill="#1a1a2e"/>
-  <rect x="20" y="10" width="260" height="80" rx="8" fill="#2d2d4a"/>
-  <rect x="30" y="20" width="80" height="60" rx="6" fill="#1a1a2e"/>
-  <rect x="120" y="20" width="80" height="60" rx="6" fill="#1a1a2e"/>
-  <rect x="210" y="20" width="80" height="60" rx="6" fill="#1a1a2e"/>
-  <text x="150" y="60" fill="#8b9bb8" font-size="16" font-weight="bold" font-family="Inter, sans-serif" text-anchor="middle">SOFA</text>
+  <!-- shadow under sofa -->
+  <ellipse cx="150" cy="112" rx="140" ry="6" fill="#000" opacity="0.18"/>
 
+  <!-- base -->
+  <rect x="10" y="86" width="280" height="18" rx="6" fill="url(#sofaBase)"/>
+  <rect x="16" y="84" width="268" height="8" rx="3" fill="#2a2d55"/>
+
+  <!-- armrests -->
+  <rect x="6" y="38" width="30" height="58" rx="12" fill="#2e3058"/>
+  <rect x="8" y="38" width="10" height="54" rx="5" fill="#3a3d6b" opacity="0.5"/>
+  <rect x="264" y="38" width="30" height="58" rx="12" fill="#2e3058"/>
+  <rect x="282" y="38" width="10" height="54" rx="5" fill="#3a3d6b" opacity="0.5"/>
+
+  <!-- backrest -->
+  <rect x="34" y="18" width="232" height="36" rx="16" fill="url(#sofaCushion)"/>
+  <rect x="40" y="22" width="220" height="10" rx="5" fill="#4a4d85" opacity="0.45"/>
+  <line x1="110" y1="22" x2="110" y2="50" stroke="#1d1f3a" stroke-width="2" opacity="0.6"/>
+  <line x1="190" y1="22" x2="190" y2="50" stroke="#1d1f3a" stroke-width="2" opacity="0.6"/>
+
+  <!-- seat cushions -->
+  <rect x="36" y="52" width="72" height="34" rx="9" fill="url(#sofaCushion)"/>
+  <rect x="114" y="52" width="72" height="34" rx="9" fill="url(#sofaCushion)"/>
+  <rect x="192" y="52" width="72" height="34" rx="9" fill="url(#sofaCushion)"/>
+  <rect x="42" y="54" width="60" height="6" rx="3" fill="#5a5d97" opacity="0.4"/>
+  <rect x="120" y="54" width="60" height="6" rx="3" fill="#5a5d97" opacity="0.4"/>
+  <rect x="198" y="54" width="60" height="6" rx="3" fill="#5a5d97" opacity="0.4"/>
+
+  <!-- cushion seams -->
+  <line x1="110" y1="56" x2="110" y2="84" stroke="#1d1f3a" stroke-width="1.5" opacity="0.5"/>
+  <line x1="190" y1="56" x2="190" y2="84" stroke="#1d1f3a" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- accent piping -->
+  <rect x="34" y="50" width="232" height="4" rx="2" fill="#35e0ff" opacity="0.18"/>
+
+  <!-- legs -->
+  <rect x="20" y="104" width="10" height="8" rx="1" fill="#0d1120"/>
+  <rect x="270" y="104" width="10" height="8" rx="1" fill="#0d1120"/>
 </svg>
