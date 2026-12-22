@@ -29,7 +29,7 @@ export const WALLS = [
 /** Furniture collision bodies (centred on sprite). */
 export const FURNITURE_BODIES = [
   { key: 'sofa', x: 280, y: 650, w: 280, h: 100 },
-  { key: 'globe_dais', x: 770, y: 660, w: 220, h: 220 }, // circular dais
+  { key: 'globe_dais', x: 770, y: 680, w: 300, h: 140 }, // circular dais
   { key: 'desk', x: 1310, y: 430, w: 320, h: 140 },
   { key: 'screen', x: 470, y: 430, w: 260, h: 80 },
   { key: 'shelf', x: 1310, y: 770, w: 300, h: 80 },
@@ -66,7 +66,7 @@ export const PROPS: Prop[] = [
 
   // Furniture (sorted by footY at runtime)
   { key: 'sofa', x: 280, y: 650, depthOffset: 0, scale: 1.0 },
-  { key: 'globe', x: 770, y: 660, depthOffset: 0, anim: 'pulse', scale: 1.0 },
+  { key: 'globe', x: 770, y: 660, depthOffset: 0, anim: 'none', scale: 1.0 },
   { key: 'globe_dais', x: 770, y: 730, depthOffset: -5, scale: 1.0 }, // sits under globe
   { key: 'desk', x: 1310, y: 430, depthOffset: 0, scale: 1.0 },
   { key: 'chair', x: 1310, y: 540, depthOffset: 10, scale: 1.0 }, // behind desk
