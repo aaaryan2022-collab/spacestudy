@@ -6,7 +6,6 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import {
   WORLD,
-  SUIT_COLORS,
   getPlayerName,
   getPlayerSuitColor,
   type SuitColorId,
@@ -48,11 +47,6 @@ const ZONES: Zone3D[] = [
   { x: -0.3, z: 0.6, radius: 2.7, label: 'View Galaxy' },
   { x: -4.1, z: 0.3, radius: 2.2, label: 'Rest' },
 ];
-
-function suitHex(id: SuitColorId): number {
-  const found = SUIT_COLORS.find((c) => c.id === id);
-  return found ? parseInt(found.primary.replace('#', ''), 16) : 0x8b5cf6;
-}
 
 function makeLabelSprite(text: string, isPlayer = false): THREE.Sprite {
   const canvas = document.createElement('canvas');
@@ -119,150 +113,69 @@ function makeBillboardTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function buildPlant(scale = 1): THREE.Group {
-  const g = new THREE.Group();
-  const pot = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.28 * scale, 0.2 * scale, 0.42 * scale, 12),
-    new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 })
-  );
-  pot.position.y = 0.21 * scale;
-  pot.castShadow = true;
-  g.add(pot);
+// Hand-drawn illustration assets (public/game) rendered as camera-facing
+// sprites so the 2D art reads correctly from any orbit angle.
+const textureCache = new Map<string, THREE.Texture>();
 
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 });
-  for (let i = 0; i < 5; i++) {
-    const angle = (i / 5) * Math.PI * 2;
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.22 * scale, 10, 10), leafMat);
-    leaf.scale.set(1.2, 0.6, 0.8);
-    leaf.position.set(
-      Math.cos(angle) * 0.18 * scale,
-      (0.5 + (i % 2) * 0.14) * scale,
-      Math.sin(angle) * 0.18 * scale
-    );
-    leaf.castShadow = true;
-    g.add(leaf);
+function loadAsset(url: string): THREE.Texture {
+  let tex = textureCache.get(url);
+  if (!tex) {
+    tex = new THREE.TextureLoader().load(url);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    textureCache.set(url, tex);
   }
-  return g;
+  return tex;
 }
 
-function buildAstronaut(color: number, name: string, isPlayer = false): {
+function makePropSprite(url: string, w: number, h: number): THREE.Sprite {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadAsset(url), transparent: true }));
+  sprite.scale.set(w, h, 1);
+  sprite.renderOrder = 2;
+  return sprite;
+}
+
+function suitTexture(id: SuitColorId): THREE.Texture {
+  return loadAsset(`/game/astronaut_${id}.svg`);
+}
+
+function buildAstronaut(name: string, isPlayer: boolean, texture: THREE.Texture): {
   group: THREE.Group;
-  body: THREE.Group;
+  sprite: THREE.Sprite;
   arrow?: THREE.Mesh;
 } {
   const group = new THREE.Group();
-  const body = new THREE.Group();
-  group.add(body);
 
-  const suitMat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.15 });
-  const trimMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    emissive: 0x0ea5e9,
-    emissiveIntensity: 0.5,
-    roughness: 0.3,
-  });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xfad4b8, roughness: 0.55 });
-  const hairMat = new THREE.MeshStandardMaterial({
-    color: isPlayer ? 0x1e1b4b : color === 0xf97316 ? 0xfbbf24 : 0x064e3b,
-    roughness: 0.8,
-  });
-  const visorMat = new THREE.MeshPhysicalMaterial({
-    color: 0xbae6fd,
-    roughness: 0.08,
-    metalness: 0.05,
-    transmission: 0.5,
-    transparent: true,
-    opacity: 0.48,
-  });
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
+  sprite.scale.set(1.28, 1.6, 1);
+  sprite.position.y = 0.8;
+  sprite.renderOrder = 3;
+  group.add(sprite);
 
-  // Contact shadow disc
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(0.48, 24),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4 })
+    new THREE.CircleGeometry(0.42, 24),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })
   );
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.02;
   group.add(shadow);
 
-  // Boots
-  const bootGeo = new THREE.CapsuleGeometry(0.14, 0.16, 4, 8);
-  const leftBoot = new THREE.Mesh(bootGeo, darkMat);
-  leftBoot.position.set(-0.16, 0.2, 0);
-  leftBoot.castShadow = true;
-  const rightBoot = new THREE.Mesh(bootGeo, darkMat);
-  rightBoot.position.set(0.16, 0.2, 0);
-  rightBoot.castShadow = true;
-  body.add(leftBoot, rightBoot);
-
-  // Torso + chest badge
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.36, 8, 16), suitMat);
-  torso.position.y = 0.68;
-  torso.castShadow = true;
-  body.add(torso);
-
-  const badge = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.06), trimMat);
-  badge.position.set(0, 0.72, 0.31);
-  body.add(badge);
-
-  // Oxygen backpack
-  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.24), suitMat);
-  pack.position.set(0, 0.72, -0.3);
-  pack.castShadow = true;
-  body.add(pack);
-
-  // Arms
-  const armGeo = new THREE.CapsuleGeometry(0.1, 0.24, 4, 8);
-  const leftArm = new THREE.Mesh(armGeo, suitMat);
-  leftArm.position.set(-0.39, 0.68, 0);
-  leftArm.rotation.z = 0.25;
-  const rightArm = new THREE.Mesh(armGeo, suitMat);
-  rightArm.position.set(0.39, 0.68, 0);
-  rightArm.rotation.z = -0.25;
-  body.add(leftArm, rightArm);
-
-  // Head + hair + eyes
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), skinMat);
-  head.position.set(0, 1.24, 0.04);
-  body.add(head);
-
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat);
-  hair.position.set(0, 1.27, 0.02);
-  body.add(hair);
-
-  const eyeGeo = new THREE.SphereGeometry(0.032, 8, 8);
-  const eyeL = new THREE.Mesh(eyeGeo, darkMat);
-  eyeL.position.set(-0.08, 1.24, 0.25);
-  const eyeR = new THREE.Mesh(eyeGeo, darkMat);
-  eyeR.position.set(0.08, 1.24, 0.25);
-  body.add(eyeL, eyeR);
-
-  // Bubble helmet
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.37, 24, 24), visorMat);
-  helmet.position.set(0, 1.24, 0.02);
-  body.add(helmet);
-
-  // Rim collar
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.048, 8, 24), trimMat);
-  collar.rotation.x = Math.PI / 2;
-  collar.position.set(0, 0.98, 0);
-  body.add(collar);
-
   const label = makeLabelSprite(name, isPlayer);
+  label.position.y = 2.0;
   group.add(label);
 
   let arrow: THREE.Mesh | undefined;
   if (isPlayer) {
     arrow = new THREE.Mesh(
       new THREE.ConeGeometry(0.12, 0.22, 4),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      new THREE.MeshBasicMaterial({ color: 0x7fe7ff })
     );
     arrow.rotation.x = Math.PI;
-    arrow.position.y = 1.82;
+    arrow.position.y = 1.86;
     group.add(arrow);
   }
 
-  return { group, body, arrow };
+  return { group, sprite, arrow };
 }
 
 export function mountThreeRoom(container: HTMLElement): () => void {
@@ -347,9 +260,6 @@ export function mountThreeRoom(container: HTMLElement): () => void {
     emissiveIntensity: 1.5,
     roughness: 0.3,
   });
-  const warmWood = new THREE.MeshStandardMaterial({ color: 0xa16236, roughness: 0.55 });
-  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x334ea1, roughness: 0.65 });
-
   // ========== CABIN FLOOR & WALLS (WITH REAL WINDOW CUTOUT) ==========
   const floor = new THREE.Mesh(new THREE.BoxGeometry(16, 0.3, 10), floorMat);
   floor.position.y = -0.15;
@@ -454,90 +364,30 @@ export function mountThreeRoom(container: HTMLElement): () => void {
   billboardScreen.position.set(-2.3, 2.35, -4.56);
   scene.add(billboardFrame, billboardScreen);
 
-  // ========== CENTRAL HOLOGRAPHIC GLOBE DAIS ==========
-  const dais = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.0, 0.3, 36), trimMat);
-  dais.position.set(-0.3, 0.15, 0.6);
-  dais.receiveShadow = true;
-  dais.castShadow = true;
-  scene.add(dais);
+  // ========== FURNITURE & PROPS (hand-drawn illustration sprites) ==========
+  const place = (url: string, w: number, h: number, x: number, z: number, y = 0): THREE.Sprite => {
+    const sprite = makePropSprite(url, w, h);
+    sprite.position.set(x, y + sprite.scale.y / 2, z);
+    scene.add(sprite);
+    return sprite;
+  };
 
-  const daisRing = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.045, 12, 48), cyanEmissive);
-  daisRing.rotation.x = Math.PI / 2;
-  daisRing.position.set(-0.3, 0.31, 0.6);
-  scene.add(daisRing);
+  // Central ringed-planet holo dais (illustration sprite)
+  const globeSprite = place('/game/globe.png', 3.0, 2.6, -0.3, 0.6);
+  globeSprite.material.depthWrite = false;
+  const globeBase = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.0, 0.3, 36), trimMat);
+  globeBase.position.set(-0.3, 0.15, 0.6);
+  globeBase.receiveShadow = true;
+  globeBase.castShadow = true;
+  scene.add(globeBase);
 
-  const holoGlobe = new THREE.Mesh(
-    new THREE.SphereGeometry(0.78, 24, 24),
-    new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0ea5e9,
-      emissiveIntensity: 1.6,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.9,
-    })
-  );
-  holoGlobe.position.set(-0.3, 1.4, 0.6);
-  scene.add(holoGlobe);
+  place('/game/sofa.png', 2.6, 1.85, -4.8, 0.35);
+  place('/game/rocket.png', 1.15, 1.72, -5.9, -3.3);
+  place('/game/plant.png', 0.95, 1.2, -4.6, -3.8);
+  place('/game/plant.png', 0.85, 1.08, 2.3, -3.6, 0.22);
+  place('/game/plant.png', 0.8, 1.02, 1.8, 3.4);
 
-  const holoCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.55, 20, 20),
-    new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      emissive: 0x38bdf8,
-      emissiveIntensity: 0.85,
-      transparent: true,
-      opacity: 0.45,
-    })
-  );
-  holoCore.position.copy(holoGlobe.position);
-  scene.add(holoCore);
-
-  const holoOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.03, 8, 48), cyanEmissive);
-  holoOrbit.position.copy(holoGlobe.position);
-  holoOrbit.rotation.set(Math.PI * 0.38, 0.2, 0);
-  scene.add(holoOrbit);
-
-  // ========== LEFT SOFA, ROCKET & PLANTS ==========
-  const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.45, 3.3), sofaMat);
-  sofaBase.position.set(-4.8, 0.25, 0.3);
-  sofaBase.castShadow = true;
-  sofaBase.receiveShadow = true;
-  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.88, 3.3), sofaMat);
-  sofaBack.position.set(-5.32, 0.56, 0.3);
-  sofaBack.castShadow = true;
-  const sofaTrim = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 3.2), cyanEmissive);
-  sofaTrim.position.set(-4.18, 0.44, 0.3);
-  scene.add(sofaBase, sofaBack, sofaTrim);
-
-  // Rocket prop (top-left)
-  const rocketGroup = new THREE.Group();
-  rocketGroup.position.set(-5.9, 0, -3.3);
-  const rocketPad = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 0.18, 16), amberEmissive);
-  rocketPad.position.y = 0.09;
-  const rocketBody = new THREE.Mesh(
-    new THREE.ConeGeometry(0.46, 1.7, 16),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35 })
-  );
-  rocketBody.position.y = 1.15;
-  rocketBody.castShadow = true;
-  const rocketNose = new THREE.Mesh(
-    new THREE.ConeGeometry(0.24, 0.52, 16),
-    new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 })
-  );
-  rocketNose.position.y = 1.95;
-  rocketGroup.add(rocketPad, rocketBody, rocketNose);
-  scene.add(rocketGroup);
-
-  const plantLeft = buildPlant(1.1);
-  plantLeft.position.set(-4.6, 0, -3.8);
-  const plantRight = buildPlant(0.9);
-  plantRight.position.set(2.3, 0.22, -3.6);
-  const plantFront = buildPlant(0.85);
-  plantFront.position.set(1.8, 0, 3.4);
-  scene.add(plantLeft, plantRight, plantFront);
-
-  // ========== RIGHT RAISED DESK PLATFORM & STUDY DESK ==========
+  // Raised desk platform (kept as a solid 3D base the desk art sits on)
   const platform = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.22, 4.4), trimMat);
   platform.position.set(4.8, 0.11, -2.5);
   platform.receiveShadow = true;
@@ -545,62 +395,9 @@ export function mountThreeRoom(container: HTMLElement): () => void {
   platformTrim.position.set(4.8, 0.22, -0.32);
   scene.add(platform, platformTrim);
 
-  const deskTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 1.1), warmWood);
-  deskTop.position.set(4.8, 1.05, -2.7);
-  deskTop.castShadow = true;
-  deskTop.receiveShadow = true;
-  scene.add(deskTop);
-
-  for (const lx of [3.3, 6.3]) {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.9, 0.9), trimMat);
-    leg.position.set(lx, 0.6, -2.7);
-    leg.castShadow = true;
-    scene.add(leg);
-  }
-
-  for (const mx of [4.1, 5.5]) {
-    const monitor = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.58, 0.08),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.9 })
-    );
-    monitor.position.set(mx, 1.48, -2.9);
-    scene.add(monitor);
-  }
-
-  const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.14, 0.7), sofaMat);
-  chairSeat.position.set(4.8, 0.68, -1.7);
-  const chairBack = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.75, 0.14), sofaMat);
-  chairBack.position.set(4.8, 1.05, -1.4);
-  scene.add(chairSeat, chairBack);
-
-  // Bookshelf + Colorful Books + Gold Trophy (bottom-right)
-  const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.5, 0.6), warmWood);
-  shelf.position.set(5.5, 0.75, 3.5);
-  shelf.castShadow = true;
-  scene.add(shelf);
-
-  const bookColors = [0xef4444, 0x3b82f6, 0x22c55e, 0xa855f7, 0xf59e0b];
-  bookColors.forEach((c, idx) => {
-    const book = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.42, 0.36),
-      new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })
-    );
-    book.position.set(5.7 + idx * 0.19, 1.71, 3.5);
-    scene.add(book);
-  });
-
-  const trophy = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.24, 0.12, 0.5, 16),
-    new THREE.MeshStandardMaterial({
-      color: 0xfbbf24,
-      emissive: 0xd97706,
-      emissiveIntensity: 0.4,
-      metalness: 0.85,
-      roughness: 0.2,
-    })
-  );
-  trophy.position.set(4.9, 1.76, 3.5);
-  scene.add(trophy);
+  place('/game/desk.png', 3.55, 1.9, 4.8, -2.75, 0.22);
+  place('/game/shelf.png', 2.9, 1.4, 5.5, 3.5);
+  place('/game/trophy.svg', 0.7, 0.95, 4.55, 3.5, 0.1);
 
   // ========== FLOATING SPACE DUST PARTICLES ==========
   const dustCount = 90;
@@ -619,16 +416,16 @@ export function mountThreeRoom(container: HTMLElement): () => void {
   scene.add(dust);
 
   // ========== ASTRONAUTS ==========
-  const buddy = buildAstronaut(0xf97316, 'StudyBuddy');
+  const buddy = buildAstronaut('StudyBuddy', false, loadAsset('/game/buddy.png'));
   buddy.group.position.set(-3.1, 0, -0.2);
   scene.add(buddy.group);
 
-  const techstar = buildAstronaut(0x22c55e, 'TechStar');
+  const techstar = buildAstronaut('TechStar', false, loadAsset('/game/techstar.png'));
   techstar.group.position.set(3.2, 0.22, -1.8);
   scene.add(techstar.group);
 
   let currentSuit: SuitColorId = getPlayerSuitColor();
-  const player = buildAstronaut(suitHex(currentSuit), getPlayerName(), true);
+  const player = buildAstronaut(getPlayerName(), true, suitTexture(currentSuit));
   const playerState = { x: 1.5, z: 1.9, walkPhase: 0 };
   player.group.position.set(playerState.x, 0, playerState.z);
   scene.add(player.group);
@@ -693,9 +490,8 @@ export function mountThreeRoom(container: HTMLElement): () => void {
       currentSuit = desiredSuit;
     }
 
-    // Animate hologram, planet, and floating dust
-    holoGlobe.rotation.y += dt * 0.5;
-    holoOrbit.rotation.z += dt * 0.35;
+    // Animate globe sprite idle bob, planet, and floating dust
+    globeSprite.position.y = 1.3 + Math.sin(performance.now() * 0.0012) * 0.05;
     planet.rotation.y += dt * 0.04;
     dust.rotation.y += dt * 0.03;
 
@@ -733,11 +529,11 @@ export function mountThreeRoom(container: HTMLElement): () => void {
     const moving = ix !== 0 || iz !== 0;
     if (moving) {
       playerState.walkPhase += dt * 11;
-      player.body.position.y = Math.abs(Math.sin(playerState.walkPhase)) * 0.09;
-      player.body.rotation.y = Math.atan2(ix, iz);
+      player.sprite.position.y = Math.abs(Math.sin(playerState.walkPhase)) * 0.09 + 0.8;
+      player.sprite.rotation.y = Math.atan2(ix, iz);
     } else {
       playerState.walkPhase += dt * 2;
-      player.body.position.y = Math.sin(playerState.walkPhase) * 0.025;
+      player.sprite.position.y = Math.sin(playerState.walkPhase) * 0.025 + 0.8;
     }
 
     const onPlatform = playerState.x > 2.0 && playerState.z < -0.3;
