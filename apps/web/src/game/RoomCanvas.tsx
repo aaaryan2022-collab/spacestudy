@@ -1,70 +1,35 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import * as Phaser from 'phaser';
-import { RoomScene } from './RoomScene';
-import { WORLD } from './layout';
+import { mountThreeRoom } from './ThreeRoom';
 
 /**
- * Hosts the Phaser game. Phaser is imported here (never at module top of
- * server code) and the game is created in an effect, so this component must
- * only ever mount on the client (see GameClient's dynamic import).
+ * Hosts the Three.js 3D spaceship study room. Mounted client-side only
+ * (see GameClient's dynamic import).
  */
 export function RoomCanvas() {
   const hostRef = useRef<HTMLDivElement>(null);
-  const gameRef = useRef<Phaser.Game | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!hostRef.current || gameRef.current) return;
+    const host = hostRef.current;
+    if (!host) return;
 
-    // Base game size is the world (1600x900, 16:9). FIT scales that whole
-    // world into the parent element and letterboxes as needed, so the camera
-    // always shows the full room regardless of viewport aspect or DPR.
-    const game = new Phaser.Game({
-      type: Phaser.AUTO,
-      parent: hostRef.current,
-      width: WORLD.width,
-      height: WORLD.height,
-      backgroundColor: '#101529',
-      pixelArt: false,
-      antialias: true,
-      physics: {
-        default: 'arcade',
-        arcade: { debug: false },
-      },
-      scale: {
-        mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH,
-      },
-      render: {
-        antialias: true,
-        antialiasGL: true,
-        pixelArt: false,
-        roundPixels: false, // we handle rounding in camera
-      },
-      scene: [RoomScene],
-    });
-    gameRef.current = game;
-
-    // Hide loading when scene starts
-    game.events.once('ready', () => {
-      setLoading(false);
-    });
+    const cleanup = mountThreeRoom(host);
+    setLoading(false);
 
     return () => {
-      game.destroy(true);
-      gameRef.current = null;
+      cleanup();
     };
   }, []);
 
   return (
     <div ref={hostRef} className="absolute inset-0">
       {loading && (
-        <div className="absolute inset-0 grid place-items-center bg-space-950 text-space-400 font-display select-none">
+        <div className="absolute inset-0 grid place-items-center bg-[#070b18] text-space-400 font-display select-none">
           <div className="flex flex-col items-center gap-4">
             <div className="h-12 w-12 rounded-full border-4 border-cyan-400 border-t-transparent animate-spin" />
-            <p className="text-lg">Loading Study Room...</p>
+            <p className="text-lg">Loading 3D Cabin...</p>
           </div>
         </div>
       )}

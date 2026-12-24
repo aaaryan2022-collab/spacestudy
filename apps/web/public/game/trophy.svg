@@ -2,39 +2,48 @@
 <svg width="60" height="100" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="goldCup" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fde047"/>
-      <stop offset="0.5" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#d97706"/>
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="0.3" stop-color="#fde047"/>
+      <stop offset="0.6" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#ca8a04"/>
     </linearGradient>
     <linearGradient id="trophyBase" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a4d7a"/>
-      <stop offset="1" stop-color="#1a2140"/>
+      <stop offset="0" stop-color="#d97706"/>
+      <stop offset="1" stop-color="#78350f"/>
     </linearGradient>
+    <radialGradient id="goldShine" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fef9c3" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#fef9c3" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <!-- shadow -->
-  <ellipse cx="30" cy="96" rx="20" ry="4" fill="#000" opacity="0.2"/>
+  <ellipse cx="30" cy="98" rx="22" ry="4" fill="#000" opacity="0.15"/>
 
-  <!-- base -->
-  <rect x="14" y="80" width="32" height="10" rx="2" fill="url(#trophyBase)"/>
-  <rect x="18" y="72" width="24" height="10" rx="1" fill="#2d3a5f"/>
+  <!-- base (dark wood/metal) -->
+  <rect x="10" y="82" width="40" height="12" rx="3" fill="url(#trophyBase)"/>
+  <rect x="14" y="74" width="32" height="10" rx="2" fill="#ca8a04"/>
+  <rect x="18" y="68" width="24" height="8" rx="1.5" fill="#d97706"/>
 
   <!-- stem -->
-  <rect x="26" y="64" width="8" height="10" fill="#d97706"/>
+  <rect x="26" y="58" width="8" height="12" fill="#ca8a04"/>
+  <rect x="25" y="58" width="10" height="12" rx="1" fill="url(#goldCup)" opacity="0.5"/>
 
   <!-- cup body -->
-  <path d="M 16 22 L 44 22 L 42 40 C 41 52, 34 62, 30 64 C 26 62, 19 52, 18 40 Z" fill="url(#goldCup)"/>
+  <path d="M 10 20 L 50 20 L 48 38 C 47 52, 38 64, 30 66 C 22 64, 13 52, 12 38 Z" fill="url(#goldCup)"/>
 
   <!-- handles -->
-  <path d="M 16 28 C 6 30, 6 40, 16 42" fill="none" stroke="#d97706" stroke-width="3"/>
-  <path d="M 44 28 C 54 30, 54 40, 44 42" fill="none" stroke="#d97706" stroke-width="3"/>
+  <path d="M 10 26 C -2 28, -2 38, 10 40" fill="none" stroke="#ca8a04" stroke-width="4"/>
+  <path d="M 50 26 C 62 28, 62 38, 50 40" fill="none" stroke="#ca8a04" stroke-width="4"/>
 
   <!-- cup rim -->
-  <ellipse cx="30" cy="22" rx="14" ry="4" fill="#fde047"/>
+  <ellipse cx="30" cy="20" rx="20" ry="5" fill="#fef08a"/>
+  <ellipse cx="30" cy="20" rx="18" ry="3" fill="#fef9c3" opacity="0.6"/>
 
-  <!-- highlight -->
-  <path d="M 22 26 C 20 36, 22 48, 26 54 L 28 52 C 25 46, 24 34, 25 26 Z" fill="#fff" opacity="0.4"/>
+  <!-- shine/reflection -->
+  <ellipse cx="22" cy="24" rx="14" ry="18" fill="url(#goldShine)"/>
 
   <!-- star badge -->
-  <path d="M 30 34 L 32 40 L 38 40 L 33 44 L 35 50 L 30 46 L 25 50 L 27 44 L 22 40 L 28 40 Z" fill="#fde68a" opacity="0.95"/>
+  <path d="M 30 30 L 31.5 37 L 39 37 L 33.5 41 L 35 49 L 30 45 L 25 49 L 26.5 41 L 21 37 L 28.5 37 Z" fill="#fef9c3" opacity="0.95"/>
+  <path d="M 30 30 L 31.5 37 L 39 37 L 33.5 41 L 35 49 L 30 45 L 25 49 L 26.5 41 L 21 37 L 28.5 37 Z" fill="none" stroke="#ca8a04" stroke-width="1" opacity="0.6"/>
 </svg>

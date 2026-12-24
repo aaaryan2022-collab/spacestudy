@@ -1,6 +1,6 @@
 import { useSyncExternalStore, useEffect, useState } from 'react';
 import { TimerState, focusTimer } from './timer-store';
-import { nearDesk } from './signals';
+import { nearDesk, playerPos, roomNotice } from './signals';
 import type { FocusSession } from '@/lib/api';
 
 /**
@@ -27,6 +27,20 @@ export function useFocusTimer(): TimerState {
 
 export function useNearDesk(): boolean {
   return useSyncExternalStore((cb) => nearDesk.subscribe(cb), () => nearDesk.isNear);
+}
+
+export function useNearZone(): { isNear: boolean; label: string } {
+  const isNear = useSyncExternalStore((cb) => nearDesk.subscribe(cb), () => nearDesk.isNear);
+  const label = useSyncExternalStore((cb) => nearDesk.subscribe(cb), () => nearDesk.zoneLabel);
+  return { isNear, label };
+}
+
+export function usePlayerPos(): { x: number; y: number } {
+  return useSyncExternalStore(playerPos.subscribe, playerPos.getSnapshot);
+}
+
+export function useRoomNotice(): string | null {
+  return useSyncExternalStore(roomNotice.subscribe, roomNotice.getSnapshot);
 }
 
 /**

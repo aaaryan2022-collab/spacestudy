@@ -15,7 +15,7 @@ import {
   type SuitColorId,
 } from './layout';
 import { focusTimer } from './timer-store';
-import { nearDesk } from './signals';
+import { nearDesk, playerPos, roomNotice } from './signals';
 
 type Depthable = Phaser.GameObjects.Image | Phaser.Physics.Arcade.Sprite | Phaser.GameObjects.Container;
 
@@ -57,7 +57,7 @@ export class RoomScene extends Phaser.Scene {
   private npcShadows: { npc: Phaser.Physics.Arcade.Sprite; shadow: Phaser.GameObjects.Graphics }[] = [];
   private nameTags: { tag: Phaser.GameObjects.Text; target: Phaser.GameObjects.Sprite }[] = [];
   private furniture: { obj: Depthable; footY: number; body?: Phaser.Physics.Arcade.StaticBody }[] = [];
-  private ambientProps: { obj: Phaser.GameObjects.Image; anim: string; baseY: number; phase: number }[] = [];
+  private ambientProps: { obj: Phaser.GameObjects.Image; anim: string; baseY: number; baseScale: number; phase: number }[] = [];
 
   private upKeys: Phaser.Input.Keyboard.Key[] = [];
   private downKeys: Phaser.Input.Keyboard.Key[] = [];
@@ -376,9 +376,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   private showToast(message: string) {
-    // Simple toast via console for now - could integrate with React toast
-    console.log('[RoomScene]', message);
-    // Could emit event to React layer
+    roomNotice.show(message);
   }
 
   private setPlayerSeated(seated: boolean) {
@@ -460,6 +458,7 @@ export class RoomScene extends Phaser.Scene {
     this.playerSprite.setVelocity(this.velocity.x, this.velocity.y);
     // Sync visual container to physics sprite
     this.player.container.setPosition(this.playerSprite.x, this.playerSprite.y);
+    playerPos.set(this.playerSprite.x, this.playerSprite.y);
 
     // ========== ANIMATION CYCLES ==========
     if (!this.prefersReducedMotion) {
@@ -555,6 +554,7 @@ export class RoomScene extends Phaser.Scene {
 
     if (found !== this.lastInteractionZone) {
       this.lastInteractionZone = found;
+      nearDesk.set(Boolean(found), found ? found.label : 'interact');
       if (found) {
         this.showInteractionPrompt(found);
       } else {
@@ -564,7 +564,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   private addAmbientAnim(obj: Phaser.GameObjects.Image, anim: string, baseY: number) {
-    this.ambientProps.push({ obj, anim, baseY, phase: Math.random() * Math.PI * 2 });
+    this.ambientProps.push({ obj, anim, baseY, baseScale: obj.scaleX || 1, phase: Math.random() * Math.PI * 2 });
   }
 
   private updateDepth() {
@@ -598,7 +598,7 @@ export class RoomScene extends Phaser.Scene {
       if (a.anim === 'pulse') {
         a.phase += 0.015;
         a.obj.setAlpha(0.4 + Math.sin(a.phase) * 0.3);
-        a.obj.setScale((a.obj.scaleX || 1) * (1 + Math.sin(a.phase) * 0.02));
+        a.obj.setScale(a.baseScale * (1 + Math.sin(a.phase) * 0.02));
       } else if (a.anim === 'twinkle') {
         a.phase += 0.03;
         a.obj.setAlpha(0.6 + Math.sin(a.phase) * 0.4);

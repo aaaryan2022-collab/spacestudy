@@ -2,45 +2,80 @@
 <svg width="80" height="160" viewBox="0 0 80 160" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f5f7ff"/>
-      <stop offset="0.5" stop-color="#d7dced"/>
-      <stop offset="1" stop-color="#a9b3d1"/>
+      <stop offset="0" stop-color="#e5a229"/>
+      <stop offset="0.5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#e5a229"/>
     </linearGradient>
-    <linearGradient id="rocketFin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f97316"/>
-      <stop offset="1" stop-color="#c2410c"/>
+    <linearGradient id="rocketNose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f97316"/>
     </linearGradient>
-    <linearGradient id="rocketStand" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a4d7a"/>
-      <stop offset="1" stop-color="#1a2140"/>
+    <linearGradient id="rocketFin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a3412"/>
+      <stop offset="1" stop-color="#7a2810"/>
+    </linearGradient>
+    <linearGradient id="shelfDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a2810"/>
+      <stop offset="1" stop-color="#4a1608"/>
+    </linearGradient>
+    <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35e0ff"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="flameCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.3" stop-color="#fde047"/>
+      <stop offset="0.6" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f97316"/>
     </linearGradient>
   </defs>
 
-  <!-- shadow -->
-  <ellipse cx="40" cy="152" rx="30" ry="6" fill="#000" opacity="0.2"/>
+  <!-- Exhaust flame -->
+  <path d="M 40 152 Q 30 160 40 170 Q 50 160 40 152" fill="url(#flameCore)" opacity="0.9"/>
+  <path d="M 40 150 Q 35 156 40 162 Q 45 156 40 150" fill="#fde047" opacity="0.7"/>
 
-  <!-- stand base -->
-  <rect x="22" y="128" width="36" height="22" rx="3" fill="url(#rocketStand)"/>
-  <rect x="18" y="146" width="44" height="8" rx="2" fill="#0d1120"/>
-  <rect x="36" y="118" width="8" height="14" fill="#2d3a5f"/>
+  <!-- Main body -->
+  <path d="M 40 10
+         Q 55 20 55 55
+         Q 55 80 40 95
+         Q 25 80 25 55
+         Q 25 20 40 10 Z"
+        fill="url(#rocketBody)"/>
+  <path d="M 40 10
+         Q 55 20 55 55
+         Q 55 80 40 95
+         Q 25 80 25 55
+         Q 25 20 40 10 Z"
+        fill="none" stroke="#d9730d" stroke-width="1.5" opacity="0.6"/>
 
-  <!-- rocket body -->
-  <path d="M 40 12 C 52 26, 58 44, 58 74 C 58 92, 54 108, 48 118 L 32 118 C 26 108, 22 92, 22 74 C 22 44, 28 26, 40 12 Z" fill="url(#rocketBody)"/>
-  <!-- body stripe -->
-  <path d="M 30 96 L 50 96 L 49 106 L 31 106 Z" fill="#ec4899" opacity="0.9"/>
-  <!-- fin -->
-  <path d="M 58 88 L 72 108 L 58 104 Z" fill="url(#rocketFin)"/>
-  <path d="M 22 88 L 8 108 L 22 104 Z" fill="url(#rocketFin)"/>
+  <!-- Nose cone -->
+  <path d="M 40 10 Q 48 15 40 28 Q 32 15 40 10" fill="url(#rocketNose)"/>
+  <path d="M 40 10 Q 48 15 40 28 Q 32 15 40 10" fill="none" stroke="#d9730d" stroke-width="1" opacity="0.5"/>
 
-  <!-- porthole window -->
-  <circle cx="40" cy="60" r="13" fill="#1a2140"/>
-  <circle cx="40" cy="60" r="13" fill="none" stroke="#f5f7ff" stroke-width="3"/>
-  <circle cx="40" cy="60" r="9" fill="#3f9fff"/>
-  <circle cx="37" cy="57" r="3" fill="#a7ecff" opacity="0.8"/>
+  <!-- Window -->
+  <ellipse cx="40" cy="45" rx="12" ry="10" fill="url(#windowGlow)"/>
+  <ellipse cx="40" cy="45" rx="12" ry="10" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+  <ellipse cx="36" cy="42" rx="3" ry="2" fill="#fff" opacity="0.3"/>
 
-  <!-- nozzle -->
-  <path d="M 34 118 L 46 118 L 44 128 L 36 128 Z" fill="#374151"/>
+  <!-- Fins -->
+  <path d="M 25 80 Q 15 95 10 90 Q 20 85 25 80" fill="url(#rocketFin)"/>
+  <path d="M 55 80 Q 65 95 70 90 Q 60 85 55 80" fill="url(#rocketFin)"/>
+  <path d="M 40 85 Q 38 100 35 98 Q 42 88 40 85" fill="url(#rocketFin)"/>
+  <path d="M 25 80 Q 15 95 10 90 Q 20 85 25 80" fill="none" stroke="#7a2810" stroke-width="1" opacity="0.5"/>
+  <path d="M 55 80 Q 65 95 70 90 Q 60 85 55 80" fill="none" stroke="#7a2810" stroke-width="1" opacity="0.5"/>
 
-  <!-- flame hint (off) -->
-  <ellipse cx="40" cy="130" rx="6" ry="3" fill="#35e0ff" opacity="0.5"/>
+  <!-- Body stripes -->
+  <rect x="30" y="55" width="20" height="4" rx="2" fill="#9a3412" opacity="0.6"/>
+  <rect x="30" y="65" width="20" height="4" rx="2" fill="#9a3412" opacity="0.6"/>
+  <rect x="30" y="75" width="20" height="4" rx="2" fill="#9a3412" opacity="0.6"/>
+
+  <!-- Rivets -->
+  <circle cx="30" cy="30" r="2" fill="#7a2810"/>
+  <circle cx="50" cy="30" r="2" fill="#7a2810"/>
+  <circle cx="30" cy="60" r="1.5" fill="#7a2810"/>
+  <circle cx="50" cy="60" r="1.5" fill="#7a2810"/>
+
+  <!-- Base ring -->
+  <ellipse cx="40" cy="95" rx="15" ry="5" fill="url(#shelfDark)" />
+  <ellipse cx="40" cy="95" rx="15" ry="5" fill="none" stroke="#d9730d" stroke-width="1.5" opacity="0.6"/>
 </svg>

@@ -2,32 +2,34 @@
 <svg width="120" height="100" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="monBezel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2d3a5f"/>
-      <stop offset="1" stop-color="#1a2140"/>
+      <stop offset="0" stop-color="#e5a229"/>
+      <stop offset="1" stop-color="#9a3412"/>
     </linearGradient>
     <linearGradient id="monScreen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0f2c3f"/>
-      <stop offset="1" stop-color="#0a1f30"/>
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#050810"/>
     </linearGradient>
   </defs>
 
   <!-- stand -->
-  <rect x="54" y="82" width="12" height="10" fill="#1a2140"/>
-  <rect x="42" y="92" width="36" height="5" rx="2" fill="#0d1120"/>
+  <rect x="52" y="82" width="16" height="10" fill="#1a1209"/>
+  <rect x="40" y="92" width="40" height="5" rx="2" fill="#1a1209"/>
 
-  <!-- bezel -->
-  <rect x="8" y="6" width="104" height="78" rx="6" fill="url(#monBezel)"/>
+  <!-- bezel (warm) -->
+  <rect x="6" y="4" width="108" height="80" rx="8" fill="url(#monBezel)"/>
+  <rect x="6" y="4" width="108" height="80" rx="8" fill="none" stroke="#d9730d" stroke-width="2" opacity="0.6"/>
 
   <!-- screen (code editor) -->
-  <rect x="14" y="12" width="92" height="66" rx="3" fill="url(#monScreen)"/>
-  <line x1="30" y1="20" x2="30" y2="72" stroke="#234a6b" stroke-width="1.5"/>
-  <rect x="34" y="22" width="40" height="3" rx="1" fill="#f97316" opacity="0.85"/>
-  <rect x="34" y="30" width="58" height="3" rx="1" fill="#35e0ff" opacity="0.8"/>
-  <rect x="34" y="38" width="46" height="3" rx="1" fill="#a7ecff" opacity="0.7"/>
-  <rect x="34" y="46" width="62" height="3" rx="1" fill="#22c55e" opacity="0.75"/>
-  <rect x="34" y="54" width="38" height="3" rx="1" fill="#35e0ff" opacity="0.65"/>
-  <rect x="34" y="62" width="52" height="3" rx="1" fill="#8b5cf6" opacity="0.7"/>
+  <rect x="12" y="10" width="96" height="68" rx="4" fill="url(#monScreen)"/>
+  <line x1="28" y1="18" x2="28" y2="74" stroke="#234a6b" stroke-width="1.5"/>
+  <rect x="32" y="20" width="42" height="3" rx="1" fill="#fb923c" opacity="0.85"/>
+  <rect x="32" y="28" width="60" height="3" rx="1" fill="#35e0ff" opacity="0.8"/>
+  <rect x="32" y="36" width="48" height="3" rx="1" fill="#a7ecff" opacity="0.7"/>
+  <rect x="32" y="44" width="64" height="3" rx="1" fill="#22c55e" opacity="0.75"/>
+  <rect x="32" y="52" width="40" height="3" rx="1" fill="#35e0ff" opacity="0.65"/>
+  <rect x="32" y="60" width="54" height="3" rx="1" fill="#8b5cf6" opacity="0.7"/>
 
-  <!-- power light -->
-  <circle cx="102" cy="78" r="2" fill="#35e0ff" opacity="0.85"/>
+  <!-- power light (warm) -->
+  <circle cx="100" cy="76" r="2.5" fill="#fb923c" opacity="0.85"/>
+  <circle cx="100" cy="76" r="4" fill="#fb923c" opacity="0.15"/>
 </svg>

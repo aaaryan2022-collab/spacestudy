@@ -2,34 +2,68 @@
 <svg width="340" height="160" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8a5a2b"/>
-      <stop offset="1" stop-color="#5a3618"/>
+      <stop offset="0" stop-color="#e5a229"/>
+      <stop offset="0.3" stop-color="#d9730d"/>
+      <stop offset="1" stop-color="#a83000"/>
     </linearGradient>
     <linearGradient id="deskLeg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2d3a5f"/>
-      <stop offset="1" stop-color="#1a2140"/>
+      <stop offset="0" stop-color="#6b461f"/>
+      <stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="deskGrain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b6914" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#5d3e02" stop-opacity="0.1"/>
     </linearGradient>
   </defs>
 
   <!-- shadow -->
-  <ellipse cx="170" cy="152" rx="150" ry="7" fill="#000" opacity="0.18"/>
+  <ellipse cx="170" cy="152" rx="150" ry="7" fill="#000" opacity="0.15"/>
 
-  <!-- legs (dark metal) -->
-  <rect x="30" y="58" width="14" height="94" rx="4" fill="url(#deskLeg)"/>
-  <rect x="296" y="58" width="14" height="94" rx="4" fill="url(#deskLeg)"/>
-  <rect x="36" y="58" width="5" height="94" fill="#3a4d7a" opacity="0.5"/>
-  <rect x="302" y="58" width="5" height="94" fill="#3a4d7a" opacity="0.5"/>
+  <!-- legs (warm metal) -->
+  <rect x="20" y="62" width="16" height="86" rx="6" fill="url(#deskLeg)"/>
+  <rect x="304" y="62" width="16" height="86" rx="6" fill="url(#deskLeg)"/>
+  <rect x="38" y="62" width="8" height="86" fill="#8a5a2b" opacity="0.4"/>
+  <rect x="306" y="62" width="8" height="86" fill="#8a5a2b" opacity="0.4"/>
 
   <!-- cross brace -->
-  <rect x="44" y="130" width="252" height="8" rx="2" fill="#1a2140"/>
+  <rect x="52" y="138" width="236" height="6" rx="3" fill="#5a3618"/>
 
-  <!-- desktop -->
-  <rect x="10" y="44" width="320" height="22" rx="5" fill="url(#deskWood)"/>
-  <rect x="10" y="44" width="320" height="7" rx="3" fill="#a86f38" opacity="0.7"/>
-  <!-- wood grain -->
-  <line x1="20" y1="56" x2="320" y2="56" stroke="#3a2410" stroke-width="1" opacity="0.4"/>
-  <line x1="20" y1="60" x2="320" y2="60" stroke="#3a2410" stroke-width="1" opacity="0.3"/>
+  <!-- desktop top -->
+  <rect x="4" y="16" width="332" height="100" rx="12" fill="url(#deskWood)"/>
+  <!-- wood grain lines -->
+  <g stroke="#5a2801" stroke-width="0.8" opacity="0.5">
+    <line x1="20" y1="52" x2="332" y2="52"/>
+    <line x1="20" y1="62" x2="332" y2="62"/>
+    <line x1="20" y1="72" x2="332" y2="72"/>
+    <line x1="20" y1="82" x2="332" y2="82"/>
+    <line x1="20" y1="92" x2="332" y2="92"/>
+    <line x1="20" y1="102" x2="332" y2="102"/>
+    <line x1="20" y1="112" x2="332" y2="112"/>
+    <line x1="20" y1="122" x2="332" y2="122"/>
+    <line x1="20" y1="132" x2="332" y2="132"/>
+    <line x1="20" y1="142" x2="332" y2="142"/>
+  </g>
+  <!-- deeper grain -->
+  <g stroke="#5a2801" stroke-width="0.5" opacity="0.3">
+    <line x1="20" y1="48" x2="332" y2="48"/>
+    <line x1="20" y1="56" x2="332" y2="56"/>
+    <line x1="20" y1="108" x2="332" y2="108"/>
+    <line x1="20" y1="136" x2="332" y2="136"/>
+  </g>
 
-  <!-- front edge accent light -->
-  <rect x="14" y="66" width="312" height="3" rx="1" fill="#35e0ff" opacity="0.25"/>
+  <!-- lit front edge -->
+  <rect x="6" y="114" width="328" height="4" rx="2" fill="#fff" opacity="0.25"/>
+  <rect x="6" y="118" width="328" height="6" rx="3" fill="#e5a229" opacity="0.6"/>
+
+  <!-- desk plate / holo-etching -->
+  <path d="M 6 92 L 332 92 L 332 114 L 6 114 Z" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 12 98 L 328 98 L 328 110 L 12 110 Z" fill="none" stroke="#92400e" stroke-width="1" opacity="0.6"/>
+  <g fill="#fff" opacity="0.18">
+    <line x1="12" y1="100" x2="328" y2="100"/>
+    <line x1="12" y1="104" x2="328" y2="104"/>
+    <line x1="12" y1="108" x2="328" y2="108"/>
+  </g>
+
+  <!-- small wood scratch mark -->
+  <path d="M 50 70 Q 70 68, 90 72 Q 110 74, 130 70" stroke="#8b6914" stroke-width="1.2" fill="none" opacity="0.4"/>
 </svg>
