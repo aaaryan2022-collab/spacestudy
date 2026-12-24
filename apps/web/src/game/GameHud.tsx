@@ -184,7 +184,7 @@ export function GameHud() {
       <div className={`absolute right-4 top-4 flex flex-col items-end gap-3 transition-opacity duration-300 ${hudFade}`}>
         <div className="pointer-events-auto relative flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#10162b]/80 px-3.5 py-2 shadow-lg backdrop-blur-md">
-            <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-[0_0_8px_rgba(192,132,252,0.7)]" aria-hidden />
+            <span className="block h-3 w-3 rotate-45 rounded-[3px] bg-gradient-to-br from-cyan-400 to-teal-500 shadow-[0_0_8px_rgba(0,182,212,0.7)]" aria-hidden />
             <span className="font-mono text-sm font-semibold text-white">{gems}</span>
           </div>
 
@@ -382,7 +382,7 @@ export function GameHud() {
             </div>
             <Link
               href="/dashboard"
-              className="shrink-0 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.45)] transition hover:bg-violet-500"
+              className="shrink-0 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(0,182,212,0.45)] transition hover:bg-cyan-400"
             >
               Leave
             </Link>
@@ -502,7 +502,7 @@ function Sidebar({ onToggleFriends }: { onToggleFriends: () => void }) {
       </div>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-[#10162b]/80 text-space-300 backdrop-blur-md transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+        className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-[#10162b]/80 text-space-300 backdrop-blur-md transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
       >
         {open ? <ChevronLeftIcon className="h-4 w-4" /> : <ChevronRightIcon className="h-4 w-4" />}
