@@ -289,10 +289,10 @@ export function GameHud() {
         </div>
 
         {/* Focus Timer sci-fi panel */}
-        <div className="pointer-events-auto relative flex min-w-[260px] flex-col items-center gap-3 rounded-2xl border border-cyan-400/25 bg-[#0d1428]/85 px-6 py-4 shadow-[0_0_32px_rgba(6,182,212,0.14)] backdrop-blur-md">
-          {/* Subtle corner brackets */}
-          <span aria-hidden className="absolute left-2.5 top-2.5 h-3 w-3 border-l-2 border-t-2 border-cyan-400/50 rounded-tl-sm" />
-          <span aria-hidden className="absolute right-2.5 top-2.5 h-3 w-3 border-r-2 border-t-2 border-cyan-400/50 rounded-tr-sm" />
+        <div className="pointer-events-auto relative flex min-w-[260px] flex-col items-center gap-3 rounded-2xl border-0 bg-[#0d1428]/85 px-6 py-4 shadow-[0_0_32px_rgba(6,182,212,0.14)] backdrop-blur-md">
+          {/* Subtle corner accent via bg gradient */}
+          <span aria-hidden className="absolute left-2.5 top-2.5 h-3 w-3 bg-cyan-400/20 rounded-tl-sm" />
+          <span aria-hidden className="absolute right-2.5 top-2.5 h-3 w-3 bg-cyan-400/20 rounded-tr-sm" />
 
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300/90">
             {timer.phase === 'break' ? 'Break Timer' : 'Focus Timer'}
@@ -473,7 +473,7 @@ function Sidebar({ onToggleFriends }: { onToggleFriends: () => void }) {
         {items.map((it) => {
           const classes = `flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all duration-200 ${
             it.active
-              ? 'bg-gradient-to-r from-violet-600 to-indigo-500 font-semibold text-white shadow-[0_0_20px_rgba(124,58,237,0.5)]'
+              ? 'bg-gradient-to-r from-cyan-400 to-teal-500 font-semibold text-white shadow-[0_0_20px_rgba(0,182,212,0.5)]'
               : 'font-medium text-space-200 hover:bg-white/10 hover:text-white'
           } ${!open ? 'justify-center px-0' : ''}`;
 
